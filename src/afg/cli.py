@@ -2617,6 +2617,8 @@ def _require_series_gate(
     questions: Path | None = None,
     allow_mixed: bool = True,
     runs: int | None = None,
+    post_freeze: bool = False,
+    tolerated: list[str] | None = None,
 ) -> str:
     """The partition of ``series_ids`` when they may run; otherwise print why and exit.
 
@@ -2629,7 +2631,9 @@ def _require_series_gate(
     ``allow_mixed`` false a run that mixes development and evaluation series is refused: its
     manifest would claim one partition for both. Evaluation series also refuse ``AFG_*``
     overrides of models, seed and OpenKOS, and a ``--runs`` (``runs``) other than
-    ``runs_per_config``.
+    ``runs_per_config``. ``post_freeze`` is the narrow exception of the descriptive extension
+    runs (ADR 0026, ADR 0027): code changes, references of series not run and a descriptive
+    ``[execution_hardware]`` table are tolerated and appended to ``tolerated``.
     """
     try:
         partition = gate_partition(
@@ -2640,6 +2644,8 @@ def _require_series_gate(
             questions_path=questions,
             runs=runs,
             configured_runs=int(load_experiments_config()["shared_budget"]["runs_per_config"]),
+            post_freeze=post_freeze,
+            tolerated=tolerated,
         )
     except SeriesGateError as exc:
         console.print(f"[bold red]{escape(str(exc))}[/bold red]")
@@ -4758,9 +4764,25 @@ def experiment_b(
     except (QuestionBankError, ValueError, FileNotFoundError, CalibrationSetError) as exc:
         console.print(f"[bold red]{exc}[/bold red]")
         raise typer.Exit(code=1) from exc
+    post_freeze_differences: list[str] = []
     gate = _require_series_gate(
-        sorted({q.series_id for q in bank}), questions=questions, allow_mixed=False, runs=runs
+        sorted({q.series_id for q in bank}),
+        questions=questions,
+        allow_mixed=False,
+        runs=runs,
+        # Extension runs are descriptive and post-freeze (ADR 0026, ADR 0027); formal runs are not.
+        post_freeze=extension_environment,
+        tolerated=post_freeze_differences,
     )
+    # Only a run that involved evaluation series is post-freeze; development-only runs never were
+    # under the freeze, so they carry neither the notice nor the manifest keys.
+    post_freeze_run = extension_environment and gate != "development"
+    if post_freeze_run:
+        console.print(
+            f"Corrida posterior al congelamiento (extensión): "
+            f"{len(post_freeze_differences)} diferencia(s) tolerada(s) y registradas en el "
+            "manifiesto."
+        )
     if limit_questions is not None and gate != "development":
         console.print(
             "[bold red]`--limit-questions` solo se admite con series de desarrollo: una corrida "
@@ -4856,6 +4878,9 @@ def experiment_b(
     provenance.update(pinned)
     if extension_environment:
         provenance["environment"] = "hosted"  # absent in formal runs, so their manifests are intact
+    if post_freeze_run:
+        provenance["post_freeze"] = True
+        provenance["post_freeze_differences"] = post_freeze_differences
     if derived is not None:
         # Written only for derived runs, so the manifests of the formal setup keep their shape.
         # C2 keeps its original keys; C3 gets its own, so the two can never be confused on resume.

@@ -56,6 +56,7 @@ from afg.shared.paths import (
 )
 
 __all__ = [
+    "DESCRIPTIVE_CONFIG_TABLES",
     "FREEZE_PATH",
     "RESULT_AFFECTING_ENV",
     "FreezeError",
@@ -66,6 +67,7 @@ __all__ = [
     "freeze_differences",
     "freeze_provenance",
     "gate_partition",
+    "git_show_file",
     "manifest_series",
     "read_freeze_record",
     "verify_run_against_freeze",
@@ -89,6 +91,7 @@ _REQUIRED_KEYS = (
     "pinned_environment",
 )
 _COMMIT = re.compile(r"^[0-9a-f]{40}$")
+_SHOW_COMMIT = re.compile(r"[0-9a-f]{7,40}")
 _REFERENCE_KINDS = ("decisions", "relations", "reference_en")
 
 RESULT_AFFECTING_ENV = (
@@ -101,6 +104,14 @@ RESULT_AFFECTING_ENV = (
 """``Settings`` variables that change what a run computes; evaluation series refuse them."""
 
 CodeChanges = Callable[[str], list[str]]
+FrozenFileReader = Callable[[str, str, Path], str]
+"""``(commit, repository path, root) -> file text`` as it was at ``commit``."""
+
+DESCRIPTIVE_CONFIG_TABLES = frozenset({"execution_hardware"})
+"""Top-level tables of ``config/experiments.toml`` that only describe the machine.
+
+A post-freeze run tolerates a difference in the file when it is confined to these tables.
+"""
 
 
 class FreezeError(Exception):
@@ -400,20 +411,97 @@ def _digest_or_none(sources: FreezeSources, path: Path) -> dict[str, str] | None
     return sources.digest(path) if path.is_file() else None
 
 
+def git_show_file(commit: str, path: str, root: Path) -> str:
+    """Text of ``path`` at ``commit`` (``git show``, run in ``root``).
+
+    Raises:
+        FreezeError: the commit or the file cannot be read.
+    """
+    if not _SHOW_COMMIT.fullmatch(commit):
+        raise FreezeError(f"{commit!r} no es un commit (7 a 40 dígitos hexadecimales)")
+    try:
+        done = subprocess.run(
+            ["git", "show", "--end-of-options", f"{commit}:{path}"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=30,
+        )
+    except (subprocess.SubprocessError, OSError) as exc:
+        raise FreezeError(f"no se pudo leer {path} en el commit {commit[:7]}") from exc
+    return done.stdout
+
+
+def _typed(value: Any) -> Any:
+    """``value`` with every scalar tagged by its type, so ``1``, ``1.0`` and ``true`` differ."""
+    if isinstance(value, Mapping):
+        return {k: _typed(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_typed(v) for v in value]
+    return (type(value).__name__, value)
+
+
+def _descriptive_only_difference(
+    record: Mapping[str, Any],
+    sources: FreezeSources,
+    read_frozen: FrozenFileReader | None,
+) -> str | None:
+    """Why the experiments config differs only in descriptive tables; ``None`` when it does not.
+
+    The file at the frozen commit and the current one are parsed; they must be equal once the
+    :data:`DESCRIPTIVE_CONFIG_TABLES` are dropped from both. Any failure to read means ``None``.
+    """
+    rel = str(record["experiments_config"]["path"])
+    try:
+        frozen_text = (read_frozen or git_show_file)(str(record["code_commit"]), rel, sources.root)
+        # The baseline must be the very file the record hashed, not merely one that parses alike.
+        if hashlib.sha256(frozen_text.encode("utf-8")).hexdigest() != str(
+            record["experiments_config"]["sha256"]
+        ):
+            return None
+        frozen = tomllib.loads(frozen_text)
+        current = tomllib.loads(sources.config_path.read_text(encoding="utf-8"))
+    except FreezeError, OSError, ValueError:
+        return None
+
+    def keep(doc: Mapping[str, Any]) -> Any:
+        return _typed({k: v for k, v in doc.items() if k not in DESCRIPTIVE_CONFIG_TABLES})
+
+    if keep(frozen) != keep(current):
+        return None
+    changed = sorted(k for k in DESCRIPTIVE_CONFIG_TABLES if frozen.get(k) != current.get(k))
+    return (
+        f"{rel}: difiere del congelado solo en la(s) tabla(s) descriptiva(s) {', '.join(changed)}"
+    )
+
+
 def freeze_differences(
     record: Mapping[str, Any],
     sources: FreezeSources,
     *,
     questions_path: Path | None = None,
     code_changes: CodeChanges | None = None,
+    post_freeze_series: Sequence[str] | None = None,
+    tolerated: list[str] | None = None,
+    read_frozen: FrozenFileReader | None = None,
 ) -> list[str]:
     """Every difference between the files now and the record; empty when all match.
 
     ``questions_path`` is the question file a command was given: its content must be the
     frozen bank (by hash, whatever its name). Without it the bank is read from where it was
     recorded.
+
+    ``post_freeze_series`` switches on the post-freeze mode (``None``: the formal one, which
+    tolerates nothing) and names the evaluation series being run. Then these differences are not
+    returned but appended to ``tolerated``: code changed since the frozen commit, references of
+    series not being run, and a ``config/experiments.toml`` that differs only in
+    :data:`DESCRIPTIVE_CONFIG_TABLES`. Everything else is still returned.
     """
     found: list[str] = []
+    post_freeze = post_freeze_series is not None
+    being_run = set(post_freeze_series or ())
+    recorded_tolerated: list[str] = tolerated if tolerated is not None else []
 
     def add(message: str | None) -> None:
         if message:
@@ -424,7 +512,15 @@ def freeze_differences(
         ("config/corpus.toml", "corpus_config", sources.corpus_config_path),
         ("config/annotation.toml", "annotation_config", sources.annotation_config_path),
     ):
-        add(_compare(label, record[key], _digest_or_none(sources, path)))
+        message = _compare(label, record[key], _digest_or_none(sources, path))
+        if message and post_freeze and key == "experiments_config":
+            current = _digest_or_none(sources, path)
+            if current is not None and current["path"] == record[key]["path"]:
+                reason = _descriptive_only_difference(record, sources, read_frozen)
+                if reason is not None:
+                    recorded_tolerated.append(reason)
+                    continue
+        add(message)
     frozen_transcripts = record["transcripts"]
     transcripts = sources.transcripts()
     if (transcripts["count"], transcripts["sha256"]) != (
@@ -465,13 +561,19 @@ def freeze_differences(
     add(_compare("question_bank", record["question_bank"], bank))
 
     for series, recorded in sorted(record["reference"].items()):
+        # In post-freeze mode a reference that differs for a series not being run is tolerated.
+        sink = recorded_tolerated if post_freeze and series not in being_run else found
         try:
             paths = _reference_paths(series, sources)
         except (OSError, ValueError) as exc:
-            found.append(f"{series}: la referencia ya no se resuelve ({exc})")
+            sink.append(f"{series}: la referencia ya no se resuelve ({exc})")
             continue
         for kind in _REFERENCE_KINDS:
-            add(_compare(f"{series} {kind}", recorded[kind], _digest_or_none(sources, paths[kind])))
+            message = _compare(
+                f"{series} {kind}", recorded[kind], _digest_or_none(sources, paths[kind])
+            )
+            if message:
+                sink.append(message)
 
     commit = str(record["code_commit"])
     try:
@@ -480,9 +582,10 @@ def freeze_differences(
         found.append(f"código: {exc}")
     else:
         if changed:
-            found.append(
+            message = (
                 f"código: cambió desde el commit congelado {commit[:7]} ({', '.join(changed)})"
             )
+            (recorded_tolerated if post_freeze else found).append(message)
     return found
 
 
@@ -521,6 +624,9 @@ def gate_partition(
     env_file: Path | None = None,
     runs: int | None = None,
     configured_runs: int | None = None,
+    post_freeze: bool = False,
+    tolerated: list[str] | None = None,
+    read_frozen: FrozenFileReader | None = None,
 ) -> str:
     """``development``, ``evaluation`` or ``mixed`` when every series may run; else refuse.
 
@@ -529,6 +635,10 @@ def gate_partition(
     evaluation series is in it and nothing differs from it (:func:`freeze_differences`).
     Evaluation series also refuse the ``AFG_*`` overrides of :data:`RESULT_AFFECTING_ENV`
     (environment or ``.env``) and a ``--runs`` different from ``configured_runs``.
+
+    ``post_freeze`` is the narrow exception for the descriptive extension runs made after the
+    freeze: the differences :func:`freeze_differences` tolerates in that mode are appended to
+    ``tolerated`` (when given) instead of refusing; every other check is unchanged.
 
     Raises:
         SeriesGateError: the message says why and lists every difference.
@@ -566,7 +676,13 @@ def gate_partition(
             f"congelamiento y {exc}; no se llamó a ningún modelo."
         ) from exc
     problems = freeze_differences(
-        record, sources, questions_path=questions_path, code_changes=code_changes
+        record,
+        sources,
+        questions_path=questions_path,
+        code_changes=code_changes,
+        post_freeze_series=evaluation if post_freeze else None,
+        tolerated=tolerated,
+        read_frozen=read_frozen,
     )
     problems += [
         f"{s}: la serie no está en el registro de congelamiento"

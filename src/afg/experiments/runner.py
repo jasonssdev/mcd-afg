@@ -327,6 +327,16 @@ def run_experiment_b(
     }
     if provenance:
         manifest.update(provenance)
+        if previous is not None and "post_freeze_differences" in provenance:
+            # A resumed post-freeze run keeps what an earlier session tolerated.
+            manifest["post_freeze_differences"] = list(
+                dict.fromkeys(
+                    [
+                        *previous.get("post_freeze_differences", []),
+                        *provenance["post_freeze_differences"],
+                    ]
+                )
+            )
 
     done = {
         _key_of(r) for r in load_records(records_path, latest_only=True) if r.get("error") is None
