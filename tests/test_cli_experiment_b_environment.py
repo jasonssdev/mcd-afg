@@ -180,3 +180,62 @@ def test_a_mismatching_server_stops_the_hosted_run_through_the_real_guard(
 
 # Captured at import time, before the autouse fixture replaces the attribute with a stub.
 REAL_GUARD = afg_cli.require_pinned_environment
+
+
+# --- the post-freeze gate of the extension runs -------------------------------------------------
+
+
+def _eval(env: dict[str, Any], name: str, *extra: str) -> Any:
+    """Evaluation series refuse ``--runs``: the run uses ``runs_per_config``."""
+    return _invoke(env, "--conditions", "c1", "--run-name", name, *extra)
+
+
+def _frozen_with_changes(env: dict[str, Any], tmp_path: Path) -> None:
+    """A record for the bank under test, then a code change and a hardware table after it."""
+    from tests.test_cli_experiment_b import _BANK_OK, _bank, _freeze_bank
+
+    _bank(env, _BANK_OK)
+    _freeze_bank(env, tmp_path)
+    mp = env["monkeypatch"]
+    mp.setattr("afg.experiments.freeze.code_changes_since", lambda commit, root=None: ["src/a.py"])
+    config = afg_cli.FreezeSources().config_path
+    frozen_text = config.read_text(encoding="utf-8")
+    config.write_text(frozen_text + '\n[execution_hardware]\nmachine = "x"\n', encoding="utf-8")
+    mp.setattr("afg.experiments.freeze.git_show_file", lambda commit, path, root: frozen_text)
+
+
+def test_an_extension_run_passes_the_gate_post_freeze_and_records_it(
+    base_env: dict[str, Any], guard: Guard, tmp_path: Path
+) -> None:
+    _frozen_with_changes(base_env, tmp_path)
+    result = _eval(base_env, C1_CONTROL, "--environment", "hosted")
+    assert result.exit_code == 0, result.output
+    assert "posterior al congelamiento" in _out(result) and "2 diferencia" in _out(result)
+    manifest = _manifest(base_env, C1_CONTROL)
+    assert manifest["post_freeze"] is True
+    differences = manifest["post_freeze_differences"]
+    assert len(differences) == 2
+    assert any("src/a.py" in d for d in differences)
+    assert any("execution_hardware" in d for d in differences)
+
+
+def test_a_formal_run_still_refuses_the_same_differences(
+    base_env: dict[str, Any], guard: Guard, tmp_path: Path
+) -> None:
+    _frozen_with_changes(base_env, tmp_path)
+    result = _eval(base_env, "plain")
+    assert result.exit_code == 1
+    assert "código" in _out(result) and "config/experiments.toml" in _out(result)
+    assert not base_env["out"].exists()
+
+
+def test_an_extension_run_still_refuses_a_changed_bank(
+    base_env: dict[str, Any], guard: Guard, tmp_path: Path
+) -> None:
+    from tests.test_cli_experiment_b import _BANK_OK, _BANK_PENDING, _bank
+
+    _frozen_with_changes(base_env, tmp_path)
+    _bank(base_env, _BANK_OK, _BANK_PENDING)
+    result = _eval(base_env, C1_CONTROL, "--environment", "hosted")
+    assert result.exit_code == 1 and "question_bank" in _out(result)
+    assert not base_env["out"].exists()
