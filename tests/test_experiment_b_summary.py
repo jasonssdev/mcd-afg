@@ -406,3 +406,15 @@ def test_abstention_causes_reads_both_trace_shapes() -> None:
 def test_abstention_causes_of_no_abstentions() -> None:
     causes = abstention_causes([_record("ES2015.q001")])
     assert (causes.n_abstained, causes.refused_by_sufficiency, causes.other) == (0, 0, 0)
+
+
+def test_abstention_causes_with_the_sufficiency_check_off_counts_none_as_refused() -> None:
+    relaxed = {"enabled": False, "invoked": False, "refused": False, "degraded": False}
+    synthesis = _abstention("ES2015.q001", "E1_point_fact", correct=False)
+    synthesis["trace"]["sufficiency"] = dict(relaxed, raw_reply=None)
+    e4 = _abstention("ES2015.q031", "E4_unanswerable", correct=True)
+    e4["trace"]["sufficiency"] = dict(relaxed, raw_reply=None)
+    answered = _record("ES2015.q004")
+    answered["trace"]["sufficiency"] = dict(relaxed, raw_reply=None)
+    causes = abstention_causes([synthesis, e4, answered])
+    assert (causes.n_abstained, causes.refused_by_sufficiency, causes.other) == (2, 0, 2)
