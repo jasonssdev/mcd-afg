@@ -91,6 +91,7 @@ _REQUIRED_KEYS = (
     "pinned_environment",
 )
 _COMMIT = re.compile(r"^[0-9a-f]{40}$")
+_SHOW_COMMIT = re.compile(r"[0-9a-f]{7,40}")
 _REFERENCE_KINDS = ("decisions", "relations", "reference_en")
 
 RESULT_AFFECTING_ENV = (
@@ -416,9 +417,11 @@ def git_show_file(commit: str, path: str, root: Path) -> str:
     Raises:
         FreezeError: the commit or the file cannot be read.
     """
+    if not _SHOW_COMMIT.fullmatch(commit):
+        raise FreezeError(f"{commit!r} no es un commit (7 a 40 dígitos hexadecimales)")
     try:
         done = subprocess.run(
-            ["git", "show", f"{commit}:{path}"],
+            ["git", "show", "--end-of-options", f"{commit}:{path}"],
             cwd=root,
             capture_output=True,
             text=True,
@@ -428,6 +431,15 @@ def git_show_file(commit: str, path: str, root: Path) -> str:
     except (subprocess.SubprocessError, OSError) as exc:
         raise FreezeError(f"no se pudo leer {path} en el commit {commit[:7]}") from exc
     return done.stdout
+
+
+def _typed(value: Any) -> Any:
+    """``value`` with every scalar tagged by its type, so ``1``, ``1.0`` and ``true`` differ."""
+    if isinstance(value, Mapping):
+        return {k: _typed(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_typed(v) for v in value]
+    return (type(value).__name__, value)
 
 
 def _descriptive_only_difference(
@@ -442,15 +454,19 @@ def _descriptive_only_difference(
     """
     rel = str(record["experiments_config"]["path"])
     try:
-        frozen = tomllib.loads(
-            (read_frozen or git_show_file)(str(record["code_commit"]), rel, sources.root)
-        )
+        frozen_text = (read_frozen or git_show_file)(str(record["code_commit"]), rel, sources.root)
+        # The baseline must be the very file the record hashed, not merely one that parses alike.
+        if hashlib.sha256(frozen_text.encode("utf-8")).hexdigest() != str(
+            record["experiments_config"]["sha256"]
+        ):
+            return None
+        frozen = tomllib.loads(frozen_text)
         current = tomllib.loads(sources.config_path.read_text(encoding="utf-8"))
     except FreezeError, OSError, ValueError:
         return None
 
-    def keep(doc: Mapping[str, Any]) -> dict[str, Any]:
-        return {k: v for k, v in doc.items() if k not in DESCRIPTIVE_CONFIG_TABLES}
+    def keep(doc: Mapping[str, Any]) -> Any:
+        return _typed({k: v for k, v in doc.items() if k not in DESCRIPTIVE_CONFIG_TABLES})
 
     if keep(frozen) != keep(current):
         return None

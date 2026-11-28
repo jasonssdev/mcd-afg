@@ -4774,7 +4774,10 @@ def experiment_b(
         post_freeze=extension_environment,
         tolerated=post_freeze_differences,
     )
-    if extension_environment:
+    # Only a run that involved evaluation series is post-freeze; development-only runs never were
+    # under the freeze, so they carry neither the notice nor the manifest keys.
+    post_freeze_run = extension_environment and gate != "development"
+    if post_freeze_run:
         console.print(
             f"Corrida posterior al congelamiento (extensión): "
             f"{len(post_freeze_differences)} diferencia(s) tolerada(s) y registradas en el "
@@ -4875,6 +4878,7 @@ def experiment_b(
     provenance.update(pinned)
     if extension_environment:
         provenance["environment"] = "hosted"  # absent in formal runs, so their manifests are intact
+    if post_freeze_run:
         provenance["post_freeze"] = True
         provenance["post_freeze_differences"] = post_freeze_differences
     if derived is not None:

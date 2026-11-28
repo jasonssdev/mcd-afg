@@ -65,6 +65,8 @@ def test_hosted_environment_checks_ollama_against_the_extension_pin(
     assert guard.calls == [{"needs_openkos": True, "ollama_version": "0.40.16"}]
     manifest = _manifest(base_env, C1_CONTROL)
     assert manifest["environment"] == "hosted"
+    assert "post_freeze" not in manifest and "post_freeze_differences" not in manifest
+    assert "posterior al congelamiento" not in _out(result)
     assert manifest["ollama_version"] == "0.9.9"  # what the probe read from the server
     assert manifest["pinned_environment"]["ollama_version"] == "0.40.16"
 

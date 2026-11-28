@@ -264,3 +264,89 @@ def test_formal_mode_leaves_the_tolerated_list_empty(
             code=lambda commit: ["src/afg/new.py"],
         )
     assert tolerated == []
+
+
+# --- review corrections ---------------------------------------------------------------------------
+
+
+def _git(root: Path, *args: str) -> str:
+    import subprocess
+
+    done = subprocess.run(
+        ["git", "-c", "user.name=t", "-c", "user.email=t@t", *args],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return done.stdout.strip()
+
+
+def test_git_show_file_reads_a_file_at_a_commit(tmp_path: Path) -> None:
+    from afg.experiments.freeze import git_show_file
+
+    _git(tmp_path, "init", "-q")
+    (tmp_path / "a.toml").write_text("x = 1\n", encoding="utf-8")
+    _git(tmp_path, "add", "a.toml")
+    _git(tmp_path, "commit", "-q", "-m", "one")
+    commit = _git(tmp_path, "rev-parse", "HEAD")
+    (tmp_path / "a.toml").write_text("x = 2\n", encoding="utf-8")
+
+    assert git_show_file(commit, "a.toml", tmp_path) == "x = 1\n"
+    assert git_show_file(commit[:7], "a.toml", tmp_path) == "x = 1\n"
+
+
+@pytest.mark.parametrize("commit", ["HEAD", "--output=leak", "ABCDEF1", "abc12", "g" * 40, ""])
+def test_git_show_file_refuses_anything_but_a_hex_commit(tmp_path: Path, commit: str) -> None:
+    from afg.experiments.freeze import git_show_file
+
+    _git(tmp_path, "init", "-q")
+    (tmp_path / "a.toml").write_text("x = 1\n", encoding="utf-8")
+    _git(tmp_path, "add", "a.toml")
+    _git(tmp_path, "commit", "-q", "-m", "one")
+    with pytest.raises(FreezeError):
+        git_show_file(commit, "a.toml", tmp_path)
+    assert not (tmp_path / "leak").exists()
+
+
+def test_a_frozen_text_that_is_not_the_recorded_file_gives_no_tolerance(
+    sources: FreezeSources, record_path: Path
+) -> None:
+    sources.config_path.write_text(CONFIG_TEXT + HARDWARE, encoding="utf-8")
+
+    def other_baseline(commit: str, path: str, root: Path) -> str:
+        return CONFIG_TEXT + "\n"  # parses the same, but is not the frozen file
+
+    with pytest.raises(SeriesGateError, match=r"config/experiments\.toml"):
+        gate_partition(
+            ["ES2002"],
+            partition_of,
+            freeze_path=record_path,
+            sources=sources,
+            code_changes=no_code,
+            post_freeze=True,
+            read_frozen=other_baseline,
+        )
+
+
+@pytest.mark.parametrize(("before", "after"), [("1", "true"), ("1", "1.0"), ("0", "false")])
+def test_a_type_change_outside_the_hardware_table_is_refused(
+    tmp_path: Path, before: str, after: str
+) -> None:
+    sources = make_sources(tmp_path)
+    frozen = CONFIG_TEXT + f"\n[other]\nvalue = {before}\n"
+    sources.config_path.write_text(frozen, encoding="utf-8")
+    path = tmp_path / "config" / "freeze.json"
+    write_freeze_record(path, sources, series=SERIES, adr="0017", commit=COMMIT)
+    sources.config_path.write_text(CONFIG_TEXT + f"\n[other]\nvalue = {after}\n", encoding="utf-8")
+
+    with pytest.raises(SeriesGateError, match=r"config/experiments\.toml"):
+        gate_partition(
+            ["ES2002"],
+            partition_of,
+            freeze_path=path,
+            sources=sources,
+            code_changes=no_code,
+            post_freeze=True,
+            read_frozen=lambda commit, rel, root: frozen,
+        )

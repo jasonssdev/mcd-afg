@@ -421,6 +421,16 @@ def test_provenance_is_merged_into_the_manifest(tmp_path: Path) -> None:
     assert manifest["git_commit"] == "abc123"
 
 
+def test_resuming_unions_the_post_freeze_differences(tmp_path: Path) -> None:
+    def extra(*items: str) -> dict[str, Any]:
+        return {"post_freeze": True, "post_freeze_differences": list(items)}
+
+    _run(tmp_path, [_question("q1")], [FakeCondition()], provenance=extra("a", "b"))
+    _run(tmp_path, [_question("q1")], [FakeCondition()], provenance=extra("b", "c"))
+    manifest = json.loads((tmp_path / "run" / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["post_freeze_differences"] == ["a", "b", "c"]
+
+
 def test_manifest_without_provenance_keeps_the_previous_shape(tmp_path: Path) -> None:
     _run(tmp_path, [_question("q1")], [FakeCondition()])
     manifest = json.loads((tmp_path / "run" / "manifest.json").read_text(encoding="utf-8"))
