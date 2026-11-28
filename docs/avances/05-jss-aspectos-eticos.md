@@ -4,8 +4,8 @@
 |---|---|
 | **Documento** | 05 — Aspectos éticos |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 2.3 |
-| **Fecha** | 2026-10-15 |
+| **Versión** | 2.4 |
+| **Fecha** | 2026-11-28 |
 | **Estado** | Vigente |
 
 ## Historial de versiones
@@ -20,6 +20,7 @@
 | 2.1 | 2026-10-13 | La amplificación por rol queda implementada con pruebas en `afg.evaluation.metrics.role_amplification`. | La versión 2.0 la declaraba pendiente. |
 | 2.2 | 2026-10-15 | Se usan los nombres estándar de métricas y técnicas sin traducir (LLM-as-a-judge, accuracy). | Convención del equipo: los nombres de métricas y técnicas no se traducen. |
 | 2.3 | 2026-10-15 | Se alinea la fecha de la cabecera con la del historial y se renombra una fila de trazabilidad: la cifra 317/343 (92,4 %) es el anclaje de las decisiones a su evidencia, no una tasa de soporte de evidencia de las respuestas. No cambia ninguna cifra ni decisión. | Auditoría de gobernanza del 2026-10-15: la cabecera decía 2026-10-13 y el historial llegaba al 2026-10-15; el nombre de la fila confundía dos métricas. |
+| 2.4 | 2026-11-28 | Se declara que, por primera vez en el proyecto, las transcripciones de AMI (CC BY 4.0) se enviaron a servicios de terceros (OpenAI, Anthropic y Google) en la extensión descriptiva del Experimento A ([ADR 0026](../decisions/0026-adr-extension-extractor-con-modelos-hosted.md)), con sus condiciones. Es un cambio de redacción: la ejecución local sigue siendo un requisito de diseño del sistema, el corpus sigue siendo público y sin datos personales sensibles, y no cambia ninguna cifra ni decisión de este documento. | Consecuencia exigida por el ADR 0026 (decisión 9 y Consecuencias) e issue #335: el documento afirmaba que el proyecto no enviaba datos a servicios externos, y eso dejó de ser cierto para esa extensión. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -191,6 +192,20 @@ reuniones de directorio a un servicio externo para que las resuma. La ejecución
 por tanto, un requisito de diseño para que los resultados sean transferibles a una
 organización real —no una medida de protección del material experimental, que ya es público.
 Confundir ambas cosas debilitaría tanto el argumento ético como el metodológico.
+
+**Excepción declarada: extensión con modelos de pago (noviembre de 2026).** Por primera vez en
+el proyecto, las transcripciones de AMI se enviaron a servicios de terceros: OpenAI, Anthropic y
+Google, para que sus modelos extrajeran las decisiones de las once series de evaluación
+([ADR 0026](../decisions/0026-adr-extension-extractor-con-modelos-hosted.md)). Se hizo bajo estas
+condiciones: el material es el corpus público bajo CC BY 4.0, sin datos personales sensibles y con
+participantes anonimizados; cada proveedor se usó con su propia clave, que nunca se guarda en el
+repositorio; y la extensión es descriptiva, de modo que no confirma ninguna hipótesis de la tesis.
+Los documentos del proyecto muestran solo identificadores de serie y cifras agregadas, nunca frases
+de decisión ni contenido de las transcripciones. Esto no cambia el requisito de ejecución local: el
+argumento de privacidad se refiere a organizaciones reales, cuyas reuniones internas no deberían
+salir a servicios externos, y el sistema se sigue diseñando y evaluando para correr en computadores
+propios. Los resultados de la extensión están en el
+[documento 18](18-jss-extension-modelos-de-pago.md).
 
 ## Uso del corpus
 
