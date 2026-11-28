@@ -71,3 +71,36 @@ OpenKOS 0.7.0 permite apagar el paso desde `openkos.yaml` con `sufficiency_check
 - **Datos ([issue #338](https://github.com/jasonssdev/mcd-afg/issues/338)).** Las cuatro corridas, en `reports/experiment-b/` y con nombres nuevos, en el equipo local y sin superponerse con otras corridas locales. Se agrega un notebook nuevo con número correlativo.
 - **Tesis.** Una sección de sensibilidad en el informe de la AFG3.
 - **Sin cambios.** La corrida formal, `config/freeze.json`, `config/experiments.toml` y la fijación de `openkos==0.7.0`.
+
+## Enmienda (2026-11-28, antes de cualquier corrida con el chequeo relajado sobre las series de evaluación)
+
+### Contexto
+
+Al lanzar las corridas, `afg experiment b` se negó a usar las series de evaluación antes de llamar a ningún modelo. Compara el estado actual con el registro de congelamiento (`config/freeze.json`, [ADR 0023](0023-adr-recongelamiento-tras-la-auditoria.md) y [ADR 0025](0025-adr-relaciones-con-extremo-compuesto.md)) y encontró tres diferencias:
+
+- **El código cambió** desde el commit congelado (`00b458f`). Es el código de la extensión del [ADR 0026](0026-adr-extension-extractor-con-modelos-hosted.md) y el de este ADR.
+- **`config/experiments.toml`** solo agrega la tabla descriptiva `[execution_hardware]`, que describe el equipo de las mediciones de tiempo. Ningún ajuste del experimento cambió.
+- **Cambió la referencia de IS1004**, que no es una serie de evaluación.
+
+El banco de preguntas, las transcripciones y la referencia de las once series de evaluación coinciden con el registro. El mismo rechazo afecta a las corridas de respuestas de la tercera y la cuarta enmienda del ADR 0026 (#342), que todavía no se habían lanzado.
+
+### Decisión
+
+1. **Excepción posterior al congelamiento.** Las corridas de la extensión pueden usar las series de evaluación con código posterior al congelamiento. Son las que corren en el entorno de la extensión: `--environment hosted`, `--c2-derived` o `--c3-derived`. Los nombres de la corrida formal siguen rechazados en ese entorno.
+2. **Lo que se sigue exigiendo.**
+   - El registro de congelamiento existe e incluye cada serie que se corre.
+   - El banco de preguntas, las transcripciones y la referencia de las series de evaluación que se corren coinciden con el registro.
+   - `config/corpus.toml` y `config/annotation.toml` no cambiaron.
+   - La versión de OpenKOS y las huellas de los modelos de `[pinned_environment]` son las congeladas.
+   - No se admiten variables `AFG_*` ni un `--runs` distinto de `runs_per_config`.
+3. **Lo que se tolera y se registra.**
+   - Los cambios de código.
+   - La referencia de las series que no se corren.
+   - Una diferencia de `config/experiments.toml`, solo si, leído como TOML, es igual a la versión del commit congelado salvo en `[execution_hardware]`.
+
+   Cada corrida registra en su manifiesto `post_freeze: true` y la lista de diferencias toleradas.
+4. **Lo que no cambia.** El comportamiento de la corrida formal y de los demás comandos (`experiment a`, `a-batch` y `c3 build`) no cambia. `config/freeze.json` y la corrida formal tampoco cambian.
+
+Las corridas de este ADR ya eran descriptivas y posteriores al preinforme (punto 7). La excepción no cambia su lectura, pero deja escrito con qué código se hicieron.
+
+Esta enmienda se decide antes de cualquier corrida con el chequeo relajado sobre las series de evaluación. No se vio ninguna respuesta.
