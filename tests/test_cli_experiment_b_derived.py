@@ -45,14 +45,28 @@ def _source(root: Path, version: str = "0.7.3") -> None:
 @pytest.fixture
 def dirs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, Path]:
     workspaces, query = tmp_path / "openkos", tmp_path / "openkos-query"
+    c3 = tmp_path / "openkos-c3"
     _source(workspaces / "experimento-a-hosted-x")
     monkeypatch.setattr(afg_cli, "OPENKOS_WORKSPACES_DIR", workspaces)
     monkeypatch.setattr(afg_cli, "OPENKOS_QUERY_WORKSPACES_DIR", query)
+    monkeypatch.setattr(afg_cli, "OPENKOS_C3_WORKSPACES_DIR", c3)
     monkeypatch.setattr(
         afg_cli, "SubprocessRunner", lambda: FakeRunner(version_output="openkos 0.7.3\n")
     )
     monkeypatch.setenv("AFG_HOSTED_OPENKOS_EXECUTABLE", "/opt/openkos-0.7.3/bin/openkos")
-    return {"workspaces": workspaces, "query": query}
+    return {"workspaces": workspaces, "query": query, "c3": c3}
+
+
+def _c3_source(root: Path, version: str = "0.7.0") -> None:
+    if root.exists():
+        return
+    for run in (0, 1):
+        ws = root / "ES2015" / f"run-{run}"
+        (ws / "bundle").mkdir(parents=True)
+        (ws / "openkos.yaml").write_text(HOSTED_YAML, encoding="utf-8")
+        (ws / "c3-manifest.json").write_text(
+            json.dumps({"openkos_version": version}), encoding="utf-8"
+        )
 
 
 def _derive(*args: str) -> Any:
@@ -126,6 +140,40 @@ def test_derive_unknown_source_or_version_is_refused(dirs: dict[str, Path]) -> N
     old = _derive("--source", "old")
     assert old.exit_code == 1 and "0.7.2" in _out(old) and "--openkos-executable" in _out(old)
     assert not dirs["query"].exists()
+
+
+def test_derive_a_c3_base_gets_its_own_default_name_and_records_the_kind(
+    dirs: dict[str, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _c3_source(dirs["c3"] / "experimento-a-formal")
+    monkeypatch.setattr(
+        afg_cli, "SubprocessRunner", lambda: FakeRunner(version_output="openkos 0.7.0\n")
+    )
+    result = _derive("--source", "experimento-a-formal", "--source-kind", "c3")
+    assert result.exit_code == 0, result.output
+    target = dirs["query"] / "experimento-a-formal-c3-consulta"
+    manifest = json.loads((target / DERIVED_MANIFEST_NAME).read_text(encoding="utf-8"))
+    assert manifest["source_kind"] == "c3"
+    assert manifest["executable"] == afg_cli.get_settings().openkos_executable  # 0.7.0 -> pinned
+    assert (target / "ES2015" / "run-1" / "c3-manifest.json").is_file()
+    assert "--c3-derived" in _out(result)
+    relaxed = _derive(
+        "--source", "experimento-a-formal", "--source-kind", "c3", "--no-sufficiency-check"
+    )
+    assert relaxed.exit_code == 0, relaxed.output
+    assert (dirs["query"] / "experimento-a-formal-c3-consulta-sin-suficiencia").is_dir()
+
+
+def test_derive_c3_reads_only_the_c3_directory(dirs: dict[str, Path]) -> None:
+    # `experimento-a-hosted-x` exists as a C2 run but has no C3 base.
+    refused = _derive("--source", "experimento-a-hosted-x", "--source-kind", "c3")
+    assert refused.exit_code == 1
+    assert not dirs["query"].exists()
+
+
+def test_derive_rejects_an_unknown_source_kind(dirs: dict[str, Path]) -> None:
+    result = _derive("--source", "experimento-a-hosted-x", "--source-kind", "c9")
+    assert result.exit_code == 1 and "c9" in _out(result)
 
 
 # --- b --c2-derived ---------------------------------------------------------------------------
@@ -336,3 +384,171 @@ def test_a_derivation_with_another_base_seed_is_refused(dirs: dict[str, Path]) -
     )
     with pytest.raises(ValueError, match="seed"):
         afg_cli.make_c2_derived_condition("d")
+
+
+def _make_c3_derived(dirs: dict[str, Path], *, sufficiency: bool = True, name: str = "c3d") -> Path:
+    _c3_source(dirs["c3"] / "experimento-a-formal")
+    return derive_query_workspaces(
+        source_root=dirs["c3"] / "experimento-a-formal",
+        target_root=dirs["query"] / name,
+        settings=QuerySideSettings("qwen3:8b", 42, 0.1, 12288, sufficiency),
+        executable="/opt/openkos-0.7.0/bin/openkos",
+        runner=FakeRunner(version_output="openkos 0.7.0\n"),
+        source_kind="c3",
+    ).target_root
+
+
+def test_a_c2_consumer_refuses_a_c3_derivation(dirs: dict[str, Path]) -> None:
+    _make_c3_derived(dirs)
+    with pytest.raises(ValueError, match="C3"):
+        afg_cli.make_c2_derived_condition("c3d")
+
+
+# --- b --c3-derived ---------------------------------------------------------------------------
+
+
+class FakeC3(FakeC1):
+    condition_id = "C3"
+
+    def answer(self, question: Question) -> Answer:
+        return Answer(question_id=question.id, condition="C3", text="b", abstained=True)
+
+
+@pytest.fixture
+def c3_env(derived_env: dict[str, Any]) -> dict[str, Any]:
+    derived_env["monkeypatch"].setattr(afg_cli, "make_c3_derived_condition", lambda name: FakeC3())
+
+    class C3Probe(_FakeProbe):
+        def openkos_version(self) -> str | None:
+            return "0.7.0"  # the pinned OpenKOS that compiled the formal C3 bases
+
+    derived_env["monkeypatch"].setattr(
+        afg_cli, "make_provenance_probe", lambda executable=None: C3Probe()
+    )
+    return derived_env
+
+
+def _run3(env: dict[str, Any], *args: str) -> Any:
+    return _invoke(env, "--conditions", "c3", "--runs", "1", "--run-name", "m3", *args)
+
+
+def test_runs_c3_on_derived_bases_and_records_the_derivation(c3_env: dict[str, Any]) -> None:
+    _make_c3_derived(c3_env["dirs"])
+    result = _run3(c3_env, "--c3-derived", "c3d")
+    assert result.exit_code == 0, result.output
+    manifest = _manifest(c3_env, "m3")
+    assert manifest["conditions"] == ["C3"]
+    assert manifest["c2_extraction"] == "c3d"
+    assert manifest["c3_derived_from"] == "experimento-a-formal"
+    assert manifest["c3_openkos_executable"] == "/opt/openkos-0.7.0/bin/openkos"
+    assert manifest["sufficiency_check"] is True
+    assert manifest["environment"] == "hosted"
+    # the directory the run really queried, not the formal C3 base directory
+    assert manifest["c3_workspaces"] == afg_cli._short(afg_cli.OPENKOS_QUERY_WORKSPACES_DIR)
+    assert manifest["sufficiency_model"] == "gemma4:26b-a4b"
+    assert "c2_derived_from" not in manifest and "c2_workspaces_dir" not in manifest
+
+
+def test_a_relaxed_c3_run_needs_the_matching_flag_and_drops_the_sufficiency_model(
+    c3_env: dict[str, Any],
+) -> None:
+    _make_c3_derived(c3_env["dirs"], sufficiency=False)
+    refused = _run3(c3_env, "--c3-derived", "c3d")
+    assert refused.exit_code == 1 and "sufficiency" in _out(refused)
+    assert not c3_env["out"].exists()
+    # The sufficiency model is not even installed: a relaxed run must not require it.
+    c3_env["monkeypatch"].setattr(
+        afg_cli, "list_installed_models", lambda: ["qwen3:8b", "gpt-oss:20b", "bge-m3:latest"]
+    )
+    ok = _run3(c3_env, "--c3-derived", "c3d", "--no-sufficiency-check")
+    assert ok.exit_code == 0, ok.output
+    manifest = _manifest(c3_env, "m3")
+    assert manifest["sufficiency_check"] is False
+    assert manifest["sufficiency_model"] is None
+    assert manifest["sufficiency_model_digest"] is None
+
+
+def test_a_relaxed_c2_run_also_drops_the_sufficiency_model_from_the_provenance(
+    derived_env: dict[str, Any],
+) -> None:
+    _make_derived(derived_env["dirs"], sufficiency=False)
+    assert _run(derived_env, "--c2-derived", "d", "--no-sufficiency-check").exit_code == 0
+    manifest = _manifest(derived_env)
+    assert manifest["sufficiency_model"] is None and manifest["sufficiency_model_digest"] is None
+
+
+def test_c3_resume_with_other_derivation_or_sufficiency_is_refused(
+    c3_env: dict[str, Any],
+) -> None:
+    _make_c3_derived(c3_env["dirs"], name="c3d")
+    _make_c3_derived(c3_env["dirs"], name="c3e")
+    _make_c3_derived(c3_env["dirs"], sufficiency=False, name="c3r")
+    assert _run3(c3_env, "--c3-derived", "c3d").exit_code == 0
+    other = _run3(c3_env, "--c3-derived", "c3e")
+    assert other.exit_code == 1 and "c2_extraction" in _out(other)
+    relaxed = _run3(c3_env, "--c3-derived", "c3r", "--no-sufficiency-check")
+    assert relaxed.exit_code == 1 and "sufficiency_check" in _out(relaxed)
+
+
+def test_c3_resume_with_the_same_derivation_continues(c3_env: dict[str, Any]) -> None:
+    _make_c3_derived(c3_env["dirs"])
+    assert _run3(c3_env, "--c3-derived", "c3d").exit_code == 0
+    again = _run3(c3_env, "--c3-derived", "c3d")
+    assert again.exit_code == 0, again.output
+
+
+def test_a_c3_run_cannot_resume_a_formal_c3_run(c3_env: dict[str, Any]) -> None:
+    _make_c3_derived(c3_env["dirs"])
+    c3_env["monkeypatch"].setattr(afg_cli, "make_c3_condition", lambda run: FakeC3())
+    assert _run3(c3_env, "--c2-extraction", "experimento-a-formal").exit_code == 0
+    mixed = _run3(c3_env, "--c3-derived", "c3d")
+    assert mixed.exit_code == 1 and "c3_derived_from" in _out(mixed)
+
+
+@pytest.mark.parametrize(
+    ("args", "needle"),
+    [
+        (["--conditions", "c2", "--c3-derived", "c3d"], "--c3-derived"),
+        (["--conditions", "c2,c3", "--c3-derived", "c3d"], "--c3-derived"),
+        (["--conditions", "c3", "--c3-derived", "c3d", "--c2-extraction", "a"], "--c2-extraction"),
+        (["--conditions", "c3", "--c3-derived", "c3d", "--c2-derived", "d"], "--c2-derived"),
+        (["--conditions", "c3", "--c3-derived", "c3d", "--environment", "formal"], "formal"),
+        (["--conditions", "c3", "--no-sufficiency-check"], "sufficiency"),
+    ],
+)
+def test_incompatible_c3_options_are_refused_before_any_work(
+    c3_env: dict[str, Any], args: list[str], needle: str
+) -> None:
+    _make_c3_derived(c3_env["dirs"])
+    result = CliRunner().invoke(
+        afg_cli.app, ["experiment", "b", "--questions", str(c3_env["questions"]), *args]
+    )
+    assert result.exit_code == 1 and needle in _out(result)
+    assert not c3_env["out"].exists()
+
+
+def test_a_c2_derivation_is_refused_as_c3_and_the_other_way_round(dirs: dict[str, Path]) -> None:
+    _make_derived(dirs, name="c2d")
+    _make_c3_derived(dirs, name="c3d")
+    with pytest.raises(ValueError, match="C2"):
+        afg_cli.make_c3_derived_condition("c2d")
+    with pytest.raises(ValueError, match="C3"):
+        afg_cli.make_c2_derived_condition("c3d")
+
+
+def test_make_c3_derived_condition_uses_the_recorded_executable(dirs: dict[str, Path]) -> None:
+    from afg.conditions.c3_compiled_gold import CompiledGoldCondition
+
+    _make_c3_derived(dirs)
+    condition = afg_cli.make_c3_derived_condition("c3d")
+    assert isinstance(condition, CompiledGoldCondition)
+    assert condition.extraction_run == "c3d" and condition.base_dir == dirs["query"]
+    assert condition.settings.executable == "/opt/openkos-0.7.0/bin/openkos"
+    assert condition.settings.base_seed == 42
+
+
+def test_a_missing_c3_derivation_is_refused_with_the_command_to_make_it(
+    c3_env: dict[str, Any],
+) -> None:
+    result = _run3(c3_env, "--c3-derived", "nope")
+    assert result.exit_code == 1 and "--source-kind c3" in _out(result)

@@ -17,7 +17,7 @@ from afg.extraction.openkos.query import (
     require_reproducible,
     run_query,
 )
-from tests.openkos_query import QueryRunner, query_report
+from tests.openkos_query import RELAXED_SUFFICIENCY, QueryRunner, query_report
 
 
 def test_builds_the_exact_arguments_and_runs_in_the_workspace(tmp_path: Path) -> None:
@@ -131,3 +131,12 @@ def test_temperature_is_compared_as_a_float_not_by_text() -> None:
     require_reproducible(
         parse_query_report(_llm(temperature=near)), expected_seed=42, expected_temperature=0.1
     )
+
+
+def test_parses_a_report_whose_sufficiency_check_is_off(tmp_path: Path) -> None:
+    runner = QueryRunner([query_report(sufficiency=dict(RELAXED_SUFFICIENCY))])
+    report = run_query(runner, "openkos", tmp_path, "q", limit=5)
+    sufficiency = report.sufficiency
+    assert (sufficiency.enabled, sufficiency.invoked, sufficiency.refused) == (False, False, False)
+    assert sufficiency.degraded is False and sufficiency.raw_reply is None
+    assert report.outcome == "answered"

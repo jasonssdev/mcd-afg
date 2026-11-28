@@ -201,6 +201,8 @@ DERIVATION_IDENTITY_DEFAULTS: Mapping[str, Any] = {
     "c2_workspaces_dir": None,
     "c2_derived_from": None,
     "c2_openkos_executable": None,
+    "c3_derived_from": None,
+    "c3_openkos_executable": None,
     "sufficiency_check": True,
     "environment": "formal",
 }

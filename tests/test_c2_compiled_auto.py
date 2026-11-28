@@ -29,7 +29,7 @@ from tests.openkos_bundle import (
     write_decision,
     write_meeting,
 )
-from tests.openkos_query import QueryRunner, query_report
+from tests.openkos_query import RELAXED_SUFFICIENCY, QueryRunner, query_report
 
 MEETINGS = ("ES2015a", "ES2015b", "ES2015c", "ES2015d")
 SETTINGS = OpenKosRunSettings("openkos", "qwen3:8b", "bge-m3", base_seed=42, temperature=0.1)
@@ -311,3 +311,10 @@ def test_temperature_other_than_configured_raises(env: dict[str, Path]) -> None:
     report["llm"]["temperature"] = 0.9
     with pytest.raises(QueryRejectedError, match="temperature"):
         make(env, QueryRunner([report])).answer(question())
+
+
+def test_trace_of_a_relaxed_workspace_records_the_check_as_off(env: dict[str, Path]) -> None:
+    report = _seeded(43, sufficiency=dict(RELAXED_SUFFICIENCY))
+    _, trace = make(env, QueryRunner([report])).answer_with_trace(question())
+    data = json.loads(json.dumps(asdict(trace), default=str))
+    assert data["sufficiency"] == RELAXED_SUFFICIENCY

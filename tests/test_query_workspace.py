@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -17,6 +18,7 @@ from afg.extraction.openkos.query_workspace import (
     derive_query_workspaces,
     executable_for_version,
     load_derived_manifest,
+    source_openkos_version,
 )
 from afg.extraction.openkos.workspace import read_config_value
 from tests.openkos_fake import FakeRunner
@@ -279,3 +281,118 @@ def test_executable_for_version_maps_each_known_version() -> None:
     assert executable_for_version("0.7.3", **kwargs) == "/h/openkos"
     with pytest.raises(ExecutableVersionError, match=r"0\.7\.2"):
         executable_for_version("0.7.2", **kwargs)
+
+
+# --- C3 bases as the source (issue #337) ------------------------------------------------------
+
+C3_YAML = (
+    "model: qwen3:8b\nembedding_model: bge-m3\nbackend: ollama\n"
+    "# seed: 42\n# temperature: 0.1\n# context_window: 24576\n# sufficiency_check: true\n"
+)
+
+
+def _c3_pair(
+    root: Path, series: str, run: int, *, version: str | None = "0.7.0", manifest: bool = True
+) -> None:
+    """A C3 base: the manifest lives INSIDE the workspace and there is no sibling manifest."""
+    workspace = root / series / f"run-{run}"
+    (workspace / "bundle" / "decisions").mkdir(parents=True)
+    (workspace / ".openkos").mkdir()
+    (workspace / "openkos.yaml").write_text(C3_YAML, encoding="utf-8")
+    (workspace / "bundle" / "decisions" / "d.md").write_text("gold\n", encoding="utf-8")
+    (workspace / ".openkos" / "vectors.db").write_bytes(b"\x00\x01")
+    if manifest:
+        (workspace / "c3-manifest.json").write_text(
+            json.dumps({"openkos_version": version, "series_id": series, "run": run}),
+            encoding="utf-8",
+        )
+
+
+@pytest.fixture
+def c3_source(tmp_path: Path) -> Path:
+    root = tmp_path / "c3-source"
+    for series in ("AA0001", "BB0002"):
+        for run in (0, 1):
+            _c3_pair(root, series, run)
+    return root
+
+
+def _derive_c3(source: Path, tmp_path: Path, **kw):  # type: ignore[no-untyped-def]
+    return derive_query_workspaces(
+        source_root=source,
+        target_root=tmp_path / "derived",
+        settings=kw.pop("settings", SETTINGS),
+        executable="/opt/openkos-0.7.0/bin/openkos",
+        runner=kw.pop("runner", FakeRunner(version_output="openkos 0.7.0\n")),
+        source_kind="c3",
+        **kw,
+    )
+
+
+def test_a_c2_source_is_not_a_c3_source(source: Path, tmp_path: Path) -> None:
+    # No workspace of a C2 run carries c3-manifest.json: nothing to derive as C3.
+    with pytest.raises(FileNotFoundError):
+        _derive_c3(source, tmp_path)
+
+
+def test_a_c3_source_is_not_a_c2_source(c3_source: Path, tmp_path: Path) -> None:
+    # The default kind is C2: a C3 base has no sibling run-r.manifest.json.
+    with pytest.raises(FileNotFoundError):
+        _derive(c3_source, tmp_path)
+
+
+def test_a_c3_base_is_derived_by_its_in_workspace_manifest(c3_source: Path, tmp_path: Path) -> None:
+    result = _derive_c3(c3_source, tmp_path, settings=replace(SETTINGS, sufficiency_check=False))
+    assert result.openkos_version == "0.7.0"
+    assert len(result.pairs) == 4
+    copy = result.target_root / "AA0001" / "run-1"
+    assert (copy / "c3-manifest.json").is_file()  # the C3 condition requires it
+    text = (copy / "openkos.yaml").read_text(encoding="utf-8")
+    assert read_config_value(text, "sufficiency_check") == "false"
+    assert read_config_value(text, "seed") == "43"
+
+
+def test_a_derived_c3_base_records_that_it_is_c3(c3_source: Path, tmp_path: Path) -> None:
+    result = _derive_c3(c3_source, tmp_path)
+    loaded = load_derived_manifest(result.target_root)
+    assert loaded.source_kind == "c3"
+    assert loaded.openkos_version == "0.7.0"
+    assert loaded.source_run == "c3-source"
+
+
+def test_a_c2_derivation_records_that_it_is_c2(source: Path, tmp_path: Path) -> None:
+    assert load_derived_manifest(_derive(source, tmp_path).target_root).source_kind == "c2"
+
+
+def test_a_manifest_without_source_kind_reads_as_c2(source: Path, tmp_path: Path) -> None:
+    result = _derive(source, tmp_path)
+    data = json.loads(result.manifest_path.read_text(encoding="utf-8"))
+    del data["source_kind"]
+    result.manifest_path.write_text(json.dumps(data), encoding="utf-8")
+    assert load_derived_manifest(result.target_root).source_kind == "c2"
+
+
+def test_the_c3_source_is_never_touched(c3_source: Path, tmp_path: Path) -> None:
+    before = _fingerprint(c3_source)
+    _derive_c3(c3_source, tmp_path)
+    assert _fingerprint(c3_source) == before
+
+
+def test_c3_pairs_without_a_manifest_or_version_are_skipped(
+    c3_source: Path, tmp_path: Path
+) -> None:
+    _c3_pair(c3_source, "CC0003", 0, manifest=False)
+    _c3_pair(c3_source, "CC0003", 1, version=None)
+    result = _derive_c3(c3_source, tmp_path)
+    assert load_derived_manifest(result.target_root).skipped == ("CC0003/run-0", "CC0003/run-1")
+    assert not (result.target_root / "CC0003").exists()
+
+
+def test_mixed_c3_versions_are_refused(c3_source: Path, tmp_path: Path) -> None:
+    _c3_pair(c3_source, "CC0003", 0, version="0.7.3")
+    with pytest.raises(ExecutableVersionError, match="more than one"):
+        _derive_c3(c3_source, tmp_path)
+
+
+def test_source_openkos_version_reads_the_c3_manifest(c3_source: Path) -> None:
+    assert source_openkos_version(c3_source, source_kind="c3") == "0.7.0"

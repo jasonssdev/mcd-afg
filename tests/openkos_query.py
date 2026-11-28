@@ -11,6 +11,15 @@ from typing import Any
 from afg.extraction.openkos.commands import CommandResult
 from tests.openkos_fake import INGEST_HELP, QUERY_HELP, ok
 
+RELAXED_SUFFICIENCY: dict[str, Any] = {
+    "enabled": False,
+    "invoked": False,
+    "refused": False,
+    "degraded": False,
+    "raw_reply": None,
+}
+"""The ``sufficiency`` block of a report whose workspace has ``sufficiency_check: false``."""
+
 
 def query_report(**overrides: Any) -> dict[str, Any]:
     """An ``answered`` schema-v1 report citing one decision; override any top-level key."""
