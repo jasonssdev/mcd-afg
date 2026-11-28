@@ -62,7 +62,9 @@ __all__ = [
     "analyze_runs",
     "bootstrap_mean_interval",
     "intervals_disjoint_above",
+    "question_scores",
     "report_to_dict",
+    "unsupported_answer_rate",
 ]
 
 ALL_STRATA = "ALL"
@@ -343,6 +345,19 @@ def _wrong_among_answered(record: Record) -> float | None:
     return None if correct is None else 1.0 - correct
 
 
+def unsupported_answer_rate(record: Record) -> float | None:
+    """ADR 0027: 1 when the run answers (no abstention) and the judge marks the evidence as not
+    supporting it, 0 otherwise (abstentions count as 0); ``None`` for an unjudged record.
+
+    Deliberately NOT in :data:`EXTRACTORS`: registering it would add a metric to every cell of the
+    formal tables. :mod:`afg.experiments.sufficiency_sensitivity` is its only consumer.
+    """
+    supported = _verdict_flag("evidence_supported")(record)
+    if supported is None:
+        return None
+    return 0.0 if _abstained(record) else 1.0 - supported
+
+
 EXTRACTORS: dict[str, Extractor] = {
     "correct": _verdict_flag("correct"),
     "evidence_supported": _verdict_flag("evidence_supported"),
@@ -366,6 +381,11 @@ def _question_scores(records: Iterable[Record], extract: Extractor) -> dict[str,
         if value is not None:
             per_question.setdefault(str(record["question_id"]), []).append(value)
     return {q: (_mean(v), len(v)) for q, v in per_question.items()}
+
+
+def question_scores(records: Iterable[Record], extract: Extractor) -> dict[str, tuple[float, int]]:
+    """Public view of :func:`_question_scores` for the sensitivity analysis."""
+    return _question_scores(records, extract)
 
 
 def bootstrap_mean_interval(values: Sequence[float], settings: IntervalSettings) -> BootstrapCI:
