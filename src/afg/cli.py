@@ -4274,6 +4274,108 @@ def experiment_b_hosted_compare(
     console.print(f"Guardado en {_short(json_path)} y {_short(csv_path)}.")
 
 
+@experiment_app.command("b-sufficiency-compare")
+def experiment_b_sufficiency_compare(
+    c2_relaxed: Annotated[
+        str, typer.Option("--c2-relaxed", help="Corrida de C2 con el chequeo relajado.")
+    ],
+    c2_strict: Annotated[
+        str, typer.Option("--c2-strict", help="Corrida de C2 con el chequeo activo.")
+    ],
+    c3_relaxed: Annotated[
+        str, typer.Option("--c3-relaxed", help="Corrida de C3 con el chequeo relajado.")
+    ],
+    c3_strict: Annotated[
+        str, typer.Option("--c3-strict", help="Corrida de C3 con el chequeo activo.")
+    ],
+    c1_run: Annotated[
+        str,
+        typer.Option("--c1", help="C1 con la infraestructura actual (Ollama 0.40.16)."),
+    ] = "experimento-b-c1-ollama-0-40-16",
+    c2_formal: Annotated[
+        str, typer.Option("--c2-formal", help="Corrida formal con C2 estricto (Ollama 0.32.9).")
+    ] = "experimento-b-formal",
+    c3_formal: Annotated[
+        str, typer.Option("--c3-formal", help="Corrida formal con C3 estricto (Ollama 0.32.9).")
+    ] = "experimento-b-formal",
+) -> None:
+    """Compara C2 y C3 con el chequeo de suficiencia relajado frente al activo (ADR 0027).
+
+    Lee `reports/experiment-b/<corrida>/` de cada corrida y valida que el `sufficiency_check`
+    de su manifiesto corresponda a su rol, que las preguntas coincidan y que C1 y las cuatro
+    corridas compartan entorno y versión de Ollama. La comparación principal es «relajado -
+    estricto» por condición en E1-E3 juntos (bootstrap por preguntas del criterio D16, nivel
+    97,5 %), con dos diferencias, la corrección y la tasa de respuestas sin respaldo, y el
+    veredicto «mejora», «cambia abstenciones por respuestas sin respaldo», «empeora» o «sin
+    diferencia demostrada». Agrega, al 95 %, el descriptivo por estrato (E4 aparte) y las
+    diferencias frente a C1, frente a la corrida formal estricta y «C3 relajado - C2 relajado».
+    Escribe `comparacion.json` y `.csv` en `reports/experiment-b/sensibilidad-suficiencia/`.
+    Es descriptivo y no llama a ningún modelo.
+    """
+    import json
+
+    from rich.table import Table
+
+    from afg.evaluation.scoring import DevelopmentResultError, interval_settings_from_config
+    from afg.experiments.runner import MANIFEST_FILE, RECORDS_FILE, load_records
+    from afg.experiments.sufficiency_sensitivity import (
+        SensitivityPairingError,
+        SensitivityRun,
+        SensitivitySpec,
+        build_sensitivity,
+        write_sensitivity,
+    )
+
+    names = {
+        "c2_relaxed": c2_relaxed,
+        "c2_strict": c2_strict,
+        "c3_relaxed": c3_relaxed,
+        "c3_strict": c3_strict,
+        "c1": c1_run,
+        "c2_formal": c2_formal,
+        "c3_formal": c3_formal,
+    }
+    runs: dict[str, SensitivityRun] = {}
+    for role, name in names.items():
+        folder = EXPERIMENT_B_DIR / name
+        records = load_records(folder / RECORDS_FILE, latest_only=True)
+        if not records:
+            console.print(
+                f"[bold red]{role}: no hay registros en {escape(_short(folder))}.[/bold red]"
+            )
+            raise typer.Exit(code=1)
+        manifest_path = folder / MANIFEST_FILE
+        manifest = (
+            json.loads(manifest_path.read_text(encoding="utf-8"))
+            if manifest_path.is_file()
+            else None
+        )
+        runs[role] = SensitivityRun(name=name, records=records, manifest=manifest)
+    spec = SensitivitySpec(interval=interval_settings_from_config())
+    try:
+        payload = build_sensitivity(runs, spec)
+    except (SensitivityPairingError, DevelopmentResultError) as exc:
+        console.print(f"[bold red]{escape(str(exc))}[/bold red]")
+        raise typer.Exit(code=1) from exc
+    json_path, csv_path = write_sensitivity(payload, EXPERIMENT_B_DIR / "sensibilidad-suficiencia")
+
+    level = payload["principal"]["level"]
+    table = Table(title=f"Chequeo de suficiencia: relajado - estricto, E1-E3 (nivel {level:.3f})")
+    for column in ("Condición", "Δ corrección", "Δ sin respaldo", "Veredicto"):
+        table.add_column(column)
+    for condition, entry in payload["principal"]["conditions"].items():
+        correct, unsupported = entry["correct"], entry["unsupported_answer_rate"]
+        table.add_row(
+            condition,
+            f"{correct['difference']:+.3f} [{correct['lower']:+.3f}, {correct['upper']:+.3f}]",
+            f"{unsupported['difference']:+.3f} "
+            f"[{unsupported['lower']:+.3f}, {unsupported['upper']:+.3f}]",
+            entry["verdict"],
+        )
+    console.print(table)
+    console.print(f"Guardado en {_short(json_path)} y {_short(csv_path)}.")
+
+
 @experiment_app.command("b-derive")
 def experiment_b_derive(
     source: Annotated[
