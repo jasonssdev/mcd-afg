@@ -227,6 +227,10 @@ from afg.extraction.openkos.gold_bundle import (
     load_gold_relations,
 )
 from afg.extraction.openkos.query_workspace import (
+    SOURCE_KIND_C2,
+    SOURCE_KIND_C3,
+    SOURCE_KINDS,
+    DerivedManifest,
     DerivedWorkspaceExistsError,
     ExecutableVersionError,
     QuerySideSettings,
@@ -3769,6 +3773,39 @@ def make_c2_condition(extraction_run: str) -> CompiledAutoCondition:
     )
 
 
+def _load_derivation(derived_run: str, source_kind: str) -> DerivedManifest:
+    """The derivation ``derived_run`` of the given kind, checked against the run's base seed.
+
+    Raises:
+        ValueError: it does not exist, it is of the other kind (a C2 derivation is never queried
+            as C3 and the other way round) or it was made with another base seed.
+    """
+    try:
+        derived = load_derived_manifest(OPENKOS_QUERY_WORKSPACES_DIR / derived_run)
+    except FileNotFoundError as exc:
+        flag = " --source-kind c3" if source_kind == SOURCE_KIND_C3 else ""
+        raise ValueError(
+            f"No hay espacios de trabajo derivados {derived_run!r} en "
+            f"{_short(OPENKOS_QUERY_WORKSPACES_DIR)}. Derívalos antes con `afg experiment "
+            f"b-derive --source <corrida-de-extraccion>{flag} --name {derived_run}`."
+        ) from exc
+    if derived.source_kind != source_kind:
+        wanted, found = source_kind.upper(), derived.source_kind.upper()
+        flag = "--c3-derived" if derived.source_kind == SOURCE_KIND_C3 else "--c2-derived"
+        raise ValueError(
+            f"La derivación {derived_run!r} es de {found} y se pidió como {wanted}: "
+            f"consúltala con `{flag}`."
+        )
+    base_seed = openkos_run_settings().base_seed
+    if derived.settings.get("base_seed") != base_seed:
+        raise ValueError(
+            f"La derivación {derived_run!r} usa la semilla base {derived.settings.get('base_seed')}"
+            f" y [shared_budget] fija {base_seed}: el seed de cada espacio no coincidiría "
+            "con el de la corrida. Deriva de nuevo con `--overwrite`."
+        )
+    return derived
+
+
 def make_c2_derived_condition(derived_run: str) -> CompiledAutoCondition:
     """C2 wired to the query workspaces ``afg experiment b-derive`` derived (ADR 0026, am. 3).
 
@@ -3776,26 +3813,13 @@ def make_c2_derived_condition(derived_run: str) -> CompiledAutoCondition:
     that compiled the workspaces.
 
     Raises:
-        ValueError: the derivation does not exist or was made with another base seed.
+        ValueError: the derivation does not exist, is not a C2 derivation or was made with
+            another base seed.
     """
-    try:
-        derived = load_derived_manifest(OPENKOS_QUERY_WORKSPACES_DIR / derived_run)
-    except FileNotFoundError as exc:
-        raise ValueError(
-            f"No hay espacios de trabajo derivados {derived_run!r} en "
-            f"{_short(OPENKOS_QUERY_WORKSPACES_DIR)}. Derívalos antes con `afg experiment "
-            f"b-derive --source <corrida-de-extraccion> --name {derived_run}`."
-        ) from exc
-    settings = openkos_run_settings()
-    if derived.settings.get("base_seed") != settings.base_seed:
-        raise ValueError(
-            f"La derivación {derived_run!r} usa la semilla base {derived.settings.get('base_seed')}"
-            f" y [shared_budget] fija {settings.base_seed}: el seed de cada espacio no coincidiría "
-            "con el de la corrida. Deriva de nuevo con `--overwrite`."
-        )
+    derived = _load_derivation(derived_run, SOURCE_KIND_C2)
     return CompiledAutoCondition(
         runner=SubprocessRunner(),
-        settings=replace(settings, executable=derived.executable),
+        settings=replace(openkos_run_settings(), executable=derived.executable),
         extraction_run=derived_run,
         base_dir=OPENKOS_QUERY_WORKSPACES_DIR,
         transcripts_dir=TRANSCRIPTS_DIR,
@@ -4237,15 +4261,27 @@ def experiment_b_derive(
         typer.Option(
             "--source",
             help="`--run-name` de la corrida de extracción cuyos espacios de trabajo se derivan "
-            "(en `data/interim/openkos/`): un modelo de pago, la línea base 0.7.3 o la formal.",
+            "(en `data/interim/openkos/`): un modelo de pago, la línea base 0.7.3 o la formal. "
+            "Con `--source-kind c3`, la corrida de la que `afg c3 build` compiló las bases "
+            "(en `data/interim/openkos-c3/`).",
         ),
     ],
+    source_kind: Annotated[
+        str,
+        typer.Option(
+            "--source-kind",
+            help="`c2` (por defecto): espacios de `afg experiment a`. `c3`: bases de `afg c3 "
+            "build` (issue #337, ADR 0027); se consultan con `afg experiment b --conditions c3 "
+            "--c3-derived`.",
+        ),
+    ] = SOURCE_KIND_C2,
     name: Annotated[
         str | None,
         typer.Option(
             "--name",
             help="Nombre de la carpeta derivada en `data/interim/openkos-query/` (por defecto "
-            "`<corrida>-consulta`, o `<corrida>-consulta-sin-suficiencia`).",
+            "`<corrida>-consulta`, o `<corrida>-consulta-sin-suficiencia`; con `--source-kind "
+            "c3`, `<corrida>-c3-consulta` y `<corrida>-c3-consulta-sin-suficiencia`).",
         ),
     ] = None,
     sufficiency_check: Annotated[
@@ -4292,20 +4328,33 @@ def experiment_b_derive(
     `--no-sufficiency-check` además relaja el chequeo de suficiencia (issue #337). Registra en
     `derived-manifest.json` el ejecutable y la versión de OpenKOS con que debe consultarse, que
     `afg experiment b --c2-derived` lee de ahí. No llama a ningún modelo.
+
+    Con `--source-kind c3` deriva las bases de C3 que compiló `afg c3 build` (se reconocen por su
+    `c3-manifest.json`, que la copia conserva) y registra en `derived-manifest.json` que son de
+    C3: `afg experiment b --c3-derived` las consulta y `--c2-derived` las rechaza.
     """
     import os
 
     from afg.experiments.hosted_extraction import load_hosted_config, resolve_executable
     from afg.experiments.pinned_environment import load_pinned_environment
 
-    source_root = OPENKOS_WORKSPACES_DIR / source
-    target_name = name or f"{source}-consulta" + ("" if sufficiency_check else "-sin-suficiencia")
+    if source_kind not in SOURCE_KINDS:
+        console.print(
+            f"[bold red]Tipo de origen desconocido: {escape(source_kind)}. Opciones: "
+            f"{', '.join(SOURCE_KINDS)}.[/bold red]"
+        )
+        raise typer.Exit(code=1)
+    is_c3 = source_kind == SOURCE_KIND_C3
+    source_root = (OPENKOS_C3_WORKSPACES_DIR if is_c3 else OPENKOS_WORKSPACES_DIR) / source
+    target_name = name or f"{source}{'-c3' if is_c3 else ''}-consulta" + (
+        "" if sufficiency_check else "-sin-suficiencia"
+    )
     try:
         executable = openkos_executable
         if executable is None:
             hosted = load_hosted_config()
             executable = executable_for_version(
-                source_openkos_version(source_root, series),
+                source_openkos_version(source_root, series, source_kind),
                 pinned_version=load_pinned_environment().openkos_version,
                 pinned_executable=get_settings().openkos_executable,
                 hosted_version=hosted.required_version,
@@ -4332,6 +4381,7 @@ def experiment_b_derive(
             runner=SubprocessRunner(),
             series=tuple(series) if series else None,
             overwrite=overwrite,
+            source_kind=source_kind,
         )
     except (
         FileNotFoundError,
@@ -4352,8 +4402,9 @@ def experiment_b_derive(
             f"[yellow]Sin terminar en la corrida de origen y omitidos: "
             f"{escape(', '.join(result.skipped))}.[/yellow]"
         )
+    options = "c3 --c3-derived" if is_c3 else "c2 --c2-derived"
     console.print(
-        f"Úsalos con `afg experiment b --conditions c2 --c2-derived {escape(target_name)}"
+        f"Úsalos con `afg experiment b --conditions {options} {escape(target_name)}"
         f"{'' if sufficiency_check else ' --no-sufficiency-check'}`."
     )
 

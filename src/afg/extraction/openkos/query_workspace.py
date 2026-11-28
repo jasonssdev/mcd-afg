@@ -22,6 +22,11 @@ byte; nothing is re-extracted and no OpenKOS command other than ``--version`` ru
 of an extraction run must be queried with the executable of the version that compiled them, so the
 derivation records that executable and its version in ``derived-manifest.json`` and
 ``afg experiment b`` reads them from there.
+
+A C3 base (``afg c3 build``) can be the source too (issue #337, ADR 0027): its finished pairs are
+recognised by the ``c3-manifest.json`` INSIDE the workspace, which also gives the OpenKOS version.
+The copy keeps that file, and ``derived-manifest.json`` records ``source_kind: c3``, so a C2
+consumer refuses a C3 derivation and the other way round.
 """
 
 from __future__ import annotations
@@ -37,6 +42,7 @@ from typing import Any
 
 from afg.extraction.openkos.capabilities import parse_version
 from afg.extraction.openkos.commands import CommandRunner, OpenKosError
+from afg.extraction.openkos.gold_bundle import MANIFEST_NAME as C3_MANIFEST_NAME
 from afg.extraction.openkos.workspace import (
     drop_config_keys,
     ensure_config_keys,
@@ -46,8 +52,11 @@ from afg.extraction.openkos.workspace import (
 from afg.extraction.openkos_adapter import project_relative
 
 __all__ = [
+    "C3_MANIFEST_NAME",
     "DERIVED_GENERATOR",
     "DERIVED_MANIFEST_NAME",
+    "SOURCE_KIND_C2",
+    "SOURCE_KIND_C3",
     "DerivationResult",
     "DerivedManifest",
     "DerivedWorkspaceExistsError",
@@ -62,6 +71,9 @@ __all__ = [
 DERIVED_GENERATOR = "afg/query-derive"
 DERIVED_MANIFEST_NAME = "derived-manifest.json"
 SCHEMA_VERSION = 1
+SOURCE_KIND_C2 = "c2"
+SOURCE_KIND_C3 = "c3"
+SOURCE_KINDS: tuple[str, ...] = (SOURCE_KIND_C2, SOURCE_KIND_C3)
 QUERY_BACKEND = "ollama"
 DROPPED_KEYS: tuple[str, ...] = ("base_url", "embedding_base_url", "reasoning_effort")
 """Provider keys a hosted workspace carries and the ``ollama`` backend must not (the last one is
@@ -113,6 +125,7 @@ class DerivedManifest:
     settings: dict[str, Any]
     pairs: tuple[dict[str, Any], ...]
     skipped: tuple[str, ...]
+    source_kind: str = SOURCE_KIND_C2
 
 
 def executable_for_version(
@@ -140,13 +153,29 @@ def executable_for_version(
     )
 
 
+def _finished_version(series_dir: Path, workspace: Path, source_kind: str) -> str | None:
+    """The OpenKOS version of a finished pair, or ``None`` when the pair is not finished."""
+    if source_kind == SOURCE_KIND_C3:
+        manifest = workspace / C3_MANIFEST_NAME  # written last by `afg c3 build`, inside
+        if not manifest.is_file():
+            return None
+        version = json.loads(manifest.read_text(encoding="utf-8")).get("openkos_version")
+        return None if version is None else str(version)
+    manifest = series_dir / f"{workspace.name}.manifest.json"
+    if not manifest.is_file():
+        return None
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    return data.get("openkos_version") if data.get("status") == "ok" else None
+
+
 def _source_pairs(
-    source_root: Path, series: Sequence[str] | None
+    source_root: Path, series: Sequence[str] | None, source_kind: str = SOURCE_KIND_C2
 ) -> tuple[list[tuple[str, int, str]], list[str]]:
     """``(series, run, openkos_version)`` of every finished pair, and the skipped ones.
 
-    A pair is finished when its ``run-<r>.manifest.json`` (written last by the extraction) says
-    ``status: ok`` and its bundle exists.
+    A C2 pair is finished when its ``run-<r>.manifest.json`` (written last by the extraction)
+    says ``status: ok``; a C3 pair when its ``c3-manifest.json`` records the version. Either
+    way its bundle must exist.
     """
     pairs: list[tuple[str, int, str]] = []
     skipped: list[str] = []
@@ -158,12 +187,7 @@ def _source_pairs(
             if match is None or not workspace.is_dir():
                 continue
             run = int(match.group(1))
-            manifest = series_dir / f"{workspace.name}.manifest.json"
-            version: str | None = None
-            if manifest.is_file():
-                data = json.loads(manifest.read_text(encoding="utf-8"))
-                if data.get("status") == "ok":
-                    version = data.get("openkos_version")
+            version = _finished_version(series_dir, workspace, source_kind)
             if version is None or not (workspace / "bundle").is_dir():
                 skipped.append(f"{series_dir.name}/{workspace.name}")
                 continue
@@ -172,11 +196,11 @@ def _source_pairs(
 
 
 def _inspect_source(
-    source_root: Path, series: Sequence[str] | None
+    source_root: Path, series: Sequence[str] | None, source_kind: str = SOURCE_KIND_C2
 ) -> tuple[list[tuple[str, int, str]], list[str], str]:
     if not source_root.is_dir():
         raise FileNotFoundError(f"No source run at {source_root}.")
-    pairs, skipped = _source_pairs(source_root, series)
+    pairs, skipped = _source_pairs(source_root, series, source_kind)
     if not pairs:
         raise FileNotFoundError(f"No finished workspace in {source_root}.")
     versions = {version for _, _, version in pairs}
@@ -188,14 +212,16 @@ def _inspect_source(
     return pairs, skipped, next(iter(versions))
 
 
-def source_openkos_version(source_root: Path, series: Sequence[str] | None = None) -> str:
+def source_openkos_version(
+    source_root: Path, series: Sequence[str] | None = None, source_kind: str = SOURCE_KIND_C2
+) -> str:
     """The single OpenKOS version that compiled the finished workspaces of ``source_root``.
 
     Raises:
         FileNotFoundError: no source run or no finished workspace.
         ExecutableVersionError: the source mixes versions.
     """
-    return _inspect_source(source_root, series)[2]
+    return _inspect_source(source_root, series, source_kind)[2]
 
 
 def _set_key(text: str, key: str, value: str, *, executable: str, version: str) -> str:
@@ -234,6 +260,7 @@ def derive_query_workspaces(
     series: Sequence[str] | None = None,
     overwrite: bool = False,
     generated_at: str | None = None,
+    source_kind: str = SOURCE_KIND_C2,
 ) -> DerivationResult:
     """Copy the finished workspaces of ``source_root`` to ``target_root`` with query-side config.
 
@@ -246,8 +273,11 @@ def derive_query_workspaces(
         DerivedWorkspaceExistsError: ``target_root`` exists and ``overwrite`` is false.
         ExecutableVersionError: the source mixes versions or ``executable`` is another one.
         MissingCapabilitiesError: a key to write is unknown to the source's OpenKOS version.
+        ValueError: ``source_kind`` is neither ``c2`` nor ``c3``.
     """
-    pairs, skipped, version = _inspect_source(source_root, series)
+    if source_kind not in SOURCE_KINDS:
+        raise ValueError(f"Unknown source kind {source_kind!r}; expected one of {SOURCE_KINDS}.")
+    pairs, skipped, version = _inspect_source(source_root, series, source_kind)
     reported = runner.run([executable, "--version"])
     actual = parse_version(reported.stdout) if reported.returncode == 0 else None
     if actual != version:
@@ -279,6 +309,7 @@ def derive_query_workspaces(
             "schema_version": SCHEMA_VERSION,
             "generated_by": DERIVED_GENERATOR,
             "generated_at": generated_at or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "source_kind": source_kind,
             "source_run": source_root.name,
             "source_root": project_relative(source_root),
             "workspace": project_relative(target_root),
@@ -336,4 +367,5 @@ def load_derived_manifest(target_root: Path) -> DerivedManifest:
         settings=dict(data["settings"]),
         pairs=tuple(data["pairs"]),
         skipped=tuple(data["skipped"]),
+        source_kind=str(data.get("source_kind", SOURCE_KIND_C2)),
     )
