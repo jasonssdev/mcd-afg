@@ -268,6 +268,60 @@ def abstention_causes(records: Iterable[Mapping[str, Any]]) -> AbstentionCauses:
     )
 
 
+@dataclass(frozen=True, slots=True)
+class AbstentionSupport:
+    """Abstentions of one condition and stratum, and how many the judge marked supported."""
+
+    n_abstained: int
+    n_judged: int
+    """Abstentions that carry a verdict (an error or a judge failure leaves none)."""
+    n_supported: int
+    """Abstentions the judge marked ``evidence_supported = true``."""
+
+
+def abstention_support(
+    records: Iterable[Mapping[str, Any]],
+) -> dict[tuple[str, str], AbstentionSupport]:
+    """Per ``(condition, stratum label)``: abstentions and how many the judge marked supported.
+
+    It backs the ADR 0027 figure: outside E4 the judge marks most abstentions of C2 and C3 as
+    supported, so ``evidence_supported`` over all answers drops by construction when the
+    sufficiency check is relaxed. Cells without abstentions are absent.
+    """
+    cells: dict[tuple[str, str], list[int]] = {}
+    for record in records:
+        if not bool((record.get("answer") or {}).get("abstained")):
+            continue
+        key = (str(record["condition"]), _stratum_label(str(record["stratum"])))
+        counts = cells.setdefault(key, [0, 0, 0])
+        counts[0] += 1
+        verdict = record.get("verdict") or {}
+        if verdict:
+            counts[1] += 1
+            counts[2] += verdict.get("evidence_supported") is True
+    return {key: AbstentionSupport(*counts) for key, counts in cells.items()}
+
+
+def abstention_support_total(
+    cells: Mapping[tuple[str, str], AbstentionSupport],
+    *,
+    conditions: Iterable[str],
+    exclude_strata: Iterable[str] = (),
+) -> AbstentionSupport:
+    """Sum of the cells of ``conditions`` outside ``exclude_strata``."""
+    wanted, skipped = set(conditions), set(exclude_strata)
+    chosen = [
+        cell
+        for (condition, stratum), cell in cells.items()
+        if condition in wanted and stratum not in skipped
+    ]
+    return AbstentionSupport(
+        n_abstained=sum(c.n_abstained for c in chosen),
+        n_judged=sum(c.n_judged for c in chosen),
+        n_supported=sum(c.n_supported for c in chosen),
+    )
+
+
 def citation_tally(records: Sequence[Mapping[str, Any]]) -> CitationTally:
     """Tally the deterministic citation outcome of answered records with at least one citation."""
     correct = incorrect = with_marker = with_correct_answer = 0
