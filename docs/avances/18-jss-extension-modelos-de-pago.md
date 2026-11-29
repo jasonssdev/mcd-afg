@@ -4,8 +4,8 @@
 |---|---|
 | **Documento** | 18 — Extensión con modelos de pago |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 1.0 |
-| **Fecha** | 2026-11-28 |
+| **Versión** | 2.0 |
+| **Fecha** | 2026-11-29 |
 | **Estado** | Vigente |
 
 ## Historial de versiones
@@ -13,6 +13,7 @@
 | Versión | Fecha | Cambio | Motivo |
 |---|---|---|---|
 | 1.0 | 2026-11-28 | Versión inicial. Resultado general de la extensión del Experimento A con seis modelos de pago (dos de OpenAI, dos de Anthropic y dos de Google): comparación lado a lado de calidad, veredicto, tiempo y costo, efecto de la versión del programa y límites declarados. | Las seis corridas terminaron y el análisis general quedó registrado en el notebook 33; ningún documento reunía el resultado del conjunto. |
+| 2.0 | 2026-11-29 | Se agregan las respuestas de C2 con cada extractor frente a C1 (sección 7 y resumen): ningún extractor supera a C1 en E3 y uno queda bajo; el efecto de la infraestructura sobre C1 no se demuestra. Se actualizan el alcance, las secciones 8 y 10 y se renumeran las secciones siguientes. | Las siete corridas de respuestas (seis extractores de pago y la línea base 0.7.3; 297 de 297 respuestas cada una, sin errores y juzgadas) y su comparación con C1 (issue #342; notebook 33, sección 8). Cambia una cifra y una conclusión: la sección 7 de la versión 1.0 decía que esa medición estaba pendiente. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -23,7 +24,8 @@
 > modelos y los compara entre sí. El detalle de cada laboratorio está en los documentos
 > [15 (Google)](15-jss-extraccion-google.md), [16 (OpenAI)](16-jss-extraccion-openai.md) y
 > [17 (Anthropic)](17-jss-extraccion-anthropic.md), y la línea base de la misma versión del programa,
-> en el [documento 14](14-jss-linea-base-openkos-0-7-3.md). No presenta cifras del Experimento B. Las
+> en el [documento 14](14-jss-linea-base-openkos-0-7-3.md). Desde la versión 2.0 incluye, en la sección 7, las respuestas del Experimento B solo de C2 con cada extractor
+> (agregadas). Las
 > series son de **evaluación**: se muestran identificadores y cifras agregadas, nunca frases de decisión
 > ni contenido de transcripciones ([ADR 0005](../decisions/0005-adr-development-evaluation-split.md)).
 > Cada cifra remite al [notebook 33](../../notebooks/33-jss-extraccion-con-modelos-de-pago.ipynb), que
@@ -50,8 +52,15 @@
 - **Efecto de la versión del programa.** Pasar de la versión 0.7.0 (corrida formal) a la 0.7.3 (la de los
   modelos de pago), con el mismo modelo local, **no muestra un efecto demostrado**: las diferencias son de
   -0,00 y sus intervalos cruzan el 0 (sección 3 del notebook).
-- **Qué no dice.** Mide solo la **extracción**. Si las respuestas de C2 mejoran frente a C1 con estos
-  extractores se mide aparte y sigue pendiente (issue #342).
+- **Las respuestas (versión 2.0).** Se midió si C2 responde mejor que C1 con cada extractor, en el tipo de
+  pregunta principal (E3, la evolución de una decisión). **Ningún extractor logra que C2 supere a C1.** Uno
+  (`gpt-6-luna`) queda por debajo; los otros cinco y la línea base local no se distinguen de C1, con
+  intervalos anchos (notebook 33, sección 8; sección 7 de este documento).
+- **El efecto de la infraestructura no se demuestra.** C1 acertó menos en E3 con el servidor de modelos
+  actual (0,43 frente a 0,54), pero el intervalo de esa diferencia llega justo a 0: no se puede afirmar que
+  la caída sea real (notebook 33, sección 8).
+- **Qué no dice.** La sección de respuestas es descriptiva y mide solo estos extractores en su fecha.
+  Encontrar más decisiones no basta para responder mejor que C1.
 
 ## 1. Qué pregunta responde
 
@@ -164,23 +173,85 @@ Estos límites quedaron fijados antes de ver los datos (ADR 0026) y siguen vigen
 - **Sin control de azar del proveedor.** A los modelos de pago no se les puede fijar la semilla ni la
   temperatura; las tres repeticiones miden esa variabilidad y los intervalos la incluyen.
 
-## 7. Qué mide y qué no mide
+## 7. Las respuestas de C2 con cada extractor, frente a C1
 
-Este documento mide **solo la extracción**: cuántas decisiones de la referencia encuentra cada modelo y con qué
-precisión. **No dice si las respuestas de C2 mejoran** respecto de C1. Encontrar más decisiones es una
-condición necesaria, no suficiente. Esa medición, con el Experimento B solo de C2 y un C1 de control, sigue
-pendiente (issue #342; ADR 0026, tercera y cuarta enmiendas) y es la que responde la pregunta de fondo de la
-tesis. Mientras tanto, la brecha del extractor, que este documento reduce, no se puede cerrar como
-conclusión.
+La pregunta de fondo no es cuántas decisiones encuentra cada modelo, sino si el sistema **responde mejor**
+con ellas. Para medirlo se repitió el Experimento B solo con C2, cambiando únicamente el extractor: las
+mismas 99 preguntas, tres repeticiones, el mismo modelo local que responde (`qwen3:8b`) y el mismo juez.
+Se hizo una corrida por cada uno de los seis modelos y otra con la línea base local de la misma versión del
+programa; las siete respondieron las 297 preguntas sin errores.
 
-## 8. Datos enviados a terceros
+**Con qué se compara.** C1 (búsqueda directa sobre el texto) se corrió de nuevo con el servidor de modelos
+locales actual, porque el de la corrida formal era de otra versión. La comparación principal es la
+diferencia de aciertos entre «C2 con ese extractor» y «C1 actual» en las preguntas de E3, que preguntan por
+la evolución de una decisión. Como son seis modelos, el intervalo es más exigente (99,17 %). Es una
+comparación descriptiva: las cifras de C1 y C2 de la corrida formal ya se conocían (notebook 33, sección 8).
+
+| Extractor | Recall de la extracción | Aciertos de C2 en E3 | Diferencia con C1 actual en E3 | Veredicto |
+|---|---|---|---|---|
+| `gpt-5-mini` | 0,49 | 0,19 | -0,24 [-0,50; +0,04] | no se distingue de C1 |
+| `gpt-6-luna` | 0,61 | 0,17 | -0,26 [-0,49; -0,03] | **queda bajo C1** |
+| `claude-haiku-5-5` | 0,63 | 0,25 | -0,18 [-0,40; +0,04] | no se distingue de C1 |
+| `claude-sonnet-5-5` | 0,67 | 0,19 | -0,24 [-0,47; +0,01] | no se distingue de C1 |
+| `gemini-3.8-flash` | 0,38 | 0,25 | -0,18 [-0,43; +0,06] | no se distingue de C1 |
+| `gemini-4-argon` | 0,71 | 0,38 | -0,06 [-0,33; +0,21] | no se distingue de C1 |
+| Línea base local (versión 0.7.3) | 0,31 | 0,19 | -0,24 [-0,51; +0,04] | no se distingue de C1 |
+
+C1 actual acierta 0,43 en E3. Fuente: notebook 33, sección 8; el recall es el de la sección 5 del mismo
+notebook.
+
+- **Ningún extractor logra que C2 supere a C1.** Las siete diferencias son negativas. Solo `gpt-6-luna`
+  queda por debajo de C1 con certeza estadística; en los demás, el intervalo es tan ancho (24 preguntas)
+  que incluye desde un empate hasta una caída fuerte, de modo que no se puede afirmar ni una cosa ni la
+  otra.
+- **Más decisiones extraídas no se traducen en más aciertos.** `gemini-4-argon` extrae más del doble que
+  la línea base local (recall 0,71 frente a 0,31) y es el único que se acerca a C1 (-0,06), pero con un
+  intervalo que sigue cruzando el 0. `claude-sonnet-5-5`, con recall 0,67, acierta 0,19 en E3, lo mismo que la
+  línea base local con recall 0,31.
+- **Solo `gemini-4-argon` mejora a C2 respecto de la corrida formal.** Frente a C2 formal sube +0,21
+  [+0,06; +0,40] y frente a C2 de la línea base local, +0,18 [+0,06; +0,33]. Los otros cinco no se
+  distinguen de ninguno de los dos.
+- **Cómo responde C2.** En E3 se abstiene en entre el 53 % y el 72 % de las preguntas según el extractor,
+  mientras que C1 no se abstiene. Esa abstención es la que limita sus aciertos. Sobre las 99 preguntas, C2
+  acierta entre 0,50 (línea base local) y 0,63 (`claude-sonnet-5-5` y `gemini-4-argon`), frente a 0,70 de C1;
+  cuatro extractores (`gpt-5-mini`, `gpt-6-luna`, `claude-haiku-5-5` y la línea base local) quedan bajo C1
+  en el total y los otros tres no se distinguen.
+
+### 7.1 El efecto del cambio de infraestructura no está demostrado
+
+C1 acertó 0,43 en E3 con el servidor de modelos actual y 0,54 en la corrida formal: 11 puntos menos. Pero el
+intervalo de esa diferencia (95 %) va de -0,24 a 0,00, de modo que su extremo superior es **exactamente 0**.
+En una primera lectura, el cálculo arrojó un valor de -2×10⁻¹⁸ (ruido numérico) y se leyó como «queda bajo»;
+al tratarlo como cero, el veredicto es **no se distingue de C1 formal**. La caída de 11 puntos queda en el
+borde de lo demostrable: no se puede afirmar que sea un efecto real de la infraestructura ni descartarlo. En
+las demás preguntas (E1 -0,01, E2 +0,04, E4 0,00 y el total -0,02) tampoco se ve un efecto. Por eso las
+comparaciones contra la corrida formal (secundarias) se leen con esa cautela: mezclan el extractor con el
+cambio de servidor.
+
+### 7.2 Qué significa para la pregunta de la tesis
+
+Con estos extractores, C2 no responde mejor que C1 en la pregunta principal. Mejorar la extracción, que
+sí mejoró (secciones 3 a 5), no basta para cerrar la distancia con C1 en las respuestas. La estimación de
+cuánto tendría que mejorar la extracción para alcanzarlo está en el [avance 21](21-jss-brecha-del-extractor.md).
+
+## 8. Qué mide y qué no mide
+
+Las secciones 1 a 6 miden **solo la extracción**: cuántas decisiones de la referencia encuentra cada modelo y
+con qué precisión. La sección 7 mide las respuestas de C2, pero solo con estos extractores, con las
+preguntas de evaluación que el equipo ya conocía y con `qwen3:8b` como modelo que responde. Encontrar más
+decisiones es una condición necesaria, no suficiente: la sección 7 muestra que, aun con el mejor extractor,
+C2 no alcanza a C1 en la pregunta principal. Por eso la brecha del extractor no se cierra con estas
+cifras ([avance 21](21-jss-brecha-del-extractor.md)).
+
+## 9. Datos enviados a terceros
 
 Para esta extensión, las transcripciones de AMI (corpus público, licencia CC BY 4.0, sin datos personales
 sensibles) se enviaron por primera vez en el proyecto a OpenAI, Anthropic y Google. Las condiciones y su
 relación con el requisito de ejecución local están en el
 [documento 05](05-jss-aspectos-eticos.md), versión 2.4.
 
-## 9. Lo que sigue
+## 10. Lo que sigue
 
-- Medir las respuestas de C2 con cada extractor frente a C1 (issue #342).
-- Decidir, con esa medición, si alguno de los modelos de pago justifica cambiar el extractor del sistema.
+- Decidir, con las respuestas de la sección 7, si algún modelo de pago justifica cambiar el extractor del
+  sistema: con estas cifras, ninguno hace que C2 supere a C1.
+- Estimar cuánto tendría que mejorar la extracción para que C2 alcance a C1 ([avance 21](21-jss-brecha-del-extractor.md)).
