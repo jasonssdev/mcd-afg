@@ -394,3 +394,17 @@ def test_the_payload_names_the_current_c1_as_the_reference_of_the_fourth_amendme
     assert payload["amendment"] == 4
     assert payload["reference"] == "C1 actual"
     assert payload["runs"]["c1_actual"] == C1_NOW
+
+
+@pytest.mark.parametrize(
+    ("lower", "upper", "expected"),
+    [
+        # Bounds that are exactly zero but come out of the float sums of thirds as noise.
+        (-0.236, -2.3e-18, "no se distingue de C1 formal"),
+        (6.7e-18, 0.2, "no se distingue de C1 formal"),
+    ],
+)
+def test_verdict_reads_floating_point_noise_around_zero_as_zero(
+    lower: float, upper: float, expected: str
+) -> None:
+    assert verdict_for(lower, upper, "C1 formal") == expected

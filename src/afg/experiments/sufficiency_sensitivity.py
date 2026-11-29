@@ -32,6 +32,8 @@ from afg.experiments.analysis import (
     EXTRACTORS,
     Record,
     bootstrap_mean_interval,
+    bound_above_zero,
+    bound_below_zero,
     question_scores,
     unsupported_answer_rate,
 )
@@ -131,28 +133,13 @@ class SensitivitySpec:
     interval: IntervalSettings
 
 
-ZERO_TOLERANCE = 1e-12
-"""Bounds within this distance of zero are zero. Per-question scores are means over three runs, so
-a bound that is exactly zero can come out of the float sums as ``7.5e-19``; the four-way rule is
-about the sign of the bound, not about that noise. Any real difference is at least
-``1 / (3 * n_questions)``, many orders of magnitude above it."""
-
-
-def _positive(bound: float) -> bool:
-    return bound > ZERO_TOLERANCE
-
-
-def _negative(bound: float) -> bool:
-    return bound < -ZERO_TOLERANCE
-
-
 def sufficiency_verdict(
     correct_lower: float, correct_upper: float, unsupported_lower: float
 ) -> str:
     """The four-way rule of ADR 0027, decision 4, over the intervals of the two differences."""
-    if _positive(correct_lower):
-        return SUSTITUYE if _positive(unsupported_lower) else MEJORA
-    if _negative(correct_upper):
+    if bound_above_zero(correct_lower):
+        return SUSTITUYE if bound_above_zero(unsupported_lower) else MEJORA
+    if bound_below_zero(correct_upper):
         return EMPEORA
     return SIN_DIFERENCIA
 
