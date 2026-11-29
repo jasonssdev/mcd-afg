@@ -418,3 +418,53 @@ def test_abstention_causes_with_the_sufficiency_check_off_counts_none_as_refused
     answered["trace"]["sufficiency"] = dict(relaxed, raw_reply=None)
     causes = abstention_causes([synthesis, e4, answered])
     assert (causes.n_abstained, causes.refused_by_sufficiency, causes.other) == (2, 0, 2)
+
+
+def _support_record(
+    condition: str, stratum: str, *, abstained: bool, supported: bool | None, judged: bool = True
+) -> dict[str, Any]:
+    return {
+        "question_id": "ES2015.q001",
+        "condition": condition,
+        "run": 0,
+        "stratum": stratum,
+        "error": None,
+        "answer": {"abstained": abstained},
+        "verdict": {"evidence_supported": supported} if judged else None,
+    }
+
+
+def test_abstention_support_counts_per_condition_and_stratum() -> None:
+    from afg.experiments.summary import abstention_support
+
+    records = [
+        _support_record("C2", "E1_decision", abstained=True, supported=True),
+        _support_record("C2", "E1_decision", abstained=True, supported=False),
+        _support_record("C2", "E1_decision", abstained=False, supported=True),
+        _support_record("C2", "E4_absent", abstained=True, supported=True),
+        _support_record("C3", "E3_evolution", abstained=True, supported=True),
+        _support_record("C3", "E3_evolution", abstained=True, supported=None, judged=False),
+    ]
+    counts = abstention_support(records)
+    assert counts[("C2", "E1")].n_abstained == 2
+    assert counts[("C2", "E1")].n_supported == 1
+    assert counts[("C2", "E4")].n_supported == 1
+    assert counts[("C3", "E3")].n_abstained == 2
+    assert counts[("C3", "E3")].n_judged == 1
+    assert counts[("C3", "E3")].n_supported == 1
+    assert ("C3", "E1") not in counts
+
+
+def test_abstention_support_total_excludes_strata_and_conditions() -> None:
+    from afg.experiments.summary import abstention_support, abstention_support_total
+
+    records = [
+        _support_record("C2", "E1_decision", abstained=True, supported=True),
+        _support_record("C3", "E2_conflict", abstained=True, supported=False),
+        _support_record("C2", "E4_absent", abstained=True, supported=True),
+        _support_record("C1", "E1_decision", abstained=True, supported=True),
+    ]
+    total = abstention_support_total(
+        abstention_support(records), conditions=("C2", "C3"), exclude_strata=("E4",)
+    )
+    assert (total.n_abstained, total.n_supported) == (2, 1)
