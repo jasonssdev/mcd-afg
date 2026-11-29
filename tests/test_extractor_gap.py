@@ -16,6 +16,8 @@ from afg.experiments.extractor_gap import (
     UNATTAINABLE,
     GapSettings,
     answer_run_records,
+    candidate_recalls,
+    expected_runs,
     estimate_gap,
     model_placement,
     per_series_gap,
@@ -221,3 +223,28 @@ def test_answer_run_records_ignores_failed_records(tmp_path: Path) -> None:
     full[0] = {**full[0], "error": "boom"}
     _write_run(tmp_path / "run", full)
     assert answer_run_records(tmp_path / "run", "C2", {"q1": 3}) is None
+
+
+def test_candidate_recalls_reads_models_and_the_local_baseline() -> None:
+    def entry(recall: float) -> dict:
+        return {"status": "ok", "taus": {"0.70": {"candidate": {"recall": recall}}}}
+
+    comparison = {
+        "candidates": [
+            {"label": "m-small", "status": "ok", "vs_formal": entry(0.5)},
+            {"label": "m-large", "status": "ok", "vs_formal": entry(0.7)},
+            {"label": "m-missing", "status": "pendiente", "vs_formal": {"status": "pendiente"}},
+        ],
+        "version_effect": {"label": "qwen3:8b@0.7.3", **entry(0.31)},
+    }
+    assert candidate_recalls(comparison, 0.7) == {
+        "m-small": 0.5,
+        "m-large": 0.7,
+        "qwen3:8b@0.7.3": 0.31,
+    }
+    assert candidate_recalls({"candidates": []}, 0.7) == {}
+
+
+def test_expected_runs_counts_the_runs_of_each_question() -> None:
+    records = _records("C1", {"q1": [True] * 3, "q2": [False] * 2})
+    assert expected_runs(records, "C1", ("E3",)) == {"q1": 3, "q2": 2}

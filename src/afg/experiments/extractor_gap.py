@@ -46,7 +46,9 @@ __all__ = [
     "GapSettings",
     "RequiredRecall",
     "answer_run_records",
+    "candidate_recalls",
     "estimate_gap",
+    "expected_runs",
     "model_placement",
     "per_series_gap",
     "predicted_accuracy",
@@ -303,3 +305,32 @@ def answer_run_records(
     if not records or any(runs.get(q, 0) < n for q, n in expected.items()):
         return None
     return records
+
+
+def candidate_recalls(comparison: Mapping[str, Any], tau: float) -> dict[str, float]:
+    """Pooled recall at ``tau`` of each paid model and of the 0.7.3 baseline, from the comparison.
+
+    Reads the stored ``comparacion.json`` of the hosted extension; a model whose comparison is not
+    ``ok`` is left out.
+    """
+    key = f"{tau:.2f}"
+    recalls: dict[str, float] = {}
+    for candidate in comparison.get("candidates", []):
+        block = candidate.get("vs_formal") or {}
+        if candidate.get("status") == "ok" and block.get("status") == "ok":
+            recalls[str(candidate["label"])] = float(block["taus"][key]["candidate"]["recall"])
+    baseline = comparison.get("version_effect")
+    if baseline and baseline.get("status") == "ok":
+        recalls[str(baseline["label"])] = float(baseline["taus"][key]["candidate"]["recall"])
+    return recalls
+
+
+def expected_runs(
+    records: Sequence[Record], condition: str, strata: Sequence[str]
+) -> dict[str, int]:
+    """Per question of ``strata``, the runs of ``condition`` in ``records`` (completeness bar)."""
+    counts: dict[str, int] = {}
+    for record in records:
+        if record["condition"] == condition and _label(record) in strata:
+            counts[str(record["question_id"])] = counts.get(str(record["question_id"]), 0) + 1
+    return counts
