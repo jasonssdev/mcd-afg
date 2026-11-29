@@ -4,7 +4,7 @@
 |---|---|
 | **Documento** | 21 — Brecha del extractor |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 1.0 |
+| **Versión** | 1.1 |
 | **Fecha** | 2026-11-29 |
 | **Estado** | Vigente |
 
@@ -13,6 +13,7 @@
 | Versión | Fecha | Cambio | Motivo |
 |---|---|---|---|
 | 1.0 | 2026-11-29 | Versión inicial. Estima qué recall de extracción necesitaría C2 para igualar la corrección de C1, sitúa ahí a los seis modelos de pago y la línea base local, y lo contrasta con las respuestas reales de C2 con cada extractor. | Tercera observación del profesor sobre el preinforme 02 (issue #340): C2 responde peor que C1 y faltaba decir cuánto tendría que mejorar la extracción para cerrar esa distancia. |
+| 1.1 | 2026-11-29 | Se enlaza el avance 22, que reúne la retroalimentación del preinforme 02. No cambia ninguna cifra. | Retroalimentación del profesor sobre el preinforme 02; las respuestas viven en los avances 19 a 22. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -29,6 +30,8 @@
 > respalda. Es un resultado **descriptivo y no prerregistrado**: el método se fijó después de
 > conocer los resultados formales, de modo que da un orden de magnitud con su incertidumbre y no
 > contrasta ninguna hipótesis.
+
+> **Revisión posterior al preinforme 02.** Esta es la respuesta a la tercera observación; el conjunto está en el [avance 22](22-jss-retroalimentacion-preinforme-02.md).
 
 ## En una página
 

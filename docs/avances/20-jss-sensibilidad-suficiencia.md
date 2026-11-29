@@ -4,7 +4,7 @@
 |---|---|
 | **Documento** | 20 — Sensibilidad al chequeo de suficiencia |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 1.1 |
+| **Versión** | 1.2 |
 | **Fecha** | 2026-11-29 |
 | **Estado** | Vigente |
 
@@ -14,6 +14,7 @@
 |---|---|---|---|
 | 1.0 | 2026-11-29 | Versión inicial. Compara las respuestas de C2 y C3 con el chequeo de suficiencia activo y apagado, en las mismas condiciones. La verificación humana del juez queda pendiente. | Segunda observación del profesor sobre el preinforme 02 (issue #338; [ADR 0027](../decisions/0027-adr-chequeo-de-suficiencia-como-parametro.md)): el chequeo entró en la metodología como un supuesto y debía tratarse como un parámetro. |
 | 1.1 | 2026-11-29 | Se aclara la lectura del efecto de la infraestructura: la caída de C1 en E3 (0,431 frente a 0,542) deja de presentarse como un efecto y pasa a «no demostrada», porque su intervalo del 95 % llega a 0. No cambia ninguna cifra. | El intervalo de esa diferencia, [-0,24; 0,00], tiene el extremo superior exactamente en 0 una vez tratado el ruido numérico del borde (notebook 33, sección 8); la versión 1.0 la leía como un efecto de las condiciones. |
+| 1.2 | 2026-11-29 | Se enlaza el avance 22, que reúne la retroalimentación del preinforme 02. No cambia ninguna cifra. | Retroalimentación del profesor sobre el preinforme 02; las respuestas viven en los avances 19 a 22. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -25,6 +26,8 @@
 > ([ADR 0005](../decisions/0005-adr-development-evaluation-split.md)). Cada cifra remite al
 > [notebook 40](../../notebooks/40-jss-sensibilidad-suficiencia.ipynb), que es el análisis que
 > la respalda.
+
+> **Revisión posterior al preinforme 02.** Esta es la respuesta a la segunda observación; el conjunto está en el [avance 22](22-jss-retroalimentacion-preinforme-02.md).
 
 ## En una página
 

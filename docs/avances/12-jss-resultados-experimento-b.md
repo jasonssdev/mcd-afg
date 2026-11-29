@@ -4,8 +4,8 @@
 |---|---|
 | **Documento** | 12 — Resultados del Experimento B (OE3 y OE4) |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 1.1 |
-| **Fecha** | 2026-11-08 |
+| **Versión** | 1.2 |
+| **Fecha** | 2026-11-29 |
 | **Estado** | Vigente |
 
 ## Historial de versiones
@@ -14,6 +14,7 @@
 |---|---|---|---|
 | 1.0 | 2026-11-07 | Versión inicial. Resultados de la corrida formal del Experimento B (`experimento-b-formal`) sobre las once series de evaluación: las cuatro condiciones, D16, H2, la validez del juez automático y la etapa del fallo de C2 (OE4). | La corrida formal y su verificación quedaron completas (issue #294, épica #288) y ningún documento reportaba aún estos resultados. |
 | 1.1 | 2026-11-08 | Precisa la comparación entre condiciones y documenta el desacuerdo observado en q015, corrida 2. Actualiza los enlaces a los resultados finales. | Alinear la interpretación con los ADR 0013 y 0014 y con la muestra de verificación del juez. |
+| 1.2 | 2026-11-29 | Notas de remisión en la sección 9: la sensibilidad al chequeo de suficiencia está en el avance 20 y la brecha del extractor en el avance 21. No cambia ninguna cifra ni conclusión. | Retroalimentación del profesor sobre el preinforme 02; las respuestas viven en los avances 19 a 22. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -426,6 +427,8 @@ Las [tablas finales](../../reports/tables/), el [Notebook 31](../../notebooks/31
 y el [avance de conclusiones](13-jss-conclusiones.md) reúnen los resultados de ambos experimentos.
 El [preinforme 02](informes/02-jss-pre-informe.md) integra las cifras y su interpretación para la
 entrega de AFG2.
+
+> **Revisión posterior al preinforme 02.** El profesor pidió tratar el chequeo de suficiencia como un parámetro y reportar C2 también con ese paso relajado: está en el [avance 20](20-jss-sensibilidad-suficiencia.md). También recomendó estimar cuánto debería mejorar el extractor de C2 para alcanzar a C1: está en el [avance 21](21-jss-brecha-del-extractor.md). El resumen de la retroalimentación está en el [avance 22](22-jss-retroalimentacion-preinforme-02.md). Las cifras de este documento no cambian.
 
 ## 10. Referencias
 

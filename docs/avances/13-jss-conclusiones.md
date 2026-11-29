@@ -4,8 +4,8 @@
 |---|---|
 | **Documento** | 13 — Conclusiones del proyecto |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 1.1 |
-| **Fecha** | 2026-11-09 |
+| **Versión** | 1.2 |
+| **Fecha** | 2026-11-29 |
 | **Estado** | Vigente |
 
 ## Historial de versiones
@@ -14,6 +14,7 @@
 |---|---|---|---|
 | 1.0 | 2026-11-07 | Versión inicial. Reúne en un solo lugar la respuesta a los cuatro objetivos específicos y a las hipótesis, el costo, lo que los resultados significan, sus límites y el trabajo futuro. | Los dos experimentos formales, las verificaciones humanas y el análisis final quedaron completos (issue #294, épica #288) y el [notebook 31](../../notebooks/31-jss-resultados-finales.ipynb) reúne las cifras; ningún documento contrastaba aún los resultados con los objetivos y las hipótesis. |
 | 1.1 | 2026-11-09 | La sección 5 identifica la máquina en que se midieron los tiempos (MacBook Pro de 16 pulgadas de 2024, Apple M4 Pro, 48 GB de memoria unificada, macOS 27), registrada también en `config/experiments.toml` (`[execution_hardware]`). Sin cambios de cifras. | Los tiempos de pared no se pueden interpretar ni reproducir sin conocer el equipo; la revisión del pre-informe 02 para lectura externa detectó la omisión. |
+| 1.2 | 2026-11-29 | Nota de remisión en la sección 8: la priorización de los pasos futuros para la AFG3, pedida por el profesor, es una propuesta pendiente del acuerdo del equipo (issue #341) y se registra en el avance 22. No cambia ninguna conclusión. | Retroalimentación del profesor sobre el preinforme 02; las respuestas viven en los avances 19 a 22. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -222,6 +223,8 @@ este proyecto no probó ese diseño ni midió el esfuerzo humano que exigiría.
   significados.
 - **Un corpus y un idioma.** Reuniones de un solo corpus (AMI) y una referencia comparada en inglés
   (traducción automática).
+
+> **Revisión posterior al preinforme 02.** El profesor recomendó elegir, de esta lista, los pasos más prioritarios para la AFG3. Hay una propuesta, **pendiente del acuerdo del equipo** (issue #341), registrada en el [avance 22](22-jss-retroalimentacion-preinforme-02.md); aún no está decidida. La lista de esta sección no cambia.
 
 ## 8. Trabajo futuro
 

@@ -4,8 +4,8 @@
 |---|---|
 | **Documento** | 11 — Resultados del Experimento A (OE2) |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 1.0 |
-| **Fecha** | 2026-11-07 |
+| **Versión** | 1.1 |
+| **Fecha** | 2026-11-29 |
 | **Estado** | Vigente |
 
 ## Historial de versiones
@@ -13,6 +13,7 @@
 | Versión | Fecha | Cambio | Motivo |
 |---|---|---|---|
 | 1.0 | 2026-11-07 | Versión inicial. Resultados de la corrida formal del Experimento A (`experimento-a-formal`) sobre las once series de evaluación, con la validación manual de la alineación. | La corrida formal y su validación quedaron completas (issues #289 y #290) y ningún documento reportaba aún estos resultados. |
+| 1.1 | 2026-11-29 | Notas de remisión en las secciones 3.4 y 6: el sesgo por rol combinado con la participación en la fuente está en el avance 19 y el límite de la extracción se estima en el avance 21. No cambia ninguna cifra ni conclusión. | Retroalimentación del profesor sobre el preinforme 02; las respuestas viven en los avances 19 a 22. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -203,6 +204,8 @@ escapan a la máquina. El desglose por rol es obligatorio en OE2 y se publica au
 permita explicar la causa; con estos datos no se sabe *por qué* UI es más difícil. Las
 decisiones sin rol no tienen precisión porque la máquina no predice ese rol.
 
+> **Revisión posterior al preinforme 02.** El profesor pidió juntar este recall por rol con cuánto pesa cada rol en la fuente, para saber si el sistema amplifica la jerarquía o la hereda. Ese análisis está en el [avance 19](19-jss-sesgo-por-rol.md). Las cifras de esta sección no cambian.
+
 ## 4. Resultados de relaciones
 
 Cifras del notebook 28, §3.1 (`relaciones.json`), también totales de las 33 corridas. Para
@@ -364,6 +367,8 @@ de manera parcial. Cada conexión tiene su alcance:
   interpretarlo antes de medirlo.
 
 Los resultados del Experimento B se reportan en el avance 12.
+
+> **Revisión posterior al preinforme 02.** El profesor recomendó estimar cuánto debería mejorar el extractor para alcanzar a C1. Esa estimación, y dónde quedan los modelos de pago, está en el [avance 21](21-jss-brecha-del-extractor.md); el resumen de la retroalimentación, en el [avance 22](22-jss-retroalimentacion-preinforme-02.md). Las conclusiones de esta sección no cambian.
 
 ## 7. Limitaciones y riesgos declarados
 
