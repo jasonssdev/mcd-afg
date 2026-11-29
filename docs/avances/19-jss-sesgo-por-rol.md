@@ -4,8 +4,8 @@
 |---|---|
 | **Documento** | 19 — Sesgo por rol |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 1.0 |
-| **Fecha** | 2026-11-28 |
+| **Versión** | 1.1 |
+| **Fecha** | 2026-11-29 |
 | **Estado** | Vigente |
 
 ## Historial de versiones
@@ -13,6 +13,7 @@
 | Versión | Fecha | Cambio | Motivo |
 |---|---|---|---|
 | 1.0 | 2026-11-28 | Versión inicial. Cruza, por rol, la participación de cada rol en la referencia con su participación en lo que recupera la corrida formal del Experimento A. | Primera observación del profesor sobre el preinforme 02 (issue #339): las dos mitades del análisis estaban por separado. |
+| 1.1 | 2026-11-29 | Se enlaza el avance 22, que reúne la retroalimentación del preinforme 02. No cambia ninguna cifra. | Retroalimentación del profesor sobre el preinforme 02; las respuestas viven en los avances 19 a 22. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -25,6 +26,8 @@
 > nada que identifique a una persona. Cada cifra remite al
 > [notebook 38](../../notebooks/38-jss-sesgo-por-rol.ipynb), que es el análisis que la
 > respalda.
+
+> **Revisión posterior al preinforme 02.** Esta es la respuesta a la primera observación; el conjunto está en el [avance 22](22-jss-retroalimentacion-preinforme-02.md).
 
 ## En una página
 

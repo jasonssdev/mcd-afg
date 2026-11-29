@@ -4,8 +4,8 @@
 |---|---|
 | **Documento** | 06 — Metodología |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 11.0 |
-| **Fecha** | 2026-11-07 |
+| **Versión** | 11.1 |
+| **Fecha** | 2026-11-29 |
 | **Estado** | Vigente |
 
 ## Historial de versiones
@@ -42,6 +42,8 @@
 | 10.0 | 2026-11-02 | C0, el mismo generador respondiendo sin ningún texto de apoyo, deja de ser solo un diagnóstico de desarrollo y entra en la corrida formal del Experimento B como referencia sin recuperación (§3–4, fase 3 y tamaño de la corrida). Las tres condiciones de la comparación principal no cambian, ni el criterio D16 ni las hipótesis. | Decisión del autor del proyecto del 2026-11-02, registrada en el [ADR 0019](../decisions/0019-adr-c0-en-la-corrida-formal-del-experimento-b.md). El avance anterior solo describía a C0 como diagnóstico de desarrollo. |
 | 10.1 | 2026-11-05 | Se sustituyen las cifras provisionales de E3 por las medidas: el mínimo es 24 (antes «≥ 25, hasta 40» y ≈ 37 relaciones proyectadas) y la adjudicación pendiente de las series de evaluación está cerrada. No cambian hipótesis, umbrales ni el criterio D16. | Medición de las relaciones de evolución de la referencia ([ADR 0021](../decisions/0021-adr-minimo-de-e3-segun-relaciones-disponibles.md), notebook 26) y cierre de la Fase 3 de anotación. |
 | 11.0 | 2026-11-07 | Punto de equilibrio amortizado (§7–8): el supuesto de que cada consulta sobre la base cuesta menos que una consulta RAG se conserva como diseño y se agrega el resultado observado (C2 15,3 s frente a 5,7 s de C1; el punto de equilibrio no existe). El método no cambia. | La corrida formal del Experimento B contradice el supuesto; cifras del [notebook 31](../../notebooks/31-jss-resultados-finales.ipynb) (sección 4), reportadas en el [documento 13](13-jss-conclusiones.md). Sube el entero porque se agrega una cifra. |
+| 11.1 | 2026-11-29 | Nota de remisión: el chequeo de suficiencia, que la metodología daba por supuesto, se trató después como parámetro del experimento y sus resultados están en el avance 20 y el ADR 0027. No cambia ninguna decisión ni cifra de este documento. | Retroalimentación del profesor sobre el preinforme 02; las respuestas viven en los avances 19 a 22. |
+
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
 > la evidencia que lo motivó**. El historial nunca se reescribe: se agrega una fila.
@@ -59,6 +61,8 @@ con más detalle y con las cifras ya medidas:
   condiciones, el LLM-as-a-judge (un segundo modelo que califica las respuestas) y los parámetros, con su evidencia.
 - [Documento 10, confiabilidad de la referencia](10-jss-confiabilidad-de-la-referencia.md): el
   kappa de existencia, tipo y dirección de las fases 1 y 2 de la anotación, y su lectura.
+
+> **Revisión posterior al preinforme 02.** El paso que verifica si el contexto alcanza antes de responder (el chequeo de suficiencia de C2 y C3) entra aquí como un supuesto de la metodología. El profesor pidió tratarlo como un parámetro y reportar C2 también con el paso relajado. Esa comparación, con su regla de lectura fijada antes, está en el [avance 20](20-jss-sensibilidad-suficiencia.md) y en el [ADR 0027](../decisions/0027-adr-chequeo-de-suficiencia-como-parametro.md). Lo descrito en este documento no cambia. El resumen de la retroalimentación está en el [avance 22](22-jss-retroalimentacion-preinforme-02.md).
 
 ## El experimento en una página
 

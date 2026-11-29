@@ -4,7 +4,7 @@
 |---|---|
 | **Documento** | 18 — Extensión con modelos de pago |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 2.0 |
+| **Versión** | 2.1 |
 | **Fecha** | 2026-11-29 |
 | **Estado** | Vigente |
 
@@ -14,6 +14,7 @@
 |---|---|---|---|
 | 1.0 | 2026-11-28 | Versión inicial. Resultado general de la extensión del Experimento A con seis modelos de pago (dos de OpenAI, dos de Anthropic y dos de Google): comparación lado a lado de calidad, veredicto, tiempo y costo, efecto de la versión del programa y límites declarados. | Las seis corridas terminaron y el análisis general quedó registrado en el notebook 33; ningún documento reunía el resultado del conjunto. |
 | 2.0 | 2026-11-29 | Se agregan las respuestas de C2 con cada extractor frente a C1 (sección 7 y resumen): ningún extractor supera a C1 en E3 y uno queda bajo; el efecto de la infraestructura sobre C1 no se demuestra. Se actualizan el alcance, las secciones 8 y 10 y se renumeran las secciones siguientes. | Las siete corridas de respuestas (seis extractores de pago y la línea base 0.7.3; 297 de 297 respuestas cada una, sin errores y juzgadas) y su comparación con C1 (issue #342; notebook 33, sección 8). Cambia una cifra y una conclusión: la sección 7 de la versión 1.0 decía que esa medición estaba pendiente. |
+| 2.1 | 2026-11-29 | Nota de remisión: las respuestas de C2 con cada extractor frente a C1 (sección 7) responden también a la tercera observación del profesor, cuya estimación está en el avance 21. No cambia ninguna cifra. | Retroalimentación del profesor sobre el preinforme 02; las respuestas viven en los avances 19 a 22. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -61,6 +62,8 @@
   la caída sea real (notebook 33, sección 8).
 - **Qué no dice.** La sección de respuestas es descriptiva y mide solo estos extractores en su fecha.
   Encontrar más decisiones no basta para responder mejor que C1.
+
+> **Revisión posterior al preinforme 02.** Las respuestas de C2 con cada extractor (sección 7) alimentan la tercera observación del profesor: cuánto debería mejorar el extractor para que C2 alcance a C1. Esa estimación está en el [avance 21](21-jss-brecha-del-extractor.md) y el resumen de la retroalimentación en el [avance 22](22-jss-retroalimentacion-preinforme-02.md).
 
 ## 1. Qué pregunta responde
 
