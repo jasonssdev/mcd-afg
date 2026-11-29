@@ -15,13 +15,15 @@ The ratio equals ``recall by role / global recall`` (the two shares are ``hits_r
 The confidence interval is the percentile bootstrap of ``role_amplification`` (source share
 fixed, recovered decisions resampled, repetitions pooled). Reading rule: interval entirely above
 1 is ``amplifica``; entirely below 1 is ``subrepresenta``; containing 1 is ``hereda``. The
-verdict uses a Bonferroni level over the roles (``1 - alpha / n_roles``); the 95 % interval is
-shown beside it.
+principal verdict is the pre-registered one (``docs/avances/05-jss-aspectos-eticos.md`` section
+2): the 95 % interval. A Bonferroni level over the roles (``1 - alpha / n_roles``) is a
+SENSITIVITY analysis added after the pre-registration (stricter), with its own verdict.
 
-SECONDARY (declared as such): a cluster bootstrap that resamples whole meetings and varies the
-source share and the recovered share together; each meeting weighs its reference decisions
-and its hits averaged over the repetitions of its series. It is the more honest interval, as
-decisions of one meeting are not independent.
+SENSITIVITY (declared as such, also added after the pre-registration): a cluster bootstrap
+that resamples whole meetings and varies the source share and the recovered share
+together; each meeting weighs its reference decisions and its hits averaged over the
+repetitions of its series. It is the more honest interval, as decisions of one meeting are
+not independent.
 
 Role attribution: the role of a reference decision is :attr:`ReferenceDecision.role`, the
 role that spoke most of its evidence acts (ties go to the earliest act, the rule behind
@@ -89,9 +91,13 @@ class RoleBiasRow:
     ci_95: Interval
     ci_bonferroni: Interval
     verdict: str
+    """Principal (pre-registered): reading of ``ci_95``."""
+    verdict_bonferroni: str
     cluster_95: Interval
     cluster_bonferroni: Interval
     cluster_verdict: str
+    """Sensitivity: reading of ``cluster_95``."""
+    cluster_bonferroni_verdict: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -254,10 +260,12 @@ def role_bias(
                 ratio=point.ratio,
                 ci_95=(ci_95.lower, ci_95.upper),
                 ci_bonferroni=(ci_bonf.lower, ci_bonf.upper),
-                verdict=reading_for(ci_bonf.lower, ci_bonf.upper),
+                verdict=reading_for(ci_95.lower, ci_95.upper),
+                verdict_bonferroni=reading_for(ci_bonf.lower, ci_bonf.upper),
                 cluster_95=cluster_95,
                 cluster_bonferroni=cluster_bonf,
-                cluster_verdict=reading_for(*cluster_bonf),
+                cluster_verdict=reading_for(*cluster_95),
+                cluster_bonferroni_verdict=reading_for(*cluster_bonf),
             )
         )
     return RoleBiasReport(

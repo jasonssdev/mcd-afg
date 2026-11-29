@@ -162,3 +162,19 @@ def test_recovery_records_attribute_the_reference_role_and_the_hit() -> None:
     assert hits[(2, "S1b.d01")]
     roles = {r.decision_id: r.role for r in records}
     assert roles == {"S1a.d01": "PM", "S1b.d01": "ME", "S1c.d01": None}
+
+
+def test_principal_verdict_uses_the_preregistered_95_interval() -> None:
+    report = role_bias(
+        _records({"PM": (60, 33), "ME": (40, 7), "UI": (30, 10), "ID": (30, 10)}),
+        ROLES,
+        resamples=2000,
+        seed=42,
+    )
+    for row in report.rows:
+        assert row.verdict == reading_for(*row.ci_95)
+        assert row.verdict_bonferroni == reading_for(*row.ci_bonferroni)
+        assert row.cluster_verdict == reading_for(*row.cluster_95)
+        assert row.cluster_bonferroni_verdict == reading_for(*row.cluster_bonferroni)
+    # With four roles the sensitivity interval is wider, so it can only be less decisive.
+    assert report.bonferroni_level == pytest.approx(0.9875)
