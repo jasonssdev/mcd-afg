@@ -15,6 +15,7 @@ from afg.experiments.extractor_gap import (
     ATTAINABLE,
     UNATTAINABLE,
     GapSettings,
+    answer_comparison_rows,
     answer_run_records,
     candidate_recalls,
     estimate_gap,
@@ -248,3 +249,24 @@ def test_candidate_recalls_reads_models_and_the_local_baseline() -> None:
 def test_expected_runs_counts_the_runs_of_each_question() -> None:
     records = _records("C1", {"q1": [True] * 3, "q2": [False] * 2})
     assert expected_runs(records, "C1", ("E3",)) == {"q1": 3, "q2": 2}
+
+
+def test_answer_comparison_rows_predicted_observed_and_reference() -> None:
+    c1, c2, c3 = _gap_records()
+    gap = estimate_gap(c1, c2, c3, strata=("E3",), recall_c2=0.3, settings=SETTINGS)
+    run = _records("C2", {f"q{i}": [i < 10] * 3 for i in range(20)})  # observed 0.5
+    rows = answer_comparison_rows(
+        {"done": 0.65, "todo": 0.4},
+        gap,
+        {"done": run, "todo": None},
+        reference_accuracy=0.6,
+        strata=("E3",),
+    )
+    by = {r["model"]: r for r in rows}
+    assert by["done"]["predicted"] == pytest.approx(0.5)
+    assert by["done"]["observed"] == pytest.approx(0.5)
+    assert by["done"]["difference"] == pytest.approx(0.0)
+    assert by["done"]["versus_reference"] == pytest.approx(-0.1)
+    assert by["todo"]["observed"] is None
+    assert by["todo"]["difference"] is None
+    assert by["todo"]["versus_reference"] is None

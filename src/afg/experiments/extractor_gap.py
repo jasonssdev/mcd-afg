@@ -46,6 +46,7 @@ __all__ = [
     "GapEstimate",
     "GapSettings",
     "RequiredRecall",
+    "answer_comparison_rows",
     "answer_run_records",
     "candidate_recalls",
     "estimate_gap",
@@ -335,3 +336,40 @@ def expected_runs(
         if record["condition"] == condition and _label(record) in strata:
             counts[str(record["question_id"])] = counts.get(str(record["question_id"]), 0) + 1
     return counts
+
+
+def answer_comparison_rows(
+    recalls: Mapping[str, float],
+    gap: GapEstimate,
+    runs: Mapping[str, Sequence[Record] | None],
+    *,
+    reference_accuracy: float,
+    strata: Sequence[str],
+) -> list[dict[str, Any]]:
+    """Predicted against observed C2 accuracy per extractor, and observed against C1.
+
+    ``predicted`` follows the line of ``gap``; ``observed`` is the C2 accuracy of the stored run
+    (``None`` while the run is unfinished). ``reference_accuracy`` is the C1 of the SAME
+    infrastructure as the runs (ADR 0026, amendment 4); ``versus_reference`` is observed minus it.
+    """
+    rows: list[dict[str, Any]] = []
+    for model, recall in recalls.items():
+        predicted = predicted_accuracy(
+            recall, acc_c2=gap.acc_c2, acc_c3=gap.acc_c3, recall_c2=gap.recall_c2
+        )
+        run = runs.get(model)
+        observed: float | None = None
+        if run is not None:
+            means = question_means(run, "C2", strata)
+            observed = float(np.mean(list(means.values()))) if means else None
+        rows.append(
+            {
+                "model": model,
+                "recall": recall,
+                "predicted": predicted,
+                "observed": observed,
+                "difference": None if observed is None else observed - predicted,
+                "versus_reference": None if observed is None else observed - reference_accuracy,
+            }
+        )
+    return rows
