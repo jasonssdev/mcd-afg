@@ -5415,6 +5415,86 @@ def experiment_b_sample(
     )
 
 
+@experiment_app.command("b-sufficiency-sample")
+def experiment_b_sufficiency_sample(
+    c2_relaxed: Annotated[
+        str, typer.Option("--c2-relaxed", help="Corrida de C2 con el chequeo relajado.")
+    ],
+    c2_strict: Annotated[
+        str, typer.Option("--c2-strict", help="Corrida de C2 con el chequeo activo.")
+    ],
+    c3_relaxed: Annotated[
+        str, typer.Option("--c3-relaxed", help="Corrida de C3 con el chequeo relajado.")
+    ],
+    c3_strict: Annotated[
+        str, typer.Option("--c3-strict", help="Corrida de C3 con el chequeo activo.")
+    ],
+    questions: Annotated[
+        Path,
+        typer.Option(
+            "--questions",
+            help="CSV de preguntas de la corrida: aporta la respuesta de referencia y el pasaje "
+            "de transcripción que vio el juez. Es obligatorio.",
+        ),
+    ],
+    force: Annotated[
+        bool, typer.Option("--force", help="Sobrescribir una hoja que ya tiene etiquetas.")
+    ] = False,
+) -> None:
+    """Muestra humana del juez sobre las respuestas que el chequeo relajado desbloqueó (ADR 0027).
+
+    Toma las respuestas de las corridas relajadas de C2 y C3 cuya corrida estricta pareada
+    (misma pregunta, condición y repetición) se abstuvo, y sortea el 20 %
+    (`\\[evaluation].human_validation_fraction`) estratificado por estrato, con todo E4 si cabe
+    en esa fracción. La semilla es `\\[shared_budget].seed`. Escribe la hoja ciega y, aparte, la
+    clave en `reports/experiment-b/sensibilidad-suficiencia/`, con los mismos nombres que
+    `b-sample`, de modo que `b-human-check --run-name sensibilidad-suficiencia` calcula el
+    acuerdo. Exige que las corridas estén completas. No llama a ningún modelo.
+    """
+    from afg.evaluation.judge_human_check import question_context_for, write_human_sample
+    from afg.experiments.sufficiency_sample import select_relaxed_sample
+
+    pairs = ((c2_relaxed, c3_relaxed), (c2_strict, c3_strict))
+    relaxed_records = [r for name in pairs[0] for r in _load_run_records(name)[1]]
+    strict_records = [r for name in pairs[1] for r in _load_run_records(name)[1]]
+    config = load_experiments_config()
+    try:
+        bank = load_experiment_questions(questions)
+        context_for = question_context_for(bank)
+    except (QuestionBankError, ValueError, FileNotFoundError, CalibrationSetError) as exc:
+        console.print(f"[bold red]{escape(str(exc))}[/bold red]")
+        raise typer.Exit(code=1) from exc
+    out_dir = EXPERIMENT_B_DIR / "sensibilidad-suficiencia"
+    try:
+        sample = select_relaxed_sample(
+            relaxed_records,
+            strict_records,
+            fraction=float(config["evaluation"]["human_validation_fraction"]),
+            seed=int(config["shared_budget"]["seed"]),
+            reference_answers={q.id: q.reference_answer or "" for q in bank},
+            context_for=context_for,
+            superseded_answers={q.id: q.superseded_answer or "" for q in bank},
+            question_texts={q.id: q.text for q in bank},
+        )
+        write_human_sample(
+            out_dir / HUMAN_SHEET_FILE, out_dir / HUMAN_KEY_FILE, sample, force=force
+        )
+    except (ValueError, FileNotFoundError, SecondSheetLabeledError) as exc:
+        console.print(f"[bold red]{escape(str(exc))}[/bold red]")
+        raise typer.Exit(code=1) from exc
+    for (condition, stratum), (answers, taken) in sorted(sample.per_cell.items()):
+        pairs_here = sample.pairs_per_cell[(condition, stratum)]
+        console.print(
+            f"  {condition} {stratum}: {taken} de {pairs_here} pares pregunta-condición "
+            f"({answers} respuestas relajadas tras una abstención estricta)"
+        )
+    console.print(
+        f"{len(sample.sheet_rows)} filas. Hoja para la persona: "
+        f"{_short(out_dir / HUMAN_SHEET_FILE)}; clave (no compartir): "
+        f"{_short(out_dir / HUMAN_KEY_FILE)}."
+    )
+
+
 @experiment_app.command("b-human-check")
 def experiment_b_human_check(
     run_name: Annotated[

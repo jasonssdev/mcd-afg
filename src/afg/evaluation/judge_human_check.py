@@ -62,6 +62,7 @@ __all__ = [
     "HumanSample",
     "JudgeHumanCheck",
     "LabelVerdict",
+    "build_sample_rows",
     "check_judge_against_humans",
     "check_judge_by_condition",
     "question_context_for",
@@ -274,6 +275,34 @@ def select_human_sample(
         pairs_per_cell[cell] = len(questions)
     rng.shuffle(chosen)
 
+    sheet_rows, key_rows = build_sample_rows(
+        chosen,
+        reference_answers=reference_answers,
+        context_for=context_for,
+        superseded_answers=superseded_answers,
+        question_texts=question_texts,
+    )
+    return HumanSample(
+        sheet_rows=sheet_rows,
+        key_rows=key_rows,
+        per_cell=per_cell,
+        pairs_per_cell=pairs_per_cell,
+    )
+
+
+def build_sample_rows(
+    chosen: Sequence[Record],
+    *,
+    reference_answers: Mapping[str, str] | None = None,
+    context_for: ContextFor | None = None,
+    superseded_answers: Mapping[str, str] | None = None,
+    question_texts: Mapping[str, str] | None = None,
+) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+    """The blind sheet rows and the key rows of already chosen (and shuffled) judged records.
+
+    The opaque ids follow the given order, so the caller shuffles first: neither the id nor the
+    row order may reveal the condition.
+    """
     sheet_rows: list[dict[str, str]] = []
     key_rows: list[dict[str, str]] = []
     for index, record in enumerate(chosen, start=1):
@@ -305,12 +334,7 @@ def select_human_sample(
                 "judge_outdated": _judge_outdated(record),
             }
         )
-    return HumanSample(
-        sheet_rows=sheet_rows,
-        key_rows=key_rows,
-        per_cell=per_cell,
-        pairs_per_cell=pairs_per_cell,
-    )
+    return sheet_rows, key_rows
 
 
 def write_human_sample(
