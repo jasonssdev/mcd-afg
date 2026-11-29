@@ -1,0 +1,85 @@
+{
+  "schema_version": 2,
+  "run_name": "experimento-b-suficiencia-c3-relajado",
+  "created_at": "2026-11-29T05:44:29.773262+00:00",
+  "updated_at": "2026-11-29T06:38:31.132132+00:00",
+  "git_commit": "66314b1ed63edfb37f1c8d1a3137fafa2e92fe99",
+  "settings": {
+    "generative_model": "qwen3:8b",
+    "temperature": 0.1,
+    "base_seed": 42,
+    "runs": 3,
+    "judge_model": "gpt-oss:20b",
+    "judge_order": "reference_first",
+    "judge_seed": 42,
+    "judge_temperature": 0.0
+  },
+  "conditions": [
+    "C3"
+  ],
+  "series": [
+    "ES2002",
+    "ES2008",
+    "ES2014",
+    "ES2016",
+    "IS1003",
+    "IS1006",
+    "IS1008",
+    "IS1009",
+    "TS3003",
+    "TS3005",
+    "TS3011"
+  ],
+  "partition": "evaluation",
+  "development_only": false,
+  "note": null,
+  "counts": {
+    "questions": 99,
+    "expected": 297,
+    "records": 297,
+    "complete": 297,
+    "errors": 0
+  },
+  "generative_model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "judge_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "sufficiency_model": null,
+  "sufficiency_model_digest": null,
+  "embedding_model_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+  "model_digest_source": "ollama /api/tags",
+  "ollama_version": "0.40.16",
+  "openkos_version": "0.7.0",
+  "c1_params": {
+    "chunk_size": 1200,
+    "chunk_overlap": 0,
+    "k": 5
+  },
+  "c2_extraction": "experimento-a-formal-c3-consulta-sin-suficiencia",
+  "c3_workspaces": "data/interim/openkos-query",
+  "questions_sha256": "d6b7d6bbb80415128967b7e9efc6f46eff6dfd1ce3d5ae23fc6f0f0adb2a0cc5",
+  "git_dirty": false,
+  "pinned_environment_ok": true,
+  "pinned_environment": {
+    "ollama_version": "0.40.16",
+    "openkos_version": null,
+    "model_digests": {
+      "qwen3:8b": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "gpt-oss:20b": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+      "bge-m3": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+    }
+  },
+  "environment": "hosted",
+  "post_freeze": true,
+  "post_freeze_differences": [
+    "config/experiments.toml: difiere del congelado solo en la(s) tabla(s) descriptiva(s) execution_hardware",
+    "IS1004 decisions: el archivo ahora es data/processed/decisions/IS1004.decisions.adjudicated.csv, congelado data/processed/decisions/IS1004.decisions.gv.csv",
+    "código: cambió desde el commit congelado 00b458f (pyproject.toml, src/afg/cli.py, src/afg/conditions/c2_compiled_auto.py, src/afg/eda/figures.py, src/afg/evaluation/judge_human_check.py, src/afg/experiments/analysis.py, src/afg/experiments/c2_base_evidence.py, src/afg/experiments/extraction_batch.py, src/afg/experiments/extractor_gap.py, src/afg/experiments/final_figures.py, src/afg/experiments/final_tables.py, src/afg/experiments/freeze.py, src/afg/experiments/hosted_answers.py, src/afg/experiments/hosted_comparison.py, src/afg/experiments/hosted_cost.py, src/afg/experiments/hosted_extraction.py, src/afg/experiments/hosted_notebook.py, src/afg/experiments/pinned_environment.py, src/afg/experiments/role_bias.py, src/afg/experiments/runner.py, src/afg/experiments/sufficiency_notebook.py, src/afg/experiments/sufficiency_sample.py, src/afg/experiments/sufficiency_sensitivity.py, src/afg/experiments/summary.py, src/afg/experiments/video_results.py, src/afg/extraction/openkos/bundle_reader.py, src/afg/extraction/openkos/query_workspace.py, src/afg/extraction/openkos/tokens.py, src/afg/extraction/openkos/workspace.py, src/afg/reports/__init__.py, src/afg/reports/docx_export.py, src/afg/reports/metadata.py, src/afg/shared/paths.py, uv.lock)"
+  ],
+  "c3_derived_from": "experimento-a-formal",
+  "c3_openkos_executable": "openkos",
+  "sufficiency_check": false,
+  "freeze": {
+    "adr": "0025",
+    "code_commit": "00b458f384350ddb785cc1c4ecfce597b01babe4",
+    "sha256": "48ce4b6000c720ecf444e976b2900cdd3c6c40b64303ff6458b69a7b61b067bc"
+  }
+}
