@@ -4,7 +4,7 @@
 |---|---|
 | **Documento** | 20 — Sensibilidad al chequeo de suficiencia |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 1.0 |
+| **Versión** | 1.1 |
 | **Fecha** | 2026-11-29 |
 | **Estado** | Vigente |
 
@@ -13,6 +13,7 @@
 | Versión | Fecha | Cambio | Motivo |
 |---|---|---|---|
 | 1.0 | 2026-11-29 | Versión inicial. Compara las respuestas de C2 y C3 con el chequeo de suficiencia activo y apagado, en las mismas condiciones. La verificación humana del juez queda pendiente. | Segunda observación del profesor sobre el preinforme 02 (issue #338; [ADR 0027](../decisions/0027-adr-chequeo-de-suficiencia-como-parametro.md)): el chequeo entró en la metodología como un supuesto y debía tratarse como un parámetro. |
+| 1.1 | 2026-11-29 | Se aclara la lectura del efecto de la infraestructura: la caída de C1 en E3 (0,431 frente a 0,542) deja de presentarse como un efecto y pasa a «no demostrada», porque su intervalo del 95 % llega a 0. No cambia ninguna cifra. | El intervalo de esa diferencia, [-0,24; 0,00], tiene el extremo superior exactamente en 0 una vez tratado el ruido numérico del borde (notebook 33, sección 8); la versión 1.0 la leía como un efecto de las condiciones. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -43,8 +44,9 @@
   **frágil**: el límite inferior de las respuestas sin respaldo cae exactamente en 0, que es
   el borde de la regla (notebook 40, sección 3).
 - **Efecto de la infraestructura.** C1 con la infraestructura actual acierta 11,1 puntos menos
-  en E3 que en la corrida formal (0,431 frente a 0,542). Es un efecto de las condiciones de
-  la corrida, no del chequeo (notebook 40, sección 3).
+  en E3 que en la corrida formal (0,431 frente a 0,542), pero esa caída **no está demostrada**:
+  el intervalo del 95 % de la diferencia va de -0,236 a 0,000 y llega justo al borde de cero
+  (notebook 33, sección 8). No depende del chequeo (notebook 40, sección 3).
 - **Qué falta.** La verificación humana de si el juez automático es confiable con las
   respuestas que el chequeo apagado desbloqueó sigue **pendiente**. Hasta entonces, la
   lectura no es concluyente.
@@ -121,14 +123,18 @@ el veredicto. C2 no está en ese borde (notebook 40, sección 3).
 
 - **C1.** En la infraestructura actual, C1 acierta 0,431 en E3 frente a 0,542 de la corrida
   formal: **11,1 puntos menos**. En E1 (−1,3 puntos) y E2 (+4,0) la diferencia es pequeña, y
-  en E4 es nula (notebook 40, sección 3).
+  en E4 es nula (notebook 40, sección 3). El intervalo del 95 % de la diferencia en E3 es de
+  −0,236 a 0,000: su extremo superior es exactamente 0, de modo que la comparación da «no se
+  distingue de C1 formal» y la caída **no queda demostrada**. Está en el borde de lo
+  demostrable (notebook 33, sección 8).
 - **C2 y C3 con el chequeo activo.** Frente a sus pares de la corrida formal, el efecto en
   E1 a E3 es pequeño y no se demuestra: +1,4 puntos en C2 (de −3,2 a +5,9) y +2,7 en C3
   (de −0,5 a +6,8) (notebook 40, sección 5).
 
-Esto importa para leer los resultados: parte de las diferencias entre C1 y las demás
-condiciones en E3 se debe a que C1 bajó con la infraestructura nueva, no solo a lo que
-hacen C2 y C3.
+Esto importa para leer los resultados con cautela: una parte de las diferencias entre C1 y las
+demás condiciones en E3 podría deberse a que C1 bajó con la infraestructura nueva, pero los datos
+no permiten afirmarlo ni descartarlo. Por eso las comparaciones se hacen, siempre que se puede,
+con C1 de la misma infraestructura.
 
 ### 3.4 Frente a C1, en las mismas condiciones
 

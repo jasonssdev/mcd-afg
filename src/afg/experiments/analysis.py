@@ -388,6 +388,23 @@ def question_scores(records: Iterable[Record], extract: Extractor) -> dict[str, 
     return _question_scores(records, extract)
 
 
+ZERO_TOLERANCE = 1e-12
+"""Interval bounds within this distance of zero are zero. Per-question scores are means over three
+runs, so a bound that is exactly zero can come out of the float sums as ``7.5e-19``; a verdict is
+about the sign of the bound, not about that noise. Any real difference is at least
+``1 / (3 * n_questions)``, many orders of magnitude above it."""
+
+
+def bound_above_zero(bound: float) -> bool:
+    """True when an interval bound is positive beyond floating-point noise."""
+    return bound > ZERO_TOLERANCE
+
+
+def bound_below_zero(bound: float) -> bool:
+    """True when an interval bound is negative beyond floating-point noise."""
+    return bound < -ZERO_TOLERANCE
+
+
 def bootstrap_mean_interval(values: Sequence[float], settings: IntervalSettings) -> BootstrapCI:
     """Percentile bootstrap interval of the mean over per-question values (resamples questions).
 

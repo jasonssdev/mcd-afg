@@ -11,6 +11,7 @@ import pytest
 from afg.experiments.hosted_extraction import load_hosted_config
 from afg.experiments.hosted_notebook import (
     answers_frame,
+    answers_profile_frame,
     answers_state,
     baseline_figures,
     bridge_frame,
@@ -521,3 +522,75 @@ def test_infrastructure_effect_frame_reads_pendiente_without_the_runs() -> None:
     assert frame.shape[0] == 1
     assert set(frame.iloc[0]) == {"pendiente"}
     assert list(infrastructure_effect_frame({}).iloc[0]) == ["pendiente"] * 4
+
+
+def _profile_side(correct: float, abstention: float, supported: float) -> dict[str, Any]:
+    return {
+        "correct": {"point": correct},
+        "evidence_supported": {"point": supported},
+        "abstention_rate": abstention,
+    }
+
+
+def _profile_payload() -> dict[str, Any]:
+    def stratum(subject: dict[str, Any], reference: dict[str, Any]) -> dict[str, Any]:
+        return {"stratum": "E3", "subject": subject, "reference": reference}
+
+    c1_now = _profile_side(0.43, 0.0, 0.43)
+    c1_formal = _profile_side(0.54, 0.0, 0.5)
+    c2_formal = _profile_side(0.17, 0.71, 0.9)
+    return {
+        "models": {
+            "openai-small": {
+                "run": "r",
+                "status": "ok",
+                "primary": {"status": "ok"},
+                "secondary": {
+                    "vs_c1_formal": {
+                        "strata": [stratum(_profile_side(0.19, 0.72, 0.89), c1_formal)]
+                    },
+                    "vs_c2_formal": {
+                        "strata": [stratum(_profile_side(0.19, 0.72, 0.89), c2_formal)]
+                    },
+                },
+                "strata": [stratum(_profile_side(0.19, 0.72, 0.89), c1_now)],
+            },
+            "google-large": {"run": "g", "status": "pendiente"},
+        },
+        "baseline_0_7_3": {"run": "b", "status": "pendiente"},
+    }
+
+
+def test_answers_profile_frame_lists_each_run_and_the_three_references() -> None:
+    frame = answers_profile_frame(_profile_payload())
+    rows = {row["Condición"]: row for _, row in frame.iterrows()}
+    assert list(rows) == [
+        "C2 con openai-small",
+        "C2 con google-large",
+        "C2 con línea base 0.7.3",
+        "C1 actual",
+        "C1 formal",
+        "C2 formal",
+    ]
+    assert rows["C2 con openai-small"]["Abstención"] == "0,72"
+    assert rows["C2 con openai-small"]["Evidencia con respaldo"] == "0,89"
+    assert rows["C1 actual"]["Corrección"] == "0,43"
+    assert rows["C1 formal"]["Corrección"] == "0,54"
+    assert rows["C2 formal"]["Abstención"] == "0,71"
+    assert rows["C2 con google-large"]["Corrección"] == "pendiente"
+
+
+def test_answers_profile_frame_is_pendiente_without_finished_runs() -> None:
+    payload = _profile_payload()
+    payload["models"].pop("openai-small")
+    frame = answers_profile_frame(payload)
+    assert set(frame["Corrección"]) == {"pendiente"}
+
+
+def test_difference_cells_read_float_noise_around_zero_as_zero() -> None:
+    payload = _effect_payload()
+    row = payload["infrastructure_effect"]["strata"][1]["differences"]["correct"]
+    row.update({"difference": -1e-3, "lower": -0.2, "upper": -2.3e-18})
+    frame = infrastructure_effect_frame(payload)
+    cell = {r["Estrato"]: r for _, r in frame.iterrows()}["E3"]["Diferencia (IC 95 %)"]
+    assert cell == "-0,00 [-0,20; +0,00]"

@@ -42,6 +42,8 @@ from afg.experiments.analysis import (
     MinQuestions,
     RateEstimate,
     analyze_runs,
+    bound_above_zero,
+    bound_below_zero,
 )
 
 __all__ = [
@@ -120,9 +122,9 @@ def answer_run_name(label: str) -> str:
 
 def verdict_for(lower: float, upper: float, reference: str) -> str:
     """Wording of the amendment: the interval of the difference against 0, naming the reference."""
-    if lower > 0.0:
+    if bound_above_zero(lower):
         return f"{ABOVE} {reference}"
-    if upper < 0.0:
+    if bound_below_zero(upper):
         return f"{BELOW} {reference}"
     return f"{INDISTINGUISHABLE} {reference}"
 
