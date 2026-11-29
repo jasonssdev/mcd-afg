@@ -22,6 +22,7 @@ from afg.experiments.hosted_extraction import HostedConfig, hosted_run_name
 
 __all__ = [
     "answers_frame",
+    "answers_profile_frame",
     "answers_state",
     "baseline_figures",
     "bridge_frame",
@@ -414,12 +415,20 @@ def answers_state(path: Path) -> dict[str, Any] | None:
     return payload
 
 
+ZERO_NOISE = 1e-12
+
+
+def _snap(value: float) -> float:
+    """``value`` with floating-point noise around zero read as zero (never ``-0,00``)."""
+    return 0.0 if abs(value) < ZERO_NOISE else value
+
+
 def _difference_cell(comparison: Mapping[str, Any]) -> str:
     if comparison.get("status") != "ok":
         return PENDING
     return format_interval(
-        comparison["difference"],
-        (comparison["lower"], comparison["upper"]),
+        _snap(comparison["difference"]),
+        (_snap(comparison["lower"]), _snap(comparison["upper"])),
         signed=True,
     )
 
@@ -476,13 +485,61 @@ def infrastructure_effect_frame(payload: Mapping[str, Any]) -> pd.DataFrame:
                 "C1 formal": format_es(formal["point"]) if formal else PENDING,
                 "Diferencia (IC 95 %)": (
                     format_interval(
-                        difference["difference"],
-                        (difference["lower"], difference["upper"]),
+                        _snap(difference["difference"]),
+                        (_snap(difference["lower"]), _snap(difference["upper"])),
                         signed=True,
                     )
                     if difference
                     else PENDING
                 ),
             }
+        )
+    return pd.DataFrame(rows, columns=columns)
+
+
+def _stratum_row(strata: Sequence[Mapping[str, Any]], stratum: str) -> Mapping[str, Any] | None:
+    return next((row for row in strata if row["stratum"] == stratum), None)
+
+
+def _profile(side: Mapping[str, Any]) -> dict[str, str]:
+    correct, supported = side.get("correct"), side.get("evidence_supported")
+    return {
+        "Corrección": format_es(correct["point"]) if correct else PENDING,
+        "Abstención": format_es(side["abstention_rate"]) if "abstention_rate" in side else PENDING,
+        "Evidencia con respaldo": format_es(supported["point"]) if supported else PENDING,
+    }
+
+
+def answers_profile_frame(payload: Mapping[str, Any], stratum: str = "E3") -> pd.DataFrame:
+    """Correctness, abstention and evidence support of each answer run in one stratum.
+
+    One row per C2 extractor (and the 0.7.3 baseline) and one per reference condition: C1 with the
+    current infrastructure, C1 formal and C2 formal. The reference rows come from the stored
+    comparisons of the first finished model; without any finished run the table is ``pendiente``.
+    """
+    columns = ["Condición", "Corrección", "Abstención", "Evidencia con respaldo"]
+    entries = {**payload["models"], "línea base 0.7.3": payload["baseline_0_7_3"]}
+    rows: list[dict[str, str]] = []
+    references: dict[str, Mapping[str, Any]] = {}
+    for label, entry in entries.items():
+        done = entry.get("status") == "ok" and entry["primary"].get("status") == "ok"
+        found = _stratum_row(entry["strata"], stratum) if done else None
+        if found is None:
+            rows.append({"Condición": f"C2 con {label}", **dict.fromkeys(columns[1:], PENDING)})
+            continue
+        rows.append({"Condición": f"C2 con {label}", **_profile(found["subject"])})
+        secondary = entry.get("secondary", {})
+        sources = {
+            "C1 actual": found,
+            "C1 formal": _stratum_row(secondary.get("vs_c1_formal", {}).get("strata", []), stratum),
+            "C2 formal": _stratum_row(secondary.get("vs_c2_formal", {}).get("strata", []), stratum),
+        }
+        for name, source in sources.items():
+            if source is not None and name not in references:
+                references[name] = source["reference"]
+    for name in ("C1 actual", "C1 formal", "C2 formal"):
+        side = references.get(name)
+        rows.append(
+            {"Condición": name, **(_profile(side) if side else dict.fromkeys(columns[1:], PENDING))}
         )
     return pd.DataFrame(rows, columns=columns)
