@@ -41,6 +41,7 @@ from afg.experiments.runner import RECORDS_FILE, load_records
 __all__ = [
     "ALREADY_REACHED",
     "ATTAINABLE",
+    "POOLED",
     "UNATTAINABLE",
     "GapEstimate",
     "GapSettings",
