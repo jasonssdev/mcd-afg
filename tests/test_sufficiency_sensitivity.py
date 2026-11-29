@@ -186,6 +186,22 @@ def test_verdict_boundaries(
     assert sufficiency_verdict(correct_lower, correct_upper, unsupported_lower) == expected
 
 
+@pytest.mark.parametrize(
+    ("correct_lower", "correct_upper", "unsupported_lower", "expected"),
+    [
+        # A bound that is exactly zero but carries floating-point noise from summing thirds.
+        (0.0135, 0.126, 7.5e-19, MEJORA),
+        (0.0135, 0.126, -7.5e-19, MEJORA),
+        (7.5e-19, 0.126, 0.05, SIN_DIFERENCIA),
+        (-0.2, -7.5e-19, 0.05, SIN_DIFERENCIA),
+    ],
+)
+def test_verdict_reads_floating_point_noise_around_zero_as_zero(
+    correct_lower: float, correct_upper: float, unsupported_lower: float, expected: str
+) -> None:
+    assert sufficiency_verdict(correct_lower, correct_upper, unsupported_lower) == expected
+
+
 def test_verdict_labels_are_the_adr_wording() -> None:
     assert MEJORA == "mejora"
     assert SUSTITUYE == "cambia abstenciones por respuestas sin respaldo"
