@@ -1,0 +1,457 @@
+id,stratum,question,reference_answer,answer_text,pasaje_transcripcion,archivos_transcripcion,correct,evidence_supported,respuesta_superada,outdated
+h001,E4,"What rated electrical output, in milliwatts, was specified for the single solar cell?",,"The compiled bundle does not cover the rated electrical output, in milliwatts, of the single solar cell.",,,,,,
+h002,E4,"What wall thickness, in millimetres, was specified for the snowman-shaped case?",,"The compiled bundle does not cover the wall thickness, in millimetres, for the snowman-shaped case.",,,,,,
+h003,E1,"In TS3005c, how was the touchscreen intended to be operated, and was a stylus to be supplied?","The touchscreen was to be operated with fingers, without a stylus.","In TS3005c, the touchscreen was intended to be operated through touch, as the discussion focused on the design of the interface and the use of an L_C_D_ screen. There is no mention of a stylus being supplied.","[TS3005c]
+ID: Yeah they have thick fingers. But if you wanna make it in international, Japanese uh people got uh rather small hands
+ME: Yeah true, but Yeah, we have we have the zoom option, right?
+ID: and we got these large
+ID: Zoom opt Ah yeah of course, yeah. You can make it larger to to uh to uh with accompanying uh greater fields to push the button.
+ME: Yeah.
+PM: Yeah. And we won't include a a pen, or something to point, hey, we we want to do it with our fingers, right?
+ME: Yeah.
+ME: No. Yeah.
+ID: Your fingers, yeah. You don't want uh Because if you lose the pen uh if you lose the pen uh you can't use
+ME: Yeah.
+PM: Yeah.
+UI: Y you could include a pen.
+ME: Use a pen You you c you can lose the pen.
+PM: Yeah but I think people want to use a remote with with their fingers because th they're used to that and
+ME: Yeah the fingers, yeah.
+UI: Yeah o yeah, if they think it's handy to use a pen.
+UI: Yeah I think this uh this is a good size for the screen. I don't know how how large the actual remote should be but a little bit like this, or something.
+PM: And maybe we have to add a tissue to remove the grease from all the fingers, huh.
+UI: Yeah.
+ME: Yeah but that that can be with plain soft tissue. Yeah, you can buy those at",data/interim/transcripts/TS3005c.md,,,,
+h004,E4,What pixel resolution was specified for the LCD display?,,The compiled bundle does not cover the pixel resolution specified for the LCD display.,,,,,,
+h005,E4,Which manufacturer and model number were selected for the advanced chip-on-print?,,The compiled bundle does not cover the manufacturer and model number of the advanced chip-on-print.,,,,,,
+h006,E4,"At what exact distance from the television, in metres, was the audible warning supposed to activate?",,The compiled bundle does not cover the exact distance at which the audible warning was supposed to activate.,,,,,,
+h007,E4,What Shore A hardness was specified for the rubber case?,,The compiled bundle does not cover the Shore A hardness of the rubber case.,,,,,,
+h008,E4,On what calendar date was the remote scheduled to go on sale?,,The compiled bundle does not cover the calendar date when the remote was scheduled to go on sale.,,,,,,
+h009,E4,"At what exact distance from the television, in metres, was the audible warning supposed to activate?",,The compiled bundle does not cover the exact distance in metres at which the audible warning was supposed to activate.,,,,,,
+h010,E4,Which manufacturer and model number were selected for the advanced chip-on-print?,,The compiled bundle does not cover the manufacturer and model number of the advanced chip-on-print.,,,,,,
+h011,E4,"What warranty period, in months, was agreed for the finished remote?",,The compiled bundle does not cover the warranty period for the finished remote.,,,,,,
+h012,E4,"What rated electrical output, in milliwatts, was specified for the single solar cell?",,"The compiled bundle does not cover the rated electrical output, in milliwatts, for the single solar cell.",,,,,,
+h013,E4,What supply voltage was specified for the advanced chip?,,The compiled bundle does not cover the supply voltage specified for the advanced chip.,,,,,,
+h014,E4,What material was specified for the retail packaging of the remote?,,The context does not specify the material used for the retail packaging of the remote.,,,,,,
+h015,E2,What chip type is specified in the final ES2014d design?,A simple chip.,"The final ES2014d design does not specify a chip type. The discussion in ES2014d focuses on project evaluation, file management, and design considerations, but it does not mention any specific chip type used in the final design.","[ES2014c]
+ID: Yeah that makes sense, so we'd stick with the simple circuit board and then think of the speech recognition as an extra
+ME: Yeah.
+ID: an extra possibility.
+UI: Yeah, just as a fun way to find it.
+ID: Okay. Um.
+PM: Simple circuit board. Simple push button.
+PM: Okay. W w kinetic. You were you were wanting to go for the kinetic power supply.
+UI: And it says that I think it said the cost of that isn't too much.
+ID: Um yeah I I thought so just for just for ease of not having to replace the batteries.
+PM: Mm-hmm. And how does it get uh charged up?
+ME: Mm-hmm.
+
+[ES2014d]
+ID: 'Kay, Alice.
+ID: So, sh
+ME: We could do it as we d go along, the production costs, looking at the prototype.
+PM: Right..
+ID: 'Kay this should be then.
+PM: Okay, so, by the fact that we've got uh the simple chip and the uh kinetic energy source, we've got a single curved
+PM: case. We've got a rubber uh case materials supplements. So, we had decided that we're having rubber buttons and
+ID: Mm-hmm.
+ID: Have a push button interface.
+PM: Okay. W the button supplements. Well, originally, I thought there would just be uh one in there because it was the one red apple. But So the so the real w the real question then would come in. Do you make all the buttons
+ID: Um
+ID: Um
+[...]
+PM: Well, hold on. Um, if we
+PM: Okay, that gives us twelve point seven
+ID: So uh maybe if we got rid of like the maybe one of the special colours, kept them all the same colour, then we could have the voice recognition without
+PM: But remember that the idea was to keep it the colour of the Oh, I see, so just take out the special colour for the apple and
+ID: Yeah, yeah. Um
+UI: Um,. D wouldn't you have to keep the simple chip there as well? You know how you turn that one to a zero, wouldn't the chip and the sample speaker be separate things, so you need both of them?
+ME: Yeah, we have to have it
+ID: Oh possibly, yeah, yeah maybe. Maybe um we'd be giving up on the kinetic.
+ME: Yeah.
+ID: Um
+PM: And go for battery instead. That would give you one less.
+ME: Yeah.",data/interim/transcripts/ES2014c.md;data/interim/transcripts/ES2014d.md,,,,
+h016,E3,"From TS3003b to TS3003c, how did the plan for a docking station develop into a choice of power supply, and why was that source preferred to kinetic power?","TS3003b included a docking station in the design. In TS3003c the team selected a battery that could be recharged in that station, judging it just as suitable as kinetic power and much cheaper.","The plan for the docking station evolved into a choice of power supply as the team discussed various energy sources for the remote control. Initially, the docking station was seen as a functional element, serving as a place to charge the remote and locate it. However, during the discussion, the team considered kinetic energy as an alternative power source. Despite the potential of kinetic energy, it was ultimately preferred to use a simple battery that could be reloaded on the docking station. This choice was preferred over kinetic power because it was deemed much cheaper and more practical, especially considering the target market of older users who may find shaking their remote control before use inconvenient.","[TS3003b]
+ME: But I dunno if that would
+PM: As the small screen.
+ME: that would fit into the
+ME: costs.
+PM: Extra button info.
+PM: I think that should be possible as well. Um let's see what did we say. Mm. More. Should be fancy to, fancy design, easy to learn. Few buttons, we talked about that. Docking station, L_C_D_. Um general functions
+PM: Yeah.
+PM: 'Kay.
+PM: And default materials.
+PM: I think that's a good idea as well, because um elderly people don't mind if it's a titanium cover or just a plastic one. So that doesn't really matter. So I think we nee
+ME: No.
+
+[TS3003c]
+UI: Yeah.
+PM: And um yeah I think the um Maybe we have to uh discard the voice recognition. Because it will increase cost uh signifi uh significantly. And I don't think the I don't think it will be a lot easier to use, as well.
+UI: Yeah.
+PM: So that brings us back to the energy. If we don't have the voice recognition, it will it won't use a lot of energy to use. Um
+UI: Mm-hmm.
+PM: So in that case we could use kinetic uh energy, but I think just a simple battery which you can reload on a docking station is just as good. And much cheaper as well.
+UI: Yeah.
+ID: And that's the best choice.
+PM: So
+PM: Okay let me just choose for the battery. That brings us to the chip.
+ID: Well there isn't any choice there because we're using the the the the display. So it's gotta be advanced.
+PM: Just the advanced.
+PM: Okay, advanced chip.
+ME: 'Kay.
+PM: And then we get to the point of the case. Um which brings us a little bit back to marketing as well. Uh if we wanna choose for wood or the black and grey. Or both?",data/interim/transcripts/TS3003b.md;data/interim/transcripts/TS3003c.md,,,The remote control should include a docking station.,
+h017,E4,What pixel resolution was specified for the LCD display?,,The compiled bundle does not cover the pixel resolution specified for the LCD display.,,,,,,
+h018,E4,"What minimum speech-recognition accuracy, as a percentage, was required in a measured user test?",,The context does not provide information about the minimum speech-recognition accuracy required in a measured user test.,,,,,,
+h019,E4,"What capacity, in milliamp-hours, was specified for the battery in the final design?",,"The compiled bundle does not cover the capacity, in milliamp-hours, specified for the battery in the final design.",,,,,,
+h020,E4,"From what drop height, in metres, was the remote required to pass a child-resistance test?",,The compiled bundle does not cover the drop height for the child-resistance test.,,,,,,
+h021,E4,How many press cycles were the buttons required to withstand?,,The compiled bundle does not cover how many press cycles the buttons were required to withstand.,,,,,,
+h022,E4,How long was a full recharge on the proposed docking station specified to take?,,The compiled bundle does not cover how long a full recharge on the proposed docking station was specified to take.,,,,,,
+h023,E4,How many press cycles were the buttons required to withstand?,,The compiled bundle does not cover how many press cycles the buttons were required to withstand.,,,,,,
+h024,E4,"What maximum touch-to-command response time, in milliseconds, was required for the LCD interface?",,"The compiled bundle does not cover the maximum touch-to-command response time, in milliseconds, required for the LCD interface.",,,,,,
+h025,E4,How many opening and closing cycles was the sliding panel required to survive?,,The compiled bundle does not cover how many opening and closing cycles the sliding panel was required to survive.,,,,,,
+h026,E4,Which battery supplier was selected for production?,,The compiled bundle does not cover which battery supplier was selected for production.,,,,,,
+h027,E4,Which battery supplier was selected for production?,,The compiled bundle does not cover which battery supplier was selected for production.,,,,,,
+h028,E4,What maximum number of simultaneous touch points was the touchscreen specified to support?,,The context does not provide information about the maximum number of simultaneous touch points the touchscreen was specified to support.,,,,,,
+h029,E4,"What audio sampling rate, in kilohertz, was specified for the microphone?",,The compiled bundle does not cover the audio sampling rate specified for the microphone.,,,,,,
+h030,E4,"What audio sampling rate, in kilohertz, was specified for the microphone?",,The compiled bundle does not cover the audio sampling rate specified for the microphone.,,,,,,
+h031,E4,What supply voltage was specified for the advanced chip?,,The compiled bundle does not cover the supply voltage specified for the advanced chip.,,,,,,
+h032,E4,"What wall thickness, in millimetres, was specified for the snowman-shaped case?",,"The compiled bundle does not cover the wall thickness, in millimetres, for the snowman-shaped case.",,,,,,
+h033,E4,"What manufacturing tolerance, in millimetres, was allowed for the dimensions of the custom wooden case?",,The compiled bundle does not cover the manufacturing tolerance in millimetres for the dimensions of the custom wooden case.,,,,,,
+h034,E4,On what calendar date was the remote scheduled to go on sale?,,The compiled bundle does not cover the calendar date when the remote was scheduled to go on sale.,,,,,,
+h035,E1,Which fruit shape was officially agreed for the standby button in ES2014d?,A cherry.,The fruit shape officially agreed for the standby button in ES2014d is an apple.,"[ES2014d]
+ME: So that so we've saved
+PM: Until the design team comes in and says, get off. But you are the design team.
+ID: Then we say it's fine, so it's all good.
+ME: Saved two Euros on that.
+PM: So what bit are we on to?
+UI: Um, can I just check if that's a cherry or an apple? Did we decide against the apple because of Apple Mac? And did we make it a cherry officially? Right.
+PM: Yeah. I th I th Oh. Right, okay.
+ME: Mm-hmm.
+ID: Just in case we need that point two for lawsuits and such like.
+PM: Oh drats, I've botched that, haven't I.
+UI: So were we aiming for a certain target on that scale?
+ME: Well, we're aiming for um one for all of them.
+ME: M but it really has to fit into the budget, so",data/interim/transcripts/ES2014d.md,,,,
+h036,E4,Which infrared encoding protocol was selected for the control signals?,,The context does not provide information about which infrared encoding protocol was selected for the control signals.,,,,,,
+h037,E4,"What was the specified mass, in grams, of the final plastic remote?",,The compiled bundle does not cover the specified mass of the final plastic remote.,,,,,,
+h038,E4,What Shore A hardness was specified for the rubber case?,,The compiled bundle does not cover the Shore A hardness for the rubber case.,,,,,,
+h039,E4,What maximum number of simultaneous touch points was the touchscreen specified to support?,,The compiled bundle does not cover the maximum number of simultaneous touch points the touchscreen was specified to support.,,,,,,
+h040,E4,"What maximum touch-to-command response time, in milliseconds, was required for the LCD interface?",,"The compiled bundle does not cover the maximum touch-to-command response time, in milliseconds, required for the LCD interface.",,,,,,
+h041,E2,Which colour variants of the remote must carry the RR logo under the final agreement in ES2008d?,"All colour variants must carry the RR logo, not just the version in company colours.","The final agreement in ES2008d specifies that all variants of the remote must carry the RR logo. This is confirmed by the concept that states, ""All of them should have R_R_,"" which applies to all color variants.","[ES2008b]
+ME: That's good.
+PM: Interesting. Okay um, well, we're not gonna the management has decided we're not gonna work with that. Um
+PM: Okay um and we're also gonna w like your question earlier um whether this is going to be t for television, video, or etcetera. Just for television. That's what we're focused on. Um otherwise becomes to complex, we wanna get this out um very quickly. We only have a a short amount of time.
+UI: Right.
+ID: 'Kay.
+PM: Um and finally there's more marketing, I think, um, our corporate image has to be recognisable. So while we're gonna make it look pretty we need to use our colour and our slogan i in the new design.
+ID: Mm.
+UI: So what's our corporate image like? It's It's kind of yellow colour with uh we put fashion in electronics.
+PM: Looks like, yeah, kind of a yellow and black and we have that the emphasis on the R_s in um mm-hmm.
+UI: It's like double R_.
+UI: Yeah.
+
+[ES2008d]
+ID: Yeah.
+ME: Mm-hmm.
+PM: So I'll give it a a two.
+ID: Yeah, I'll say two.
+ME: Alright, did anyone have any other features that they think were important that we didn't talk about?
+PM: Well um we didn't we didn't address the fact that it does need to b have a corporate logo, so let's let's make sure we keep that in mind that we ha that one of our colours concepts is corporate and has an R_R_ on it. All of them should have R_R_, yeah.
+ID: Shall we uh
+ID: Well I think all of them should have an R_R_.
+ME: And so we're gonna do that, so it will address it, fine.
+PM: Mm-hmm. Mm 'kay.
+ME: Okay.
+ME: That's me.
+PM: Lovely.
+PM: Okay, now we're gonna look at finances. Um I have an Excel sheet that we're actually gonna calculate the cost um,
+[...]
+ID: No, no, definitely not.
+ME: Okay good.
+ID: We
+ME: 'Cause I was like, it could go around the outside.
+ID: No, I don't think we need to I think the R_ and R_, especially if the yellow and black one.
+PM: I think we just need the um the R_R_, yeah.
+ME: Is it yellow and blue?
+ID: Or yellow and blue. Lemme go to the web page.
+PM: Yeah, I was just kinda going by the web page, 'cause they didn't give me any clear, like yellow, grey, or.
+ME: Oh I guess it is black, grey. Grey is better than black, doesn't look so bumblebeeish.
+PM: I don't really like yellow in general.",data/interim/transcripts/ES2008b.md;data/interim/transcripts/ES2008d.md,,,,
+h042,E4,What material was specified for the retail packaging of the remote?,,The context does not specify the material used for the retail packaging of the remote.,,,,,,
+h043,E4,How many opening and closing cycles was the sliding panel required to survive?,,The compiled bundle does not cover how many opening and closing cycles the sliding panel was required to survive.,,,,,,
+h044,E4,"What warranty period, in months, was agreed for the finished remote?",,The compiled bundle does not cover the warranty period for the finished remote.,,,,,,
+h045,E4,"What was the specified mass, in grams, of the final plastic remote?",,The compiled bundle does not cover the specified mass of the final plastic remote.,,,,,,
+h046,E3,"How was the corporate-branding requirement refined between IS1003b and IS1003d, and what prompted the final logo decision?",In IS1003b the team required Real Reaction's corporate image to be recognizable through colour and slogan. In IS1003d it noticed that the logo was still missing and agreed to place the double R on one side to fulfil that outstanding branding requirement.,"The compiled bundle does not cover the corporate-branding requirement refinement between IS1003b and IS1003d, nor does it provide information on what prompted the final logo decision.","[IS1003b]
+ME: Mm-hmm
+PM: to do remote control
+UI: Mm.
+PM: which will be used for for the television, for the recorder, for the camcorder and all the others, it will become too complex and it will increase the pli the price and we can't do that. We really want to focus on the remote control for the television. Is it okay?
+UI: Okay. But there's balance between function and the cost.
+PM: So maybe it will be easier for you to to design it, to have very powerful and easy. And also we want the image of the uh um real reaction be recognisable in the product, such as the colour and s the slogan. I mean that's uh if uh you want to buy a remote control and if you go in a shop and if you see the remote control you will recognise directly that s it's our product.
+UI: Yeah. Okay.
+UI: Mm-hmm.
+ME: Yeah.
+UI: Mm-hm.
+PM: So you will have to use the colour of the product, of the um um
+
+[IS1003d]
+UI: Okay.
+ID: I I think I like the the colour a the colour are very good, so actually so
+PM: But don't put sugar in it, it's not working.
+ME: No, the colours are uh it's perfect, yeah.
+ID: It's perfect, and
+ME: True. Uh yeah, another thing is the logo is missing still.
+ID: I p is th y the the yellow ball thing that
+PM: Yeah, but the colour, I think the colour is more is most important, because I I don't think you have ever seen something like that before for a remote control.
+ME: Uh
+ME: Still that was one of the requirements we had. It's yeah but it I don't think it's such a problem just putting the logo somewhere.
+ID: Uh f like y we can we can put some uh double R_
+PM: Yeah, but we decided to have something yellow and red, for the costs.
+ME: Yeah.
+PM: So maybe we can just integrate it on th on one side, the double R_.
+ME: Mm.
+ID: Okay yeah, yeah. That's actually good idea, so
+ME: Yeah.
+UI: Mm.
+PM: So we have the logo, we have the colour, and we have the fashion in electronics, so we have the slogan too.
+UI: So we have to give a
+UI: So we have give him give it a cute name.
+ME: Cute na
+PM: Yeah th no, it's the it's the pineapple control remote control. It's a pineapple now, it has changed. It's a pineapple. Pineapple.
+UI: Mush mushroom controller.",data/interim/transcripts/IS1003b.md;data/interim/transcripts/IS1003d.md,,,Real Reaction's corporate image should be recognizable through the remote control's colour and slogan.,
+h047,E3,"How was the solar-power decision refined from IS1003c to IS1003d, and why was that refinement made?","In IS1003c the team adopted solar energy together with batteries. In IS1003d it specified a single solar cell to limit production costs, after identifying solar cells as too expensive.","The solar-power decision was refined from IS1003c to IS1003d by incorporating the idea of using solar energy as an additional power source alongside batteries, which was discussed in IS1003c. This refinement was made to cater to users in remote areas where access to electricity is limited, making the remote control more versatile and eco-friendly. The refinement also aimed to attract a broader audience, including eco-conscious consumers, by integrating solar power as a sustainable feature.","[IS1003c]
+ID: But it will be embedded on the T_V_ and not on the remote control, so.
+PM: That's true.
+ME: Yeah d
+UI: Okay.
+ME: I dunno.
+PM: So maybe we'll just focus on the Google controller plus the fancy controller, maybe try to mix them these two concepts together, just in one and do a remote control with solar energy and batteries and with lev low level chips and wood.
+UI: Mm.
+UI: Yeah.
+UI: It's good.
+PM: And L_C_D_ buttons.
+ID: Yeah, L_C_D_.
+PM: Yeah, I think for these supplements the solar energy would be something quite interesting and not maybe too difficult to add.
+ID: Yeah, yeah, yeah.
+ID: And pf what can we think a supplement to
+
+[IS1003d]
+PM: Okay and we we had a project prototype presentation with the
+PM: evaluation. So as we all agree to accept, under certain conditions, the prototype, we'll have look to the final sh financial view.
+ID: Yeah.
+UI: Mm.
+UI: Okay.
+PM: So we need to calculate the production cost. As I said in the first meeting we need to have so a remote control that would cost not more than twelve and point fifty Euros. And if not if it's not the case y you would have to redesign it. So, just have a look at the okay here is the
+ME: Mm-hmm.
+UI: Mm-hmm.
+UI: Mm-hmm.
+ID: Oh yeah.
+UI: Yeah.
+[...]
+PM: So the case.
+ID: Is sh it
+ME: So we are all already nineteen.
+ID: Wooden.
+PM: Okay, just keep on going, just to have an idea.
+UI: The solar cell is too expensive.
+ME: Yeah.
+ID: Is Yes a wooden pl I and that's There's no wood, so plastic just only, I think.
+PM: Well uh yeah, but what what about case? Uncurved, flat, single curved, double curved. I think it's more like double curved.
+ME: That's gonna be double curved, yeah.
+ID: Double curve, yeah, double curve.
+[...]
+PM: Okay.
+PM: Okay we I think we have problem.
+ID: L_C_ display, maybe. Interface.
+PM: I think we s if we keep on adding things so we have to
+ID: It's okay. fine.
+ME: Yeah w one of the m key point is solar cells.
+PM: Maybe if w t if suppose if we change and we g put just one?
+ME: Yeah.
+PM: Has it changed.
+ID: Yeah, it was stage one, so.
+ME: No y i it did change, but just imagine we have
+PM: Okay.
+UI: We have change the electronics to from from the the the sample sensor to regular chip. Oh.
+ID: So
+UI: We have to delete the the sample sensor, I think.
+ME: Yeah.
+PM: Yeah, but we have you the the voice recognition, no?",data/interim/transcripts/IS1003c.md;data/interim/transcripts/IS1003d.md,,,The remote control is to use solar energy together with batteries.,
+h048,E2,"After the cost reductions in TS3005d, what curvature is retained for the case?",A single curve.,"After the cost reductions in TS3005d, the single curvature of the casing is retained in the final design.","[TS3005c]
+ID: It's our main target.
+UI: Yeah.
+PM: Mm-hmm.
+ME: Lower than forty years, I think
+ME: it was.
+ID: Well and how about my idea uh of making it um
+ID: with one single curve?
+ME: Oh yeah that that I think I thought that was a quite good
+ID: So i
+UI: Yeah.
+ID: Because it's a gadget and you want to show it off, of course.
+ME: Yeah.
+PM: Yeah yeah you have a fancy design, then, right away. So
+[...]
+ID: Yeah.
+UI: Yeah, that's a good idea.
+ID: It's a lot easier.
+UI: Yeah, alright.
+ME: So
+ID: So, so you got uh Did you write that down? Uh got a single curved uh rubber
+PM: Okay so
+UI: And then
+ID: f uh fancy coloured remote control.
+ME: You can't you You can't oh, you c you can draw it on your paper and then load it on the
+ID: Yeah.
+UI: Yeah, you can uh It's pretty easy but
+
+[TS3005d]
+UI: No.
+PM: I hope.
+ME: We have two points spare. Nee one point.
+PM: So the battery, we have um advanced chip on print.
+UI: One.
+UI: So it would be curved, single curve.
+PM: Because of thing Yeah, well you can at least make it curved again.
+UI: Or not?
+ID: Hmm.
+UI: So y you just can't make a nice remote.
+ID: Yeah, single curve.
+PM: Because that was very important, huh?
+UI: It's too bad for the speaker.
+PM: So it's curved, it's still that so we we dropped the speech recognition together with the speaker.
+ME: Mm yep.
+UI: Should we change that tha that that's a one if not, or not? Could you copy it? And make it uh
+PM: We dropped the scroll wheel.
+PM: And the rest is the same, huh?
+ME: Y yea the scroll wheel is dropped.",data/interim/transcripts/TS3005c.md;data/interim/transcripts/TS3005d.md,,,,
+h049,E3,"How was the hidden-panel design specified more precisely from ES2014b to ES2014d, and why were different button colours judged unnecessary?","In ES2014b the hidden panel was assigned brightness, contrast, channel-tuning and Enter controls. In ES2014d all its buttons were specified as standard blue, including Enter. Extra colours were judged unnecessary because users examine that panel more deliberately, and the unused allowance was kept as profit.","The hidden-panel design was specified more precisely in ES2014d by deciding to use rubber buttons with blue as the standard color and special colors on the highlighted controls. This decision was made to ensure consistency and simplicity, as the blue buttons were deemed the standard color, and the hidden panel's buttons were considered functional rather than aesthetic. Different button colours were judged unnecessary because the team believed that all buttons on the hidden panel could be small round blue buttons, which would be sufficient and avoid unnecessary complexity. The focus was on functionality and user experience rather than visual differentiation.","[ES2014b]
+PM: Okay. That's sixteen buttons, you reckon. And then at the back?
+ME: You've got
+ME: brightness and contrast.
+UI: And then
+ID: Maybe if we're gonna run out of time, one of us should come up with a list of these and then get back at the next meeting just at the start and say what they're gonna be.
+PM: Okay. So on the back
+ME: Yeah.
+UI: Mm-hmm.
+PM: it'll have brightness, contrast, anything else? You're also gonna have the channel tuner, as it were.
+UI: Uh there's audio functions.
+ME: Yeah.
+ID: So tuner up and down, I guess.
+UI: Yeah.
+PM: Tuner, would that have up and down?.
+ID: Um up Tune one way, tune the o I I dunno I dunno possibly.
+UI: I think they normally do.
+PM: okay. Okay.
+ME: Yeah.
+UI: Yeah.
+ME: And then maybe sort of an enter button for
+ME: sort of s you know, saying that you want that particular thing tuned in. So you go up and down and then it pick it finds something and then you wanna press enter to select it, yeah.
+ID: Oh yeah and th and a enter button just to select. Yeah, okay.
+ID: Um I guess we're keeping s it simple. We don't really need any other audio funct uh functions because it's just volume up, volume down.
+PM: Um up volume, yeah, I would have thought so.
+ID: Um.
+ME: Yeah.
+UI: So I think um
+
+[ES2014d]
+ME: Hmm.
+ME: Mm-hmm.
+ME: Mm.
+ME: Okay.
+ME: Uh-huh. 'Cause you've got sort of we've got point two to play with if you really wanted to.
+PM: You could put in another Well, in this one, you've actually got three colours of buttons. Well, we decided that the blue ones were the um the standard colour. So you were talking about uh um We're assuming that all the buttons on the second panel, the hidden away panel, would all be standard.
+ME: Another colour. Or would that be t
+ME: Yeah.
+ME: Okay.
+ID: Yeah.
+ME: Yeah.
+PM: Which
+UI: Mm-hmm.
+PM: m may or may not be the case.
+ME: Yeah. Shall we save the point two for profitability then?
+ID: Um
+PM: Well, yeah. Bu but but uh was the was there not a button that you were thinking of on the um on the other opt you know, on the second page, as it were, that uh you were thinking of maybe having as a different colour?
+UI: Um, I don't think they would really need to be. I think if they were just all small round blue buttons, it'd be fine. Needs to be an enter button, but could just be the same as well.
+ID: Yeah, maybe we've m
+ID: Maybe for the the one they're gonna see all the time, we make it look good, and um, fit the kind of idea of what they want. And then for the more functional buttons, we don't worry too much about that and just have that as like a plus it's hidden away anyway, you're not gonna see it at the start.
+ME: Hmm.
+ME: Yeah. I mean it's the sort of thing that, I mean, you wanna pick up the controller and just hit a button quickly to change the channel or volume. So, if it's dead obvious, then that's fine. But if you're opening the panel and you're looking and you're tuning, then you're paying a bit more attention. So it may be sort of different colour buttons isn't so important.
+PM: Yeah, well
+PM: Alright. Okay.
+ME: 'Cause you Yeah.
+ID: Yeah.
+ME: So
+PM: So we just add that to profitability in effect.
+ME: Yeah, I mean so we've dropped the cost, but
+PM: Right, so we're meant to finish up in five minutes.
+UI: Mm-hmm.
+ME: Same sort of function? The criteria? It's alright. Just made a load of money.
+ID: 'Kay.",data/interim/transcripts/ES2014b.md;data/interim/transcripts/ES2014d.md,,,"The hidden panel contains controls for brightness, contrast and channel tuning, plus an Enter button to confirm tuning.",
+h050,E4,Which infrared encoding protocol was selected for the control signals?,,"The context does not specify which infrared encoding protocol was selected for the control signals. The discussion covers the use of infrared light for transmitting signals and mentions components like a chip, infrared diode, and buttons, but it does not identify a specific protocol.",,,,,,
+h051,E4,"What maximum speaking distance, in metres, was specified for the voice-based locator?",,"The compiled bundle does not cover the maximum speaking distance, in metres, specified for the voice-based locator.",,,,,,
+h052,E3,"How did the case-material decision change from IS1003c to IS1003d, and why?",In IS1003c the team selected wood. In IS1003d it replaced wood with plastic to meet the EUR 12.50 production-cost limit. Plastic was described as free in the costing discussion.,"The case-material decision evolved from considering wood to incorporating plastic, as the discussion in IS1003d introduced the idea of using plastic instead of wood. This shift was prompted by the practicality and resistance of plastic, as well as the potential for combining materials, such as using a part of the case made of wood. The decision was influenced by the need for functionality, cost-effectiveness, and the desire to integrate fashion elements into the design.","[IS1003c]
+ME: Yeah, maybe the base.
+ME: But still y
+PM: It's it's natural.
+ID: Yeah, it's natural and i
+ME: Yeah.
+PM: Th The feeling is natural, so maybe we can stay with wood.
+ID: And it can be correlated to energy, solar energy, so for the marketing aspect, you know, saying that it's ecol
+ME: Yeah, I mean it's not exactly right for the spongy point of view.
+ID: Mm, yeah, it's not right, so.
+PM: But it's still fashion.
+ME: But we could maybe have both like part of wood and some rubber for the buttons, or I dunno.
+[...]
+ID: But it will be embedded on the T_V_ and not on the remote control, so.
+PM: That's true.
+ME: Yeah d
+UI: Okay.
+ME: I dunno.
+PM: So maybe we'll just focus on the Google controller plus the fancy controller, maybe try to mix them these two concepts together, just in one and do a remote control with solar energy and batteries and with lev low level chips and wood.
+UI: Mm.
+UI: Yeah.
+UI: It's good.
+PM: And L_C_D_ buttons.
+ID: Yeah, L_C_D_.
+PM: Yeah, I think for these supplements the solar energy would be something quite interesting and not maybe too difficult to add.
+ID: Yeah, yeah, yeah.
+ID: And pf what can we think a supplement to
+
+[IS1003d]
+PM: Okay and we we had a project prototype presentation with the
+PM: evaluation. So as we all agree to accept, under certain conditions, the prototype, we'll have look to the final sh financial view.
+ID: Yeah.
+UI: Mm.
+UI: Okay.
+PM: So we need to calculate the production cost. As I said in the first meeting we need to have so a remote control that would cost not more than twelve and point fifty Euros. And if not if it's not the case y you would have to redesign it. So, just have a look at the okay here is the
+ME: Mm-hmm.
+UI: Mm-hmm.
+UI: Mm-hmm.
+ID: Oh yeah.
+UI: Yeah.
+[...]
+ME: Yeah.
+PM: Yeah, but we have you the the voice recognition, no?
+ME: Yeah but this one one of the feature we were not really
+UI: Yeah it's the one it's m maybe we ha we have two versions, the first version, the basic version. Advanced version we have speak.
+PM: Okay.
+ID: I think you can transform the wood into plastic, maybe. Because uh it seems that this can be yeah, wood into plastic and it it should be fine.
+ME: Yeah.
+ME: Yeah, if
+PM: Or it would be better.
+UI: Plastic is free.
+ME: Yeah.
+PM: So, do we need special colour?
+ME: Yeah, that's one of the requirement.
+PM: Because we have red.
+ID: Yeah, red and yellow. Fancy.",data/interim/transcripts/IS1003c.md;data/interim/transcripts/IS1003d.md,,,A wooden case is selected for the remote control.,
+h053,E4,How long was a full recharge on the proposed docking station specified to take?,,The compiled bundle does not specify how long a full recharge on the proposed docking station was to take.,,,,,,
+h054,E4,"What capacity, in milliamp-hours, was specified for the battery in the final design?",,"The compiled bundle does not cover the capacity, in milliamp-hours, specified for the battery in the final design.",,,,,,
+h055,E4,"What manufacturing tolerance, in millimetres, was allowed for the dimensions of the custom wooden case?",,The compiled bundle does not cover the manufacturing tolerance in millimetres for the dimensions of the custom wooden case.,,,,,,
+h056,E4,"What maximum speaking distance, in metres, was specified for the voice-based locator?",,"The compiled bundle does not cover the maximum speaking distance, in metres, specified for the voice-based locator.",,,,,,
+h057,E4,"From what drop height, in metres, was the remote required to pass a child-resistance test?",,The compiled bundle does not cover the drop height for the child-resistance test.,,,,,,
+h058,E4,Which manufacturer and part number were selected for the infrared transmitter?,,The compiled bundle does not cover the selection of a manufacturer and part number for the infrared transmitter.,,,,,,
+h059,E4,"What minimum speech-recognition accuracy, as a percentage, was required in a measured user test?",,The compiled bundle does not cover the minimum speech-recognition accuracy required in a measured user test.,,,,,,
+h060,E4,Which manufacturer and part number were selected for the infrared transmitter?,,The compiled bundle does not cover the manufacturer and part number of the infrared transmitter.,,,,,,
