@@ -4,8 +4,8 @@
 |---|---|
 | **Documento** | 18 — Extensión con modelos de pago |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 2.1 |
-| **Fecha** | 2026-11-29 |
+| **Versión** | 2.2 |
+| **Fecha** | 2026-11-30 |
 | **Estado** | Vigente |
 
 ## Historial de versiones
@@ -15,6 +15,7 @@
 | 1.0 | 2026-11-28 | Versión inicial. Resultado general de la extensión del Experimento A con seis modelos de pago (dos de OpenAI, dos de Anthropic y dos de Google): comparación lado a lado de calidad, veredicto, tiempo y costo, efecto de la versión del programa y límites declarados. | Las seis corridas terminaron y el análisis general quedó registrado en el notebook 33; ningún documento reunía el resultado del conjunto. |
 | 2.0 | 2026-11-29 | Se agregan las respuestas de C2 con cada extractor frente a C1 (sección 7 y resumen): ningún extractor supera a C1 en E3 y uno queda bajo; el efecto de la infraestructura sobre C1 no se demuestra. Se actualizan el alcance, las secciones 8 y 10 y se renumeran las secciones siguientes. | Las siete corridas de respuestas (seis extractores de pago y la línea base 0.7.3; 297 de 297 respuestas cada una, sin errores y juzgadas) y su comparación con C1 (issue #342; notebook 33, sección 8). Cambia una cifra y una conclusión: la sección 7 de la versión 1.0 decía que esa medición estaba pendiente. |
 | 2.1 | 2026-11-29 | Nota de remisión: las respuestas de C2 con cada extractor frente a C1 (sección 7) responden también a la tercera observación del profesor, cuya estimación está en el avance 21. No cambia ninguna cifra. | Retroalimentación del profesor sobre el preinforme 02; las respuestas viven en los avances 19 a 22. |
+| 2.2 | 2026-11-30 | Se registra el costo total de la extensión: los seis pilotos de una serie (USD 2,58) más las seis corridas completas (USD 68,35) suman **USD 70,93** (resumen y sección 3). No cambia ninguna cifra existente. | Los costos de los pilotos ya estaban en los documentos 15 a 17 (Google USD 0,24 y 0,81; OpenAI USD 0,17 y 0,04; Anthropic USD 0,08 y 1,24); faltaba reunirlos con los de las corridas completas para dejar el gasto total registrado. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -46,7 +47,8 @@
   notebook).
 - **Calidad.** El mejor recall es el de `gemini-4-argon` (0,71, frente a 0,31 de la corrida formal); el
   mejor F1, también el suyo (0,42, frente a 0,20). `claude-sonnet-5-5` le sigue con 0,67 y 0,40.
-- **Costo y tiempo.** Las seis corridas completas costaron **USD 68,35** en total (sin los pilotos). Van de
+- **Costo y tiempo.** Las seis corridas completas costaron **USD 68,35** en total; con los seis pilotos previos
+  (USD 2,58), el gasto de la extensión es de **USD 70,93**. Las corridas completas van de
   USD 1,07 (`gpt-6-luna`) a USD 32,77 (`claude-sonnet-5-5`). Los seis modelos son más rápidos que el modelo
   local (mediana por reunión de 67 a 195 s, frente a 307 s). Más costo no significa más calidad (sección 6
   del notebook).
@@ -133,6 +135,21 @@ umbral 0,70, donde no difieren.
   proveedor.
 - **Los costos son exactos.** Se calculan con los tokens (las unidades en que cada proveedor cobra) que
   informó cada extracción y los precios de lista del 26 de noviembre de 2026. En conjunto suman USD 68,35.
+  Antes de cada corrida completa se hizo un piloto de una serie con cada modelo, que sirvió para estimar el
+  costo. Con los pilotos, el gasto total es de **USD 70,93**. No se contrastó con los cobros que muestra el
+  panel de cada proveedor.
+
+  | Modelo | Piloto | Corrida completa | Total |
+  |---|---|---|---|
+  | `gpt-5-mini` (OpenAI) | USD 0,17 | USD 4,84 | USD 5,01 |
+  | `gpt-6-luna` (OpenAI) | USD 0,04 | USD 1,07 | USD 1,11 |
+  | `claude-haiku-5-5` (Anthropic) | USD 0,08 | USD 2,17 | USD 2,25 |
+  | `claude-sonnet-5-5` (Anthropic) | USD 1,24 | USD 32,77 | USD 34,01 |
+  | `gemini-3.8-flash` (Google) | USD 0,24 | USD 6,28 | USD 6,52 |
+  | `gemini-4-argon` (Google) | USD 0,81 | USD 21,22 | USD 22,03 |
+  | **Total** | **USD 2,58** | **USD 68,35** | **USD 70,93** |
+
+  Fuente: pilotos en los documentos 15 a 17; corridas completas en el notebook 33, sección 6.
 - **El costo no ordena la calidad.**
   - `gpt-6-luna` logra F1 0,35 por USD 1,07 y `claude-haiku-5-5`, F1 0,31 por USD 2,17: la mayor parte de
     la ganancia por un costo bajo.
