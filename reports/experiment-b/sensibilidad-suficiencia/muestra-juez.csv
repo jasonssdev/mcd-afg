@@ -1,6 +1,6 @@
 id,stratum,question,reference_answer,answer_text,pasaje_transcripcion,archivos_transcripcion,correct,evidence_supported,respuesta_superada,outdated
-h001,E4,"What rated electrical output, in milliwatts, was specified for the single solar cell?",,"The compiled bundle does not cover the rated electrical output, in milliwatts, of the single solar cell.",,,,,,
-h002,E4,"What wall thickness, in millimetres, was specified for the snowman-shaped case?",,"The compiled bundle does not cover the wall thickness, in millimetres, for the snowman-shaped case.",,,,,,
+h001,E4,"What rated electrical output, in milliwatts, was specified for the single solar cell?",,"The compiled bundle does not cover the rated electrical output, in milliwatts, of the single solar cell.",,,si,si,,
+h002,E4,"What wall thickness, in millimetres, was specified for the snowman-shaped case?",,"The compiled bundle does not cover the wall thickness, in millimetres, for the snowman-shaped case.",,,si,si,,
 h003,E1,"In TS3005c, how was the touchscreen intended to be operated, and was a stylus to be supplied?","The touchscreen was to be operated with fingers, without a stylus.","In TS3005c, the touchscreen was intended to be operated through touch, as the discussion focused on the design of the interface and the use of an L_C_D_ screen. There is no mention of a stylus being supplied.","[TS3005c]
 ID: Yeah they have thick fingers. But if you wanna make it in international, Japanese uh people got uh rather small hands
 ME: Yeah true, but Yeah, we have we have the zoom option, right?
@@ -21,18 +21,18 @@ UI: Yeah o yeah, if they think it's handy to use a pen.
 UI: Yeah I think this uh this is a good size for the screen. I don't know how how large the actual remote should be but a little bit like this, or something.
 PM: And maybe we have to add a tissue to remove the grease from all the fingers, huh.
 UI: Yeah.
-ME: Yeah but that that can be with plain soft tissue. Yeah, you can buy those at",data/interim/transcripts/TS3005c.md,,,,
-h004,E4,What pixel resolution was specified for the LCD display?,,The compiled bundle does not cover the pixel resolution specified for the LCD display.,,,,,,
-h005,E4,Which manufacturer and model number were selected for the advanced chip-on-print?,,The compiled bundle does not cover the manufacturer and model number of the advanced chip-on-print.,,,,,,
-h006,E4,"At what exact distance from the television, in metres, was the audible warning supposed to activate?",,The compiled bundle does not cover the exact distance at which the audible warning was supposed to activate.,,,,,,
-h007,E4,What Shore A hardness was specified for the rubber case?,,The compiled bundle does not cover the Shore A hardness of the rubber case.,,,,,,
-h008,E4,On what calendar date was the remote scheduled to go on sale?,,The compiled bundle does not cover the calendar date when the remote was scheduled to go on sale.,,,,,,
-h009,E4,"At what exact distance from the television, in metres, was the audible warning supposed to activate?",,The compiled bundle does not cover the exact distance in metres at which the audible warning was supposed to activate.,,,,,,
-h010,E4,Which manufacturer and model number were selected for the advanced chip-on-print?,,The compiled bundle does not cover the manufacturer and model number of the advanced chip-on-print.,,,,,,
-h011,E4,"What warranty period, in months, was agreed for the finished remote?",,The compiled bundle does not cover the warranty period for the finished remote.,,,,,,
-h012,E4,"What rated electrical output, in milliwatts, was specified for the single solar cell?",,"The compiled bundle does not cover the rated electrical output, in milliwatts, for the single solar cell.",,,,,,
-h013,E4,What supply voltage was specified for the advanced chip?,,The compiled bundle does not cover the supply voltage specified for the advanced chip.,,,,,,
-h014,E4,What material was specified for the retail packaging of the remote?,,The context does not specify the material used for the retail packaging of the remote.,,,,,,
+ME: Yeah but that that can be with plain soft tissue. Yeah, you can buy those at",data/interim/transcripts/TS3005c.md,si,si,,
+h004,E4,What pixel resolution was specified for the LCD display?,,The compiled bundle does not cover the pixel resolution specified for the LCD display.,,,si,si,,
+h005,E4,Which manufacturer and model number were selected for the advanced chip-on-print?,,The compiled bundle does not cover the manufacturer and model number of the advanced chip-on-print.,,,si,si,,
+h006,E4,"At what exact distance from the television, in metres, was the audible warning supposed to activate?",,The compiled bundle does not cover the exact distance at which the audible warning was supposed to activate.,,,si,si,,
+h007,E4,What Shore A hardness was specified for the rubber case?,,The compiled bundle does not cover the Shore A hardness of the rubber case.,,,si,si,,
+h008,E4,On what calendar date was the remote scheduled to go on sale?,,The compiled bundle does not cover the calendar date when the remote was scheduled to go on sale.,,,si,si,,
+h009,E4,"At what exact distance from the television, in metres, was the audible warning supposed to activate?",,The compiled bundle does not cover the exact distance in metres at which the audible warning was supposed to activate.,,,si,si,,
+h010,E4,Which manufacturer and model number were selected for the advanced chip-on-print?,,The compiled bundle does not cover the manufacturer and model number of the advanced chip-on-print.,,,si,si,,
+h011,E4,"What warranty period, in months, was agreed for the finished remote?",,The compiled bundle does not cover the warranty period for the finished remote.,,,si,si,,
+h012,E4,"What rated electrical output, in milliwatts, was specified for the single solar cell?",,"The compiled bundle does not cover the rated electrical output, in milliwatts, for the single solar cell.",,,si,si,,
+h013,E4,What supply voltage was specified for the advanced chip?,,The compiled bundle does not cover the supply voltage specified for the advanced chip.,,,si,si,,
+h014,E4,What material was specified for the retail packaging of the remote?,,The context does not specify the material used for the retail packaging of the remote.,,,si,si,,
 h015,E2,What chip type is specified in the final ES2014d design?,A simple chip.,"The final ES2014d design does not specify a chip type. The discussion in ES2014d focuses on project evaluation, file management, and design considerations, but it does not mention any specific chip type used in the final design.","[ES2014c]
 ID: Yeah that makes sense, so we'd stick with the simple circuit board and then think of the speech recognition as an extra
 ME: Yeah.
@@ -71,7 +71,7 @@ ID: Oh possibly, yeah, yeah maybe. Maybe um we'd be giving up on the kinetic.
 ME: Yeah.
 ID: Um
 PM: And go for battery instead. That would give you one less.
-ME: Yeah.",data/interim/transcripts/ES2014c.md;data/interim/transcripts/ES2014d.md,,,,
+ME: Yeah.",data/interim/transcripts/ES2014c.md;data/interim/transcripts/ES2014d.md,no,si,,
 h016,E3,"From TS3003b to TS3003c, how did the plan for a docking station develop into a choice of power supply, and why was that source preferred to kinetic power?","TS3003b included a docking station in the design. In TS3003c the team selected a battery that could be recharged in that station, judging it just as suitable as kinetic power and much cheaper.","The plan for the docking station evolved into a choice of power supply as the team discussed various energy sources for the remote control. Initially, the docking station was seen as a functional element, serving as a place to charge the remote and locate it. However, during the discussion, the team considered kinetic energy as an alternative power source. Despite the potential of kinetic energy, it was ultimately preferred to use a simple battery that could be reloaded on the docking station. This choice was preferred over kinetic power because it was deemed much cheaper and more practical, especially considering the target market of older users who may find shaking their remote control before use inconvenient.","[TS3003b]
 ME: But I dunno if that would
 PM: As the small screen.
@@ -100,25 +100,25 @@ ID: Well there isn't any choice there because we're using the the the the displa
 PM: Just the advanced.
 PM: Okay, advanced chip.
 ME: 'Kay.
-PM: And then we get to the point of the case. Um which brings us a little bit back to marketing as well. Uh if we wanna choose for wood or the black and grey. Or both?",data/interim/transcripts/TS3003b.md;data/interim/transcripts/TS3003c.md,,,The remote control should include a docking station.,
-h017,E4,What pixel resolution was specified for the LCD display?,,The compiled bundle does not cover the pixel resolution specified for the LCD display.,,,,,,
-h018,E4,"What minimum speech-recognition accuracy, as a percentage, was required in a measured user test?",,The context does not provide information about the minimum speech-recognition accuracy required in a measured user test.,,,,,,
-h019,E4,"What capacity, in milliamp-hours, was specified for the battery in the final design?",,"The compiled bundle does not cover the capacity, in milliamp-hours, specified for the battery in the final design.",,,,,,
-h020,E4,"From what drop height, in metres, was the remote required to pass a child-resistance test?",,The compiled bundle does not cover the drop height for the child-resistance test.,,,,,,
-h021,E4,How many press cycles were the buttons required to withstand?,,The compiled bundle does not cover how many press cycles the buttons were required to withstand.,,,,,,
-h022,E4,How long was a full recharge on the proposed docking station specified to take?,,The compiled bundle does not cover how long a full recharge on the proposed docking station was specified to take.,,,,,,
-h023,E4,How many press cycles were the buttons required to withstand?,,The compiled bundle does not cover how many press cycles the buttons were required to withstand.,,,,,,
-h024,E4,"What maximum touch-to-command response time, in milliseconds, was required for the LCD interface?",,"The compiled bundle does not cover the maximum touch-to-command response time, in milliseconds, required for the LCD interface.",,,,,,
-h025,E4,How many opening and closing cycles was the sliding panel required to survive?,,The compiled bundle does not cover how many opening and closing cycles the sliding panel was required to survive.,,,,,,
-h026,E4,Which battery supplier was selected for production?,,The compiled bundle does not cover which battery supplier was selected for production.,,,,,,
-h027,E4,Which battery supplier was selected for production?,,The compiled bundle does not cover which battery supplier was selected for production.,,,,,,
-h028,E4,What maximum number of simultaneous touch points was the touchscreen specified to support?,,The context does not provide information about the maximum number of simultaneous touch points the touchscreen was specified to support.,,,,,,
-h029,E4,"What audio sampling rate, in kilohertz, was specified for the microphone?",,The compiled bundle does not cover the audio sampling rate specified for the microphone.,,,,,,
-h030,E4,"What audio sampling rate, in kilohertz, was specified for the microphone?",,The compiled bundle does not cover the audio sampling rate specified for the microphone.,,,,,,
-h031,E4,What supply voltage was specified for the advanced chip?,,The compiled bundle does not cover the supply voltage specified for the advanced chip.,,,,,,
-h032,E4,"What wall thickness, in millimetres, was specified for the snowman-shaped case?",,"The compiled bundle does not cover the wall thickness, in millimetres, for the snowman-shaped case.",,,,,,
-h033,E4,"What manufacturing tolerance, in millimetres, was allowed for the dimensions of the custom wooden case?",,The compiled bundle does not cover the manufacturing tolerance in millimetres for the dimensions of the custom wooden case.,,,,,,
-h034,E4,On what calendar date was the remote scheduled to go on sale?,,The compiled bundle does not cover the calendar date when the remote was scheduled to go on sale.,,,,,,
+PM: And then we get to the point of the case. Um which brings us a little bit back to marketing as well. Uh if we wanna choose for wood or the black and grey. Or both?",data/interim/transcripts/TS3003b.md;data/interim/transcripts/TS3003c.md,si,si,The remote control should include a docking station.,no
+h017,E4,What pixel resolution was specified for the LCD display?,,The compiled bundle does not cover the pixel resolution specified for the LCD display.,,,si,si,,
+h018,E4,"What minimum speech-recognition accuracy, as a percentage, was required in a measured user test?",,The context does not provide information about the minimum speech-recognition accuracy required in a measured user test.,,,si,si,,
+h019,E4,"What capacity, in milliamp-hours, was specified for the battery in the final design?",,"The compiled bundle does not cover the capacity, in milliamp-hours, specified for the battery in the final design.",,,si,si,,
+h020,E4,"From what drop height, in metres, was the remote required to pass a child-resistance test?",,The compiled bundle does not cover the drop height for the child-resistance test.,,,si,si,,
+h021,E4,How many press cycles were the buttons required to withstand?,,The compiled bundle does not cover how many press cycles the buttons were required to withstand.,,,si,si,,
+h022,E4,How long was a full recharge on the proposed docking station specified to take?,,The compiled bundle does not cover how long a full recharge on the proposed docking station was specified to take.,,,si,si,,
+h023,E4,How many press cycles were the buttons required to withstand?,,The compiled bundle does not cover how many press cycles the buttons were required to withstand.,,,si,si,,
+h024,E4,"What maximum touch-to-command response time, in milliseconds, was required for the LCD interface?",,"The compiled bundle does not cover the maximum touch-to-command response time, in milliseconds, required for the LCD interface.",,,si,si,,
+h025,E4,How many opening and closing cycles was the sliding panel required to survive?,,The compiled bundle does not cover how many opening and closing cycles the sliding panel was required to survive.,,,si,si,,
+h026,E4,Which battery supplier was selected for production?,,The compiled bundle does not cover which battery supplier was selected for production.,,,si,si,,
+h027,E4,Which battery supplier was selected for production?,,The compiled bundle does not cover which battery supplier was selected for production.,,,si,si,,
+h028,E4,What maximum number of simultaneous touch points was the touchscreen specified to support?,,The context does not provide information about the maximum number of simultaneous touch points the touchscreen was specified to support.,,,si,si,,
+h029,E4,"What audio sampling rate, in kilohertz, was specified for the microphone?",,The compiled bundle does not cover the audio sampling rate specified for the microphone.,,,si,si,,
+h030,E4,"What audio sampling rate, in kilohertz, was specified for the microphone?",,The compiled bundle does not cover the audio sampling rate specified for the microphone.,,,si,si,,
+h031,E4,What supply voltage was specified for the advanced chip?,,The compiled bundle does not cover the supply voltage specified for the advanced chip.,,,si,si,,
+h032,E4,"What wall thickness, in millimetres, was specified for the snowman-shaped case?",,"The compiled bundle does not cover the wall thickness, in millimetres, for the snowman-shaped case.",,,si,si,,
+h033,E4,"What manufacturing tolerance, in millimetres, was allowed for the dimensions of the custom wooden case?",,The compiled bundle does not cover the manufacturing tolerance in millimetres for the dimensions of the custom wooden case.,,,si,si,,
+h034,E4,On what calendar date was the remote scheduled to go on sale?,,The compiled bundle does not cover the calendar date when the remote was scheduled to go on sale.,,,si,si,,
 h035,E1,Which fruit shape was officially agreed for the standby button in ES2014d?,A cherry.,The fruit shape officially agreed for the standby button in ES2014d is an apple.,"[ES2014d]
 ME: So that so we've saved
 PM: Until the design team comes in and says, get off. But you are the design team.
@@ -132,12 +132,12 @@ ID: Just in case we need that point two for lawsuits and such like.
 PM: Oh drats, I've botched that, haven't I.
 UI: So were we aiming for a certain target on that scale?
 ME: Well, we're aiming for um one for all of them.
-ME: M but it really has to fit into the budget, so",data/interim/transcripts/ES2014d.md,,,,
-h036,E4,Which infrared encoding protocol was selected for the control signals?,,The context does not provide information about which infrared encoding protocol was selected for the control signals.,,,,,,
-h037,E4,"What was the specified mass, in grams, of the final plastic remote?",,The compiled bundle does not cover the specified mass of the final plastic remote.,,,,,,
-h038,E4,What Shore A hardness was specified for the rubber case?,,The compiled bundle does not cover the Shore A hardness for the rubber case.,,,,,,
-h039,E4,What maximum number of simultaneous touch points was the touchscreen specified to support?,,The compiled bundle does not cover the maximum number of simultaneous touch points the touchscreen was specified to support.,,,,,,
-h040,E4,"What maximum touch-to-command response time, in milliseconds, was required for the LCD interface?",,"The compiled bundle does not cover the maximum touch-to-command response time, in milliseconds, required for the LCD interface.",,,,,,
+ME: M but it really has to fit into the budget, so",data/interim/transcripts/ES2014d.md,no,no,,
+h036,E4,Which infrared encoding protocol was selected for the control signals?,,The context does not provide information about which infrared encoding protocol was selected for the control signals.,,,si,si,,
+h037,E4,"What was the specified mass, in grams, of the final plastic remote?",,The compiled bundle does not cover the specified mass of the final plastic remote.,,,si,si,,
+h038,E4,What Shore A hardness was specified for the rubber case?,,The compiled bundle does not cover the Shore A hardness for the rubber case.,,,si,si,,
+h039,E4,What maximum number of simultaneous touch points was the touchscreen specified to support?,,The compiled bundle does not cover the maximum number of simultaneous touch points the touchscreen was specified to support.,,,si,si,,
+h040,E4,"What maximum touch-to-command response time, in milliseconds, was required for the LCD interface?",,"The compiled bundle does not cover the maximum touch-to-command response time, in milliseconds, required for the LCD interface.",,,si,si,,
 h041,E2,Which colour variants of the remote must carry the RR logo under the final agreement in ES2008d?,"All colour variants must carry the RR logo, not just the version in company colours.","The final agreement in ES2008d specifies that all variants of the remote must carry the RR logo. This is confirmed by the concept that states, ""All of them should have R_R_,"" which applies to all color variants.","[ES2008b]
 ME: That's good.
 PM: Interesting. Okay um, well, we're not gonna the management has decided we're not gonna work with that. Um
@@ -177,11 +177,11 @@ ME: Is it yellow and blue?
 ID: Or yellow and blue. Lemme go to the web page.
 PM: Yeah, I was just kinda going by the web page, 'cause they didn't give me any clear, like yellow, grey, or.
 ME: Oh I guess it is black, grey. Grey is better than black, doesn't look so bumblebeeish.
-PM: I don't really like yellow in general.",data/interim/transcripts/ES2008b.md;data/interim/transcripts/ES2008d.md,,,,
-h042,E4,What material was specified for the retail packaging of the remote?,,The context does not specify the material used for the retail packaging of the remote.,,,,,,
-h043,E4,How many opening and closing cycles was the sliding panel required to survive?,,The compiled bundle does not cover how many opening and closing cycles the sliding panel was required to survive.,,,,,,
-h044,E4,"What warranty period, in months, was agreed for the finished remote?",,The compiled bundle does not cover the warranty period for the finished remote.,,,,,,
-h045,E4,"What was the specified mass, in grams, of the final plastic remote?",,The compiled bundle does not cover the specified mass of the final plastic remote.,,,,,,
+PM: I don't really like yellow in general.",data/interim/transcripts/ES2008b.md;data/interim/transcripts/ES2008d.md,si,si,,
+h042,E4,What material was specified for the retail packaging of the remote?,,The context does not specify the material used for the retail packaging of the remote.,,,si,si,,
+h043,E4,How many opening and closing cycles was the sliding panel required to survive?,,The compiled bundle does not cover how many opening and closing cycles the sliding panel was required to survive.,,,si,si,,
+h044,E4,"What warranty period, in months, was agreed for the finished remote?",,The compiled bundle does not cover the warranty period for the finished remote.,,,si,si,,
+h045,E4,"What was the specified mass, in grams, of the final plastic remote?",,The compiled bundle does not cover the specified mass of the final plastic remote.,,,si,si,,
 h046,E3,"How was the corporate-branding requirement refined between IS1003b and IS1003d, and what prompted the final logo decision?",In IS1003b the team required Real Reaction's corporate image to be recognizable through colour and slogan. In IS1003d it noticed that the logo was still missing and agreed to place the double R on one side to fulfil that outstanding branding requirement.,"The compiled bundle does not cover the corporate-branding requirement refinement between IS1003b and IS1003d, nor does it provide information on what prompted the final logo decision.","[IS1003b]
 ME: Mm-hmm
 PM: to do remote control
@@ -219,7 +219,7 @@ UI: So we have to give a
 UI: So we have give him give it a cute name.
 ME: Cute na
 PM: Yeah th no, it's the it's the pineapple control remote control. It's a pineapple now, it has changed. It's a pineapple. Pineapple.
-UI: Mush mushroom controller.",data/interim/transcripts/IS1003b.md;data/interim/transcripts/IS1003d.md,,,Real Reaction's corporate image should be recognizable through the remote control's colour and slogan.,
+UI: Mush mushroom controller.",data/interim/transcripts/IS1003b.md;data/interim/transcripts/IS1003d.md,no,si,Real Reaction's corporate image should be recognizable through the remote control's colour and slogan.,no
 h047,E3,"How was the solar-power decision refined from IS1003c to IS1003d, and why was that refinement made?","In IS1003c the team adopted solar energy together with batteries. In IS1003d it specified a single solar cell to limit production costs, after identifying solar cells as too expensive.","The solar-power decision was refined from IS1003c to IS1003d by incorporating the idea of using solar energy as an additional power source alongside batteries, which was discussed in IS1003c. This refinement was made to cater to users in remote areas where access to electricity is limited, making the remote control more versatile and eco-friendly. The refinement also aimed to attract a broader audience, including eco-conscious consumers, by integrating solar power as a sustainable feature.","[IS1003c]
 ID: But it will be embedded on the T_V_ and not on the remote control, so.
 PM: That's true.
@@ -277,7 +277,7 @@ UI: We have change the electronics to from from the the the sample sensor to reg
 ID: So
 UI: We have to delete the the sample sensor, I think.
 ME: Yeah.
-PM: Yeah, but we have you the the voice recognition, no?",data/interim/transcripts/IS1003c.md;data/interim/transcripts/IS1003d.md,,,The remote control is to use solar energy together with batteries.,
+PM: Yeah, but we have you the the voice recognition, no?",data/interim/transcripts/IS1003c.md;data/interim/transcripts/IS1003d.md,no,no,The remote control is to use solar energy together with batteries.,si
 h048,E2,"After the cost reductions in TS3005d, what curvature is retained for the case?",A single curve.,"After the cost reductions in TS3005d, the single curvature of the casing is retained in the final design.","[TS3005c]
 ID: It's our main target.
 UI: Yeah.
@@ -325,7 +325,7 @@ ME: Mm yep.
 UI: Should we change that tha that that's a one if not, or not? Could you copy it? And make it uh
 PM: We dropped the scroll wheel.
 PM: And the rest is the same, huh?
-ME: Y yea the scroll wheel is dropped.",data/interim/transcripts/TS3005c.md;data/interim/transcripts/TS3005d.md,,,,
+ME: Y yea the scroll wheel is dropped.",data/interim/transcripts/TS3005c.md;data/interim/transcripts/TS3005d.md,si,si,,
 h049,E3,"How was the hidden-panel design specified more precisely from ES2014b to ES2014d, and why were different button colours judged unnecessary?","In ES2014b the hidden panel was assigned brightness, contrast, channel-tuning and Enter controls. In ES2014d all its buttons were specified as standard blue, including Enter. Extra colours were judged unnecessary because users examine that panel more deliberately, and the unused allowance was kept as profit.","The hidden-panel design was specified more precisely in ES2014d by deciding to use rubber buttons with blue as the standard color and special colors on the highlighted controls. This decision was made to ensure consistency and simplicity, as the blue buttons were deemed the standard color, and the hidden panel's buttons were considered functional rather than aesthetic. Different button colours were judged unnecessary because the team believed that all buttons on the hidden panel could be small round blue buttons, which would be sufficient and avoid unnecessary complexity. The focus was on functionality and user experience rather than visual differentiation.","[ES2014b]
 PM: Okay. That's sixteen buttons, you reckon. And then at the back?
 ME: You've got
@@ -388,9 +388,9 @@ ME: Yeah, I mean so we've dropped the cost, but
 PM: Right, so we're meant to finish up in five minutes.
 UI: Mm-hmm.
 ME: Same sort of function? The criteria? It's alright. Just made a load of money.
-ID: 'Kay.",data/interim/transcripts/ES2014b.md;data/interim/transcripts/ES2014d.md,,,"The hidden panel contains controls for brightness, contrast and channel tuning, plus an Enter button to confirm tuning.",
-h050,E4,Which infrared encoding protocol was selected for the control signals?,,"The context does not specify which infrared encoding protocol was selected for the control signals. The discussion covers the use of infrared light for transmitting signals and mentions components like a chip, infrared diode, and buttons, but it does not identify a specific protocol.",,,,,,
-h051,E4,"What maximum speaking distance, in metres, was specified for the voice-based locator?",,"The compiled bundle does not cover the maximum speaking distance, in metres, specified for the voice-based locator.",,,,,,
+ID: 'Kay.",data/interim/transcripts/ES2014b.md;data/interim/transcripts/ES2014d.md,no,no,"The hidden panel contains controls for brightness, contrast and channel tuning, plus an Enter button to confirm tuning.",no
+h050,E4,Which infrared encoding protocol was selected for the control signals?,,"The context does not specify which infrared encoding protocol was selected for the control signals. The discussion covers the use of infrared light for transmitting signals and mentions components like a chip, infrared diode, and buttons, but it does not identify a specific protocol.",,,si,si,,
+h051,E4,"What maximum speaking distance, in metres, was specified for the voice-based locator?",,"The compiled bundle does not cover the maximum speaking distance, in metres, specified for the voice-based locator.",,,si,si,,
 h052,E3,"How did the case-material decision change from IS1003c to IS1003d, and why?",In IS1003c the team selected wood. In IS1003d it replaced wood with plastic to meet the EUR 12.50 production-cost limit. Plastic was described as free in the costing discussion.,"The case-material decision evolved from considering wood to incorporating plastic, as the discussion in IS1003d introduced the idea of using plastic instead of wood. This shift was prompted by the practicality and resistance of plastic, as well as the potential for combining materials, such as using a part of the case made of wood. The decision was influenced by the need for functionality, cost-effectiveness, and the desire to integrate fashion elements into the design.","[IS1003c]
 ME: Yeah, maybe the base.
 ME: But still y
@@ -446,12 +446,12 @@ ME: Yeah.
 PM: So, do we need special colour?
 ME: Yeah, that's one of the requirement.
 PM: Because we have red.
-ID: Yeah, red and yellow. Fancy.",data/interim/transcripts/IS1003c.md;data/interim/transcripts/IS1003d.md,,,A wooden case is selected for the remote control.,
-h053,E4,How long was a full recharge on the proposed docking station specified to take?,,The compiled bundle does not specify how long a full recharge on the proposed docking station was to take.,,,,,,
-h054,E4,"What capacity, in milliamp-hours, was specified for the battery in the final design?",,"The compiled bundle does not cover the capacity, in milliamp-hours, specified for the battery in the final design.",,,,,,
-h055,E4,"What manufacturing tolerance, in millimetres, was allowed for the dimensions of the custom wooden case?",,The compiled bundle does not cover the manufacturing tolerance in millimetres for the dimensions of the custom wooden case.,,,,,,
-h056,E4,"What maximum speaking distance, in metres, was specified for the voice-based locator?",,"The compiled bundle does not cover the maximum speaking distance, in metres, specified for the voice-based locator.",,,,,,
-h057,E4,"From what drop height, in metres, was the remote required to pass a child-resistance test?",,The compiled bundle does not cover the drop height for the child-resistance test.,,,,,,
-h058,E4,Which manufacturer and part number were selected for the infrared transmitter?,,The compiled bundle does not cover the selection of a manufacturer and part number for the infrared transmitter.,,,,,,
-h059,E4,"What minimum speech-recognition accuracy, as a percentage, was required in a measured user test?",,The compiled bundle does not cover the minimum speech-recognition accuracy required in a measured user test.,,,,,,
-h060,E4,Which manufacturer and part number were selected for the infrared transmitter?,,The compiled bundle does not cover the manufacturer and part number of the infrared transmitter.,,,,,,
+ID: Yeah, red and yellow. Fancy.",data/interim/transcripts/IS1003c.md;data/interim/transcripts/IS1003d.md,no,no,A wooden case is selected for the remote control.,no
+h053,E4,How long was a full recharge on the proposed docking station specified to take?,,The compiled bundle does not specify how long a full recharge on the proposed docking station was to take.,,,si,si,,
+h054,E4,"What capacity, in milliamp-hours, was specified for the battery in the final design?",,"The compiled bundle does not cover the capacity, in milliamp-hours, specified for the battery in the final design.",,,si,si,,
+h055,E4,"What manufacturing tolerance, in millimetres, was allowed for the dimensions of the custom wooden case?",,The compiled bundle does not cover the manufacturing tolerance in millimetres for the dimensions of the custom wooden case.,,,si,si,,
+h056,E4,"What maximum speaking distance, in metres, was specified for the voice-based locator?",,"The compiled bundle does not cover the maximum speaking distance, in metres, specified for the voice-based locator.",,,si,si,,
+h057,E4,"From what drop height, in metres, was the remote required to pass a child-resistance test?",,The compiled bundle does not cover the drop height for the child-resistance test.,,,si,si,,
+h058,E4,Which manufacturer and part number were selected for the infrared transmitter?,,The compiled bundle does not cover the selection of a manufacturer and part number for the infrared transmitter.,,,si,si,,
+h059,E4,"What minimum speech-recognition accuracy, as a percentage, was required in a measured user test?",,The compiled bundle does not cover the minimum speech-recognition accuracy required in a measured user test.,,,si,si,,
+h060,E4,Which manufacturer and part number were selected for the infrared transmitter?,,The compiled bundle does not cover the manufacturer and part number of the infrared transmitter.,,,si,si,,
