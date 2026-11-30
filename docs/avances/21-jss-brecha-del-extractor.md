@@ -4,7 +4,7 @@
 |---|---|
 | **Documento** | 21 — Brecha del extractor |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 1.2 |
+| **Versión** | 1.3 |
 | **Fecha** | 2026-11-30 |
 | **Estado** | Vigente |
 
@@ -15,6 +15,7 @@
 | 1.0 | 2026-11-29 | Versión inicial. Estima qué recall de extracción necesitaría C2 para igualar la corrección de C1, sitúa ahí a los seis modelos de pago y la línea base local, y lo contrasta con las respuestas reales de C2 con cada extractor. | Tercera observación del profesor sobre el preinforme 02 (issue #340): C2 responde peor que C1 y faltaba decir cuánto tendría que mejorar la extracción para cerrar esa distancia. |
 | 1.1 | 2026-11-29 | Se enlaza el avance 22, que reúne la retroalimentación del preinforme 02. No cambia ninguna cifra. | Retroalimentación del profesor sobre el preinforme 02; las respuestas viven en los avances 19 a 22. |
 | 1.2 | 2026-11-30 | En la lectura del umbral relajado se aclara que el veredicto de C2 con el chequeo apagado es no concluyente. No cambia ninguna cifra. | El avance 20 pasó a la versión 2.0: el juez no alcanzó el acuerdo mínimo con la verificación humana (issue #358), y la regla prerregistrada marca esos veredictos como no concluyentes. |
+| 1.3 | 2026-11-30 | Propuesta de precisiones sobre el supuesto lineal, la comparación con C1 y el alcance no concluyente del chequeo relajado. | Separar la proyección exploratoria de las respuestas observadas y de la inferencia estadística al presentar el análisis. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -39,25 +40,28 @@
 - **La pregunta.** En el Experimento B, C2 (el sistema que responde con las decisiones que extrae
   de las reuniones) responde peor que C1 (búsqueda directa sobre el texto). El profesor preguntó
   cuánto tendría que mejorar la extracción para que C2 alcanzara a C1.
-- **La respuesta.** En el tipo de pregunta principal (E3, la evolución de una decisión), C2 necesitaría
-  encontrar alrededor de **0,79** de las decisiones de la referencia, con un intervalo de 0,52 a
-  0,96. La extracción formal encuentra **0,31**: habría que más que duplicarla (notebook 39,
-  sección 3). Leyendo juntas las preguntas de E1 a E3 el valor sube a 0,84 (de 0,66 a 0,98;
+- **La proyección lineal.** En el tipo de pregunta principal (E3, la evolución de una decisión),
+  la recta entre C2 y C3 formales estima un recall de **0,79**, con un intervalo de 0,52 a
+  0,96, frente al **0,31** formal (notebook 39, sección 3). La estimación depende de ese
+  supuesto y orienta el orden de magnitud de una mejora. Leyendo juntas las preguntas de E1 a E3 el valor sube a 0,84 (de 0,66 a 0,98;
   sección 4 del notebook).
-- **Es una cota optimista.** La estimación usa a C3 (que responde con las decisiones de la
-  referencia) como si fuera una extracción perfecta, pero C3 además no tiene decisiones falsas.
-  Lo que haría falta en la práctica es igual o mayor.
-- **¿Algún modelo de pago llega?** No. El mejor recall es 0,71 (`gemini-4-argon`), por debajo de
+- **Es un escenario optimista.** C3 aporta conjuntamente decisiones correctas y sus enlaces
+  de referencia. Tratarlo como el extremo de recall 1 simplifica esa intervención. La recta
+  de dos puntos y el recall global fijo permiten una proyección exploratoria, con
+  incertidumbre condicionada a esos supuestos.
+- **Frente a la estimación puntual.** El mejor recall es 0,71 (`gemini-4-argon`), por debajo de
   0,79. Cuatro de los siete extractores (seis modelos y la línea base local) caen dentro del
   intervalo, que es ancho: con estos datos no se puede descartar que alcancen, pero tampoco
   se puede afirmar (notebook 39, sección 6).
-- **Qué muestran las respuestas reales.** Cuando C2 responde de verdad con cada extractor, ninguno
-  alcanza a C1: C2 acierta entre 0,17 y 0,38 en E3, frente a 0,43 de C1 con las mismas condiciones.
+- **Qué muestran las respuestas reales.** Ningún extractor demuestra una ventaja frente a C1.
+  Las medias de C2 van de 0,17 a 0,38 en E3, frente a 0,43 de C1 en la misma infraestructura.
+  Solo un extractor queda estadísticamente por debajo y los demás intervalos incluyen el empate.
   En cinco de los siete la corrección queda de 0,10 a 0,26 por debajo de lo que predice la recta:
   subir el recall rinde menos de lo que supone la estimación (notebook 39, sección 8).
-- **Con el chequeo de suficiencia.** Si C2 y C3 responden sin ese chequeo, el umbral de E3 ya está
-  alcanzado y el de E1 a E3 baja a 0,53, pero eso viene de que C2 responde más, con más respuestas
-  sin respaldo, y no de una mejor extracción (notebook 39, sección 7).
+- **Con el chequeo de suficiencia.** Las estimaciones del juez con el paso apagado sitúan E3
+  como ya alcanzado y E1 a E3 en 0,53 (notebook 39, sección 7). Esa lectura permanece
+  **no concluyente** por la verificación humana del avance 20. El aumento de respuestas
+  es parte de la intervención evaluada.
 
 ## 1. Qué pregunta responde y por qué importa
 
@@ -74,7 +78,8 @@ es débil» no dice si el problema se arregla con un modelo algo mejor o si exig
 ## 2. Cómo se estima
 
 - **Dos puntos conocidos.** C2 formal tiene un recall de extracción de 0,308 y una corrección
-  medida. C3 equivale a una extracción perfecta (recall 1) y también tiene una corrección medida.
+  medida. La proyección asigna recall 1 a C3, que incorpora las decisiones y relaciones humanas,
+  y usa su corrección medida como segundo punto.
   La corrección es la proporción de preguntas que el juez da por correctas, promediada sobre las
   tres repeticiones (notebook 39, sección 2).
 - **Una recta entre ambos.** Se supone que la corrección sube de forma proporcional al recall y se
@@ -157,7 +162,8 @@ recta predice (notebook 39, sección 8). La referencia es C1 con la infraestruct
 | `gemini-4-argon` | 0,705 | 0,477 | 0,375 | -0,102 | -0,056 |
 | Línea base local (versión 0.7.3) | 0,306 | 0,165 | 0,194 | +0,030 | -0,236 |
 
-- **Ningún extractor alcanza a C1.** La corrección observada va de 0,17 a 0,38, siempre bajo 0,43.
+- **Ningún extractor demuestra una ventaja frente a C1.** Las medias observadas van de
+  0,17 a 0,38, por debajo de 0,43.
   Solo `gpt-6-luna` queda bajo C1 con certeza estadística; en los demás, el intervalo es tan ancho que
   incluye el empate (avance 18, sección 7).
 - **La recta es optimista.** En cinco de los siete extractores, la corrección real queda de 0,10 a
@@ -185,28 +191,29 @@ activo (estricto) y apagado (relajado) da (notebook 39, sección 7):
   extracción: C2 acierta más porque responde más, a costa de más respuestas sin respaldo, y ese
   veredicto es no concluyente porque el juez no pasó la verificación humana (avance 20, versión 2.0).
 - **La infraestructura.** C1 acierta menos en E3 con la infraestructura actual (0,431 frente a 0,542),
-  pero esa caída **no está demostrada**: su intervalo del 95 % llega a 0 (avance 20, versión 1.1). Por eso
+  pero esa caída **no está demostrada**: su intervalo del 95 % llega a 0 (avance 20, sección 3.3). Por eso
   no se puede decir cuánto del umbral relajado se debe al cambio de infraestructura.
 
 ## 8. Qué significa y sus límites
 
-- **Respuesta a la pregunta del profesor.** Para igualar a C1 en la pregunta principal, la extracción
-  tendría que encontrar alrededor de 0,79 de las decisiones (de 0,52 a 0,96), más del doble de lo que
-  encuentra hoy. Ningún modelo de pago llega a la estimación puntual, y las respuestas reales muestran
-  que ninguno alcanza a C1, ni siquiera el mejor extractor.
-- **Mejorar la extracción ayuda, pero no basta.** La extracción sí mejora con modelos más capaces
-  (avance 18), y con el mejor de ellos C2 se acerca a C1 (-0,06), sin alcanzarlo. Lo que limita a C2 no
-  parece ser solo cuántas decisiones encuentra: se abstiene entre el 53 % y el 72 % de las preguntas de E3
+- **Respuesta a la pregunta del profesor.** Bajo el supuesto lineal, el recall proyectado para
+  igualar a C1 formal en E3 es 0,79 (de 0,52 a 0,96). El mejor recall observado, 0,71,
+  queda bajo la estimación puntual y dentro del intervalo. En la comparación de respuestas
+  con C1 de la infraestructura actual, ningún extractor demuestra una ventaja.
+- **Relación entre recall y respuestas.** La extracción mejora con modelos más capaces
+  (avance 18). Con el mejor de ellos, la diferencia media de C2 frente a C1 es -0,06 y su
+  intervalo incluye el empate. El diagnóstico podría considerar también las etapas posteriores, porque se abstiene entre el 53 % y el 72 % de las preguntas de E3
   según el extractor, mientras que C1 no se abstiene (notebook 33, sección 8).
 - **Límites.**
   - **No prerregistrado.** El método se fijó después de conocer los resultados formales.
-  - **Cota optimista.** C3 tiene recall y precisión perfectos y los enlaces de la referencia, de modo
-    que el umbral es un mínimo de lo que haría falta.
+  - **Escenario optimista.** La proyección asigna recall y precisión perfectos a C3 y usa
+    sus enlaces humanos. Este extremo mejora varias propiedades a la vez. El valor
+    proyectado depende del supuesto lineal y requiere contraste con respuestas observadas.
   - **Recta de dos puntos.** Supone una relación proporcional entre recall y corrección que solo se puede
     contrastar con las respuestas reales, y estas la contradicen en cinco de siete extractores.
   - **Recall fijo y pocas preguntas.** El recall se trata sin incertidumbre; E3 tiene 24 preguntas y
     las cifras por serie son indicativas.
   - **Descriptivo.** Las series de evaluación ya se habían usado: nada de esto confirma una hipótesis.
   - **Solo se publican agregados.**
-- **Lo que sigue.** Incorporar este resultado a la discusión de las conclusiones y del informe: la
-  brecha del extractor está medida, pero no se cierra con los modelos de pago probados.
+- **Lo que sigue.** Incorporar la proyección y su contraste con las respuestas al informe.
+  Las pruebas realizadas todavía no demuestran una ventaja de C2 frente a C1 en E3.
