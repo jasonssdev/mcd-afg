@@ -55,9 +55,8 @@ uno y la sección que lo cubre.
 | 6. Análisis ético y profesional: riesgos, sesgos y aplicabilidad abordados con claridad | Sección 9 (sesgo por rol con amplificación por rol, tres principios y marco NIST, errores persistidos, respuestas sin respaldo, privacidad y envío a terceros, aplicabilidad) y sección 10 (límites de generalización) |
 | 7. Calidad: audio y video claros, visuales que apoyan el contenido técnico | Notas de grabación y plan de láminas (una idea por lámina, título como conclusión, figuras legibles, colores fijos por condición, marco de cámara reservado) |
 
-> **Nota sobre la rúbrica.** El texto del curso declara un «total: 12 puntos», pero enumera siete
-> criterios de 0 a 2 puntos, que suman 14. El guion cubre los siete criterios; la discrepancia es
-> del material del curso y no cambia nada de lo que el video debe mostrar.
+> **Nota sobre la rúbrica.** La versión vigente de la rúbrica suma 14 puntos (siete criterios de 0 a
+> 2). Una copia anterior del material del curso decía 12; el guion cubre los siete criterios.
 
 ## Reparto de tiempos
 
