@@ -4,8 +4,8 @@
 |---|---|
 | **Documento** | 21 — Brecha del extractor |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 1.1 |
-| **Fecha** | 2026-11-29 |
+| **Versión** | 1.2 |
+| **Fecha** | 2026-11-30 |
 | **Estado** | Vigente |
 
 ## Historial de versiones
@@ -14,6 +14,7 @@
 |---|---|---|---|
 | 1.0 | 2026-11-29 | Versión inicial. Estima qué recall de extracción necesitaría C2 para igualar la corrección de C1, sitúa ahí a los seis modelos de pago y la línea base local, y lo contrasta con las respuestas reales de C2 con cada extractor. | Tercera observación del profesor sobre el preinforme 02 (issue #340): C2 responde peor que C1 y faltaba decir cuánto tendría que mejorar la extracción para cerrar esa distancia. |
 | 1.1 | 2026-11-29 | Se enlaza el avance 22, que reúne la retroalimentación del preinforme 02. No cambia ninguna cifra. | Retroalimentación del profesor sobre el preinforme 02; las respuestas viven en los avances 19 a 22. |
+| 1.2 | 2026-11-30 | En la lectura del umbral relajado se aclara que el veredicto de C2 con el chequeo apagado es no concluyente. No cambia ninguna cifra. | El avance 20 pasó a la versión 2.0: el juez no alcanzó el acuerdo mínimo con la verificación humana (issue #358), y la regla prerregistrada marca esos veredictos como no concluyentes. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -181,7 +182,8 @@ activo (estricto) y apagado (relajado) da (notebook 39, sección 7):
 
 - **Estricto.** La estimación se parece a la de la corrida formal: 0,635 en E3 y 0,760 en E1 a E3.
 - **Relajado.** El umbral de E3 queda ya alcanzado y el de E1 a E3 baja a 0,53. No equivale a una mejor
-  extracción: C2 mejora porque responde más, a costa de más respuestas sin respaldo (avance 20).
+  extracción: C2 acierta más porque responde más, a costa de más respuestas sin respaldo, y ese
+  veredicto es no concluyente porque el juez no pasó la verificación humana (avance 20, versión 2.0).
 - **La infraestructura.** C1 acierta menos en E3 con la infraestructura actual (0,431 frente a 0,542),
   pero esa caída **no está demostrada**: su intervalo del 95 % llega a 0 (avance 20, versión 1.1). Por eso
   no se puede decir cuánto del umbral relajado se debe al cambio de infraestructura.
