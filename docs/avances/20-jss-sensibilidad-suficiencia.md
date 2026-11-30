@@ -4,7 +4,7 @@
 |---|---|
 | **Documento** | 20 — Sensibilidad al chequeo de suficiencia |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 1.2 |
+| **Versión** | 2.0 |
 | **Fecha** | 2026-11-29 |
 | **Estado** | Vigente |
 
@@ -15,6 +15,7 @@
 | 1.0 | 2026-11-29 | Versión inicial. Compara las respuestas de C2 y C3 con el chequeo de suficiencia activo y apagado, en las mismas condiciones. La verificación humana del juez queda pendiente. | Segunda observación del profesor sobre el preinforme 02 (issue #338; [ADR 0027](../decisions/0027-adr-chequeo-de-suficiencia-como-parametro.md)): el chequeo entró en la metodología como un supuesto y debía tratarse como un parámetro. |
 | 1.1 | 2026-11-29 | Se aclara la lectura del efecto de la infraestructura: la caída de C1 en E3 (0,431 frente a 0,542) deja de presentarse como un efecto y pasa a «no demostrada», porque su intervalo del 95 % llega a 0. No cambia ninguna cifra. | El intervalo de esa diferencia, [-0,24; 0,00], tiene el extremo superior exactamente en 0 una vez tratado el ruido numérico del borde (notebook 33, sección 8); la versión 1.0 la leía como un efecto de las condiciones. |
 | 1.2 | 2026-11-29 | Se enlaza el avance 22, que reúne la retroalimentación del preinforme 02. No cambia ninguna cifra. | Retroalimentación del profesor sobre el preinforme 02; las respuestas viven en los avances 19 a 22. |
+| 2.0 | 2026-11-30 | Los veredictos de la sección 3 pasan a **no concluyentes**: la verificación humana del juez (60 respuestas etiquetadas a ciegas, issue #358, PR #361) dio un acuerdo por debajo del umbral prerregistrado de kappa 0,70 (corrección 0,500; respaldo de la evidencia 0,353; respuestas desactualizadas 0,000). Ninguna cifra de la sección 3 cambia. | Aplicación de la regla del ADR 0027 (punto 6): si el juez no es confiable con estas respuestas, los veredictos se informan igual pero marcados como no concluyentes. Los desacuerdos no se adjudicaron; las etiquetas humanas se mantienen. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -50,9 +51,14 @@
   en E3 que en la corrida formal (0,431 frente a 0,542), pero esa caída **no está demostrada**:
   el intervalo del 95 % de la diferencia va de -0,236 a 0,000 y llega justo al borde de cero
   (notebook 33, sección 8). No depende del chequeo (notebook 40, sección 3).
-- **Qué falta.** La verificación humana de si el juez automático es confiable con las
-  respuestas que el chequeo apagado desbloqueó sigue **pendiente**. Hasta entonces, la
-  lectura no es concluyente.
+- **Verificación humana del juez.** Un integrante del equipo etiquetó a ciegas 60 respuestas
+  que el chequeo apagado desbloqueó. El acuerdo con el juez automático **no alcanza el umbral
+  de 0,70** fijado de antemano: 0,500 en corrección y 0,353 en respaldo de la evidencia. Por la
+  regla prerregistrada, los veredictos de arriba se informan sin cambios pero quedan
+  **no concluyentes** (sección 4).
+- **Qué falta.** Nada de esta verificación: queda cerrada. Los veredictos siguen siendo
+  descriptivos y no concluyentes; la medición de referencia sigue siendo la corrida formal con
+  el chequeo activo.
 
 ## 1. Qué pregunta responde y por qué importa
 
@@ -154,37 +160,59 @@ C3 fuera de E4. Se recalculó sobre la corrida formal y coincide (68,5 %). Por e
 respuestas con respaldo sobre el total no se usan en la regla: bajan por construcción al
 apagar el chequeo (notebook 40, sección 6).
 
-## 4. Verificación humana pendiente
+## 4. Verificación humana del juez: resultado
 
 El juez automático decide qué respuestas son correctas y cuáles tienen respaldo. Las
 respuestas que el chequeo apagado desbloqueó son justo las que el juez no había visto en
-las corridas formales, así que hay que comprobar que siga siendo confiable con ellas.
+las corridas formales, así que había que comprobar que siguiera siendo confiable con ellas.
 
-Se armó una muestra de **60 respuestas**, estratificada por estrato, que un integrante del
-equipo etiquetará **a ciegas**, sin ver qué decidió el juez ni de qué condición viene cada
-respuesta. Aún no está etiquetada (notebook 40, sección 7). Cuando se etiquete se medirá el
-acuerdo entre la persona y el juez, y los resultados se agregarán en una versión posterior
-de este documento. Si el juez no resulta confiable con estas respuestas, los veredictos de
-la sección 3 se informan igual, pero **marcados como no concluyentes**.
+Un integrante del equipo etiquetó a ciegas una muestra de **60 respuestas**, estratificada por
+estrato, sin ver qué decidió el juez ni de qué condición venía cada una (issue #358; datos
+incorporados en el PR #361). Se midió el acuerdo con el método del ADR 0012 y el umbral
+fijado de antemano es un kappa de **0,70** (notebook 40, sección 7):
+
+| Medida | Coinciden | Acuerdo | «Sí» del juez | «Sí» humano | Kappa | Umbral 0,70 |
+|---|---|---|---|---|---|---|
+| Corrección | 51 de 60 | 85 % | 75 % | 90 % | 0,500 | no se alcanza |
+| Respaldo de la evidencia | 49 de 60 | 81,7 % | 75 % | 93,3 % | 0,353 | no se alcanza |
+| Respuestas desactualizadas (5 respuestas de E3) | 4 de 5 | 80 % | 0 % | 20 % | 0,000 | no se alcanza |
+
+**Consecuencia, por la regla prerregistrada (ADR 0027, punto 6).** El juez no es confiable
+con estas respuestas, de modo que los veredictos de la sección 3 se mantienen **sin ningún
+cambio de cifra, pero marcados como no concluyentes**: el de C2 («cambia abstenciones por
+respuestas sin respaldo») y el de C3 («mejora», ya frágil). El equipo decidió **no adjudicar**
+los desacuerdos: las etiquetas humanas se mantienen, como prescribe la metodología.
+
+**Nota descriptiva sobre dónde están los desacuerdos.** Los 9 desacuerdos en corrección están
+todos en E4 (5 de C2 y 4 de C3): el juez marcó la respuesta como incorrecta y la persona como
+correcta, un patrón propio de las abstenciones. En las 10 respuestas de E1 a E3, que son el
+conjunto de la lectura principal, el juez y la persona coinciden en las 10. Esto es solo una
+descripción: no sustituye la regla ni permite levantar la marca de no concluyente, y con tan
+pocas respuestas por estrato no basta para decir que el juez sea confiable en E1 a E3. Como la
+mayoría de las respuestas son «sí», unos pocos desacuerdos pesan mucho en el kappa.
+
+**Contraste con la corrida formal.** En la corrida formal (issue #292) el juez sí alcanzó el
+umbral en corrección. Con las respuestas que el chequeo apagado desbloqueó, no.
 
 ## 5. Qué significa y sus límites
 
 - **Para la tesis.** El chequeo de suficiencia no es neutro. Apagarlo en C2 sube la
   corrección, pero a costa de cambiar abstenciones por respuestas sin respaldo; en C3 el
-  efecto es menor y su lectura es frágil. Los resultados formales con el chequeo activo
+  efecto es menor y su lectura es frágil. Ambas lecturas quedan **no concluyentes** por la
+  verificación humana del juez. Los resultados formales con el chequeo activo
   siguen siendo la medición de referencia.
 - **Límites.**
   - **Posterior al preinforme.** Las series de evaluación ya se habían usado, así que estas
     cifras describen el efecto del paso y no confirman una hipótesis de la tesis.
   - **Misma extracción.** Nada se vuelve a extraer: se mide solo la sensibilidad al chequeo.
-  - **Juez sin verificar.** La confiabilidad del juez con estas respuestas está pendiente
-    (sección 4).
+  - **Veredictos no concluyentes.** El juez no alcanzó el umbral de 0,70 con estas respuestas
+    (sección 4), así que ninguno de los veredictos de la sección 3 es concluyente.
   - **Tiempos.** Apagar el paso ahorra una llamada a un modelo, así que la baja en
     segundos por respuesta no es una mejora del sistema.
   - **Pocas preguntas por estrato.** Los intervalos por estrato son anchos; decide la
     lectura de E1 a E3 juntos.
   - **Solo se publican agregados.**
-- **Lo que sigue.** Etiquetar la muestra de 60 respuestas, calcular el acuerdo con el juez y
-  publicar la versión 1.1 de este documento. La estimación de la brecha del extractor con
+- **Lo que sigue.** Cierra la tarea del issue #338. Cualquier nueva lectura del efecto del
+  chequeo requeriría otro juez o una evaluación humana de más respuestas. La estimación de la brecha del extractor con
   el chequeo apagado está en el [notebook 39](../../notebooks/39-jss-brecha-del-extractor.ipynb)
   (sección 7).

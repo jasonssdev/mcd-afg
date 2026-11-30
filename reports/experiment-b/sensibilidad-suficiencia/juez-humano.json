@@ -1,0 +1,70 @@
+{
+  "n_items": 60,
+  "min_kappa": 0.7,
+  "gating_column": "correct",
+  "keep_automatic_judging": false,
+  "decision": "Se descarta el juicio automático de la corrección de respuesta (correct): el acuerdo juez-humano no alcanza el umbral y se reporta solo la evaluación humana.",
+  "evidence_supported_reliable": false,
+  "evidence_decision": "evidence_supported no confiable: el acuerdo juez-humano no alcanza el umbral; esa métrica se reporta solo con evaluación humana o marcada como no confiable.",
+  "outdated_reliable": false,
+  "outdated_decision": "outdated no confiable: el acuerdo juez-humano no alcanza el umbral; H4 se reporta solo con evaluación humana o marcada como no confiable.",
+  "outdated": {
+    "column": "outdated",
+    "n_items": 5,
+    "n_agree": 4,
+    "observed_agreement": 0.8,
+    "judge_positive_rate": 0.0,
+    "human_positive_rate": 0.2,
+    "kappa": 0.0,
+    "disagreements": [
+      "h047"
+    ],
+    "passes": false
+  },
+  "columns": [
+    {
+      "column": "correct",
+      "n_items": 60,
+      "n_agree": 51,
+      "observed_agreement": 0.85,
+      "judge_positive_rate": 0.75,
+      "human_positive_rate": 0.9,
+      "kappa": 0.5,
+      "disagreements": [
+        "h004",
+        "h011",
+        "h013",
+        "h017",
+        "h031",
+        "h037",
+        "h044",
+        "h045",
+        "h059"
+      ],
+      "passes": false
+    },
+    {
+      "column": "evidence_supported",
+      "n_items": 60,
+      "n_agree": 49,
+      "observed_agreement": 0.8166666666666667,
+      "judge_positive_rate": 0.75,
+      "human_positive_rate": 0.9333333333333333,
+      "kappa": 0.3529411764705882,
+      "disagreements": [
+        "h004",
+        "h011",
+        "h013",
+        "h015",
+        "h017",
+        "h031",
+        "h037",
+        "h044",
+        "h045",
+        "h046",
+        "h059"
+      ],
+      "passes": false
+    }
+  ]
+}
