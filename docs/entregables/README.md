@@ -64,7 +64,7 @@ de las próximas presentaciones; la entregada sigue siendo el registro de lo que
 
 | Carpeta | Contenido |
 |---|---|
-| [`figuras/`](figuras/) | Cinco PNG del video de avance #1 de AFG2, exportados por el [notebook 11](../../notebooks/11-jss-figuras-video-eda.ipynb): `eda-estructura-de-los-datos.png`, `eda-decisiones-por-posicion.png`, `eda-decisiones-sin-evidencia-por-posicion.png`, `eda-filtro-segun-longitud-de-frase.png` y `eda-embudo-del-filtro-lexico.png` |
+| [`figuras/`](figuras/) | Cinco PNG del video de avance #1 de AFG2, exportados por el [notebook 11](../../notebooks/11-jss-figuras-video-eda.ipynb): `eda-estructura-de-los-datos.png`, `eda-decisiones-por-posicion.png`, `eda-decisiones-sin-evidencia-por-posicion.png`, `eda-filtro-segun-longitud-de-frase.png` y `eda-embudo-del-filtro-lexico.png`. Las de videos posteriores llevan otro prefijo; las `final-*` de la presentación final de AFG2 salen del [notebook 41](../../notebooks/41-jss-figuras-video-final.ipynb) |
 
 ## Estado
 
@@ -79,7 +79,7 @@ de las próximas presentaciones; la entregada sigue siendo el registro de lo que
 | Video de avance #1 de AFG2 (semana 2): análisis exploratorio | [`05-jss-guion-video-afg2-semana2.md`](05-jss-guion-video-afg2-semana2.md) | Borrador v1.4; envío pendiente |
 | Video de avance #2 de AFG2 (semana 4): modelado de datos | [`06-jss-guion-video-afg2-semana4.md`](06-jss-guion-video-afg2-semana4.md) | Borrador v2.0; envío pendiente |
 | Video de avance #3 de AFG2 (semana 7): resultados preliminares | [`07-jss-guion-video-afg2-semana7.md`](07-jss-guion-video-afg2-semana7.md) | Borrador v1.3, envío pendiente |
-| Presentación final de AFG2 (semana 8) | [`08-jss-guion-video-afg2-semana8.md`](08-jss-guion-video-afg2-semana8.md) | Borrador v1.0, envío pendiente |
+| Presentación final de AFG2 (semana 8) | [`08-jss-guion-video-afg2-semana8.md`](08-jss-guion-video-afg2-semana8.md) | Borrador v1.2, envío pendiente |
 
 Todos los entregables de AFG1 se enviaron el 2026-09-28. La versión de estudio del guion de
 la semana 8 recoge la retroalimentación de la revisión entre equipos y es el punto de partida
