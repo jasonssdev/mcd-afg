@@ -4,8 +4,8 @@
 |---|---|
 | **Entrega** | Presentación final de AFG2 (semana 8), en video, evaluada solo por el equipo docente |
 | **Fecha de envío** | Pendiente |
-| **Versión** | 1.1 |
-| **Construido desde** | `docs/avances/01-jss-problema.md` v1.4 · `02-jss-fuente-de-datos.md` v1.6 · `03-jss-objetivos.md` v6.0 · `04-jss-bibliografia.md` v1.7 (trabajos relacionados) · `05-jss-aspectos-eticos.md` v2.4 · `06-jss-metodologia.md` v11.1 · `08-jss-metricas-y-criterio-de-exito.md` v9.0 · `09-jss-modelos-y-justificacion.md` v13.0 · `10-jss-confiabilidad-de-la-referencia.md` v2.0 · `11-jss-resultados-experimento-a.md` v1.1 · `12-jss-resultados-experimento-b.md` v1.2 · `13-jss-conclusiones.md` v1.2 (fuente principal de las cifras formales) · `18-jss-extension-modelos-de-pago.md` v2.1 · `19-jss-sesgo-por-rol.md` v1.1 · `20-jss-sensibilidad-suficiencia.md` v2.0 · `21-jss-brecha-del-extractor.md` v1.1 · `22-jss-retroalimentacion-preinforme-02.md` v1.1 · `docs/avances/informes/02-jss-pre-informe.md` v1.4 (título y encuadre para un lector externo; solo lectura) · `07-jss-guion-video-afg2-semana7.md` v1.3 (continuidad con el video #3) · figuras de `docs/entregables/figuras/` |
+| **Versión** | 1.2 |
+| **Construido desde** | `docs/avances/01-jss-problema.md` v1.4 · `02-jss-fuente-de-datos.md` v1.6 · `03-jss-objetivos.md` v6.0 · `04-jss-bibliografia.md` v1.7 (trabajos relacionados) · `05-jss-aspectos-eticos.md` v2.4 · `06-jss-metodologia.md` v11.1 · `08-jss-metricas-y-criterio-de-exito.md` v9.0 · `09-jss-modelos-y-justificacion.md` v13.0 · `10-jss-confiabilidad-de-la-referencia.md` v2.0 · `11-jss-resultados-experimento-a.md` v1.1 · `12-jss-resultados-experimento-b.md` v1.2 · `13-jss-conclusiones.md` v1.2 (fuente principal de las cifras formales) · `18-jss-extension-modelos-de-pago.md` v2.1 · `19-jss-sesgo-por-rol.md` v1.1 · `20-jss-sensibilidad-suficiencia.md` v2.0 · `21-jss-brecha-del-extractor.md` v1.1 · `22-jss-retroalimentacion-preinforme-02.md` v1.1 · `docs/avances/informes/02-jss-pre-informe.md` v1.4 (título y encuadre para un lector externo; solo lectura) · `07-jss-guion-video-afg2-semana7.md` v1.3 (continuidad con el video #3) · figuras de `docs/entregables/figuras/` (las `final-*` del notebook 41) |
 | **Duración objetivo** | 14:00 (máximo de la rúbrica: 15:00) |
 | **Formato** | Tres presentadores en cuatro bloques consecutivos, en este orden: Jason, Germán, Gustavo, Jason. El plan de láminas sirve de referencia para construir las diapositivas de apoyo, que se hacen fuera del repositorio |
 | **Extensión hablada** | 1.961 palabras, repartidas en 465 + 546 + 528 + 422. A 145 palabras por minuto son 13:31 y a 140, 14:00. Hay que grabar a 145 palabras por minuto o más; si un ensayo pasa de 14:00, aplicar la lista de recortes |
@@ -28,6 +28,7 @@
 |---|---|---|---|
 | 1.0 | 2026-11-30 | Versión inicial: guion de la presentación final de AFG2, con plan de láminas, reparto de tiempos, lista de recortes y trazabilidad de cada cifra. Incorpora los resultados posteriores al pre-informe 02 (avances 18 a 22), con el avance 20 en su versión 2.0: los veredictos sobre el chequeo de suficiencia se presentan como no concluyentes. | Pauta y rúbrica de la semana 8. Las láminas se construyen después, desde este guion. |
 | 1.1 | 2026-11-30 | Se explicita en voz que tres análisis responden a observaciones del equipo docente sobre el pre-informe 02, que el sesgo por rol responde a otra de ellas y que la priorización de los próximos pasos fue una recomendación. El costo de la extensión se dice completo, pilotos más corridas: USD 70,93. | Pedido del equipo antes de grabar: que se note cómo se incorporó la retroalimentación y que el costo incluya los pilotos. La cifra queda registrada en el avance 18 v2.2. |
+| 1.2 | 2026-11-30 | Las láminas 17, 18 y 20 pasan de «pendiente de exportar» a usar las figuras `final-extraccion-por-modelo`, `final-recall-necesario` y `final-sesgo-por-rol`, exportadas por el notebook 41. Solo cambia la redacción de las fichas de lámina y de la trazabilidad; no cambian el guion hablado ni las cifras. | Las figuras ya existen y se comprobaron contra los avances 18, 19 y 21. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -98,11 +99,11 @@ palabras ÷ 145 y palabras ÷ 140; la diferencia con 14:00 queda para pausas y c
   comprueba que sus rótulos se lean al tamaño del video.
 - **Colores fijos por condición** en todas las láminas: C0 gris, C1 azul, C2 naranja y C3 verde.
 - Los gráficos parten de cero y llevan como título la conclusión, no la variable.
-- Las láminas 17 y 18 usan figuras que todavía no están en `docs/entregables/figuras/`:
-  **pendiente de exportar desde el notebook 33** (sección 5, calidad de la extracción por modelo) y
-  **pendiente de exportar desde el notebook 39** (sección 3, recall necesario en E3). Si no se
-  exportan a tiempo, cada lámina usa la tabla de cifras indicada en su ficha, que no requiere
-  figura nueva.
+- Las láminas 17, 18 y 20 usan figuras exportadas por el
+  [notebook 41](../../notebooks/41-jss-figuras-video-final.ipynb) a `docs/entregables/figuras/`
+  (`final-extraccion-por-modelo.png`, `final-recall-necesario.png` y `final-sesgo-por-rol.png`, cada
+  una con su variante `-sin-titulo`, para la lámina que ya lleva el título). Recalculan las cifras
+  de los notebooks 33, 39 y 38 y se comprobaron contra los avances 18, 21 y 19.
 - Las láminas de cifras muestran cada métrica una sola vez. Los intervalos van en pantalla aunque
   no siempre se digan.
 - Actualizar las notas de la presentación con el texto hablado y los tiempos del plan de láminas
@@ -247,11 +248,11 @@ Ahora **OE3**, la comparación. Esta es la proporción de respuestas correctas: 
 
 > **▶ Lámina 17 — se muestra al decir «Primero, si un extractor más capaz».**
 >
-> Título (conclusión): «Extractores más capaces encuentran más decisiones». Visual: figura de calidad de la extracción por modelo, **pendiente de exportar desde el notebook 33** (sección 5); si no está, tabla de seis filas con modelo, *recall* y F1 del avance 18, sección 3, más la línea base local. Texto en pantalla: «4 de 6 mejoran (regla fijada antes) · mejor *recall* 0,71 frente a 0,31 · pilotos y corridas: USD 70,93». Pie: «Descriptivo: las series de evaluación ya se habían usado».
+> Título (conclusión): «Extractores más capaces encuentran más decisiones». Visual: `final-extraccion-por-modelo-sin-titulo.png` (*recall* y F1 de los seis modelos y de las dos líneas base, con los cuatro que mejoran marcados); respaldo: la tabla del avance 18, sección 3. Texto en pantalla: «4 de 6 mejoran (regla fijada antes) · mejor *recall* 0,71 frente a 0,31 · pilotos y corridas: USD 70,93». Pie: «Descriptivo: las series de evaluación ya se habían usado».
 >
 > **▶ Lámina 18 — se muestra al decir «Segundo, cuánto debería mejorar».**
 >
-> Título (conclusión): «Para alcanzar a C1, la extracción tendría que más que duplicarse». Visual: figura del *recall* necesario en E3, **pendiente de exportar desde el notebook 39** (sección 3); si no está, una línea numérica de 0 a 1 con tres marcas: actual 0,31 · mejor modelo de pago 0,71 · necesario 0,79 (intervalo 0,52 a 0,96). Texto en pantalla: «Con respuestas reales, ningún extractor alcanza a C1: C2 entre 0,17 y 0,38 en evolución, C1 0,43». Pie: «Cota optimista, no prerregistrada».
+> Título (conclusión): «Para alcanzar a C1, la extracción tendría que más que duplicarse». Visual: `final-recall-necesario-sin-titulo.png` (*recall* necesario en E3, 0,79 con intervalo de 0,52 a 0,96, frente a la corrida formal, 0,31, y a cada modelo de pago, el mejor 0,71). Texto en pantalla: «Con respuestas reales, ningún extractor alcanza a C1: C2 entre 0,17 y 0,38 en evolución, C1 0,43». Pie: «Cota optimista, no prerregistrada».
 >
 > **▶ Lámina 19 — se muestra al decir «Tercero, tratamos la verificación de suficiencia».**
 >
@@ -274,7 +275,7 @@ El pre-informe recibió cuatro observaciones del equipo docente. Tres las respon
 
 > **▶ Lámina 20 — se muestra al decir «Vuelvo yo, con la ética».**
 >
-> Título (conclusión): «El sistema hereda la jerarquía y pierde más al diseñador de interfaz». Visual: tabla de cuatro roles (gráfico de puntos con intervalos, opcional y **pendiente de crear y exportar desde el notebook 38**, que hoy no exporta figuras). Texto en pantalla:
+> Título (conclusión): «El sistema hereda la jerarquía y pierde más al diseñador de interfaz». Visual: `final-sesgo-por-rol-sin-titulo.png` (índice de amplificación por rol con su intervalo de 95 % y la referencia en 1). Texto en pantalla, como respaldo o apoyo de la figura:
 >
 > | Rol | En la referencia | En lo recuperado | Amplificación (intervalo de 95 %) | Lectura |
 > |---|---|---|---|---|
@@ -411,10 +412,10 @@ conclusión como título, el mínimo de texto y el marco de cámara a la derecha
 | 14 | Con decisiones de referencia, la misma base supera al texto | Diagrama C2 y C3 | Gustavo | 8:40 – 8:55 |
 | 15 | La máquina encuentra 3 de cada 10 decisiones | `resultados-oe2-embudo.png` | Gustavo | 8:55 – 9:25 |
 | 16 | Casi la mitad de los errores nace al extraer | `resultados-oe4-causas.png` | Gustavo | 9:25 – 9:40 |
-| 17 | Extractores más capaces encuentran más decisiones | Figura pendiente de exportar desde el notebook 33 (§5), o tabla del avance 18 | Gustavo | 9:40 – 10:05 |
-| 18 | Para alcanzar a C1, la extracción tendría que más que duplicarse | Figura pendiente de exportar desde el notebook 39 (§3), o línea numérica | Gustavo | 10:05 – 10:35 |
+| 17 | Extractores más capaces encuentran más decisiones | `final-extraccion-por-modelo.png` (notebook 41) | Gustavo | 9:40 – 10:05 |
+| 18 | Para alcanzar a C1, la extracción tendría que más que duplicarse | `final-recall-necesario.png` (notebook 41) | Gustavo | 10:05 – 10:35 |
 | 19 | Relajar la verificación de suficiencia: lectura no concluyente | Tabla de dos filas y kappa del juez | Gustavo | 10:35 – 11:10 |
-| 20 | El sistema hereda la jerarquía y pierde más al diseñador de interfaz | Tabla de cuatro roles (gráfico opcional, pendiente de crear en el notebook 38) | Jason | 11:10 – 12:15 |
+| 20 | El sistema hereda la jerarquía y pierde más al diseñador de interfaz | `final-sesgo-por-rol.png` (notebook 41) y tabla de cuatro roles | Jason | 11:10 – 12:15 |
 | 21 | Cada riesgo ético se convirtió en algo que se mide | Tres columnas: responsabilidad, transparencia, privacidad | Jason | 12:15 – 13:00 |
 | 22 | Las cifras describen este caso y no se generalizan | Lista de limitaciones | Jason | 13:00 – 13:20 |
 | 23 | Tres líneas abiertas; la prioridad para AFG3 la acuerda el equipo | Tres casillas numeradas | Jason | 13:20 – 13:45 |
