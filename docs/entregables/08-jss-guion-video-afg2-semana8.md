@@ -4,11 +4,11 @@
 |---|---|
 | **Entrega** | Presentación final de AFG2 (semana 8), en video, evaluada solo por el equipo docente |
 | **Fecha de envío** | Pendiente |
-| **Versión** | 1.0 |
+| **Versión** | 1.1 |
 | **Construido desde** | `docs/avances/01-jss-problema.md` v1.4 · `02-jss-fuente-de-datos.md` v1.6 · `03-jss-objetivos.md` v6.0 · `04-jss-bibliografia.md` v1.7 (trabajos relacionados) · `05-jss-aspectos-eticos.md` v2.4 · `06-jss-metodologia.md` v11.1 · `08-jss-metricas-y-criterio-de-exito.md` v9.0 · `09-jss-modelos-y-justificacion.md` v13.0 · `10-jss-confiabilidad-de-la-referencia.md` v2.0 · `11-jss-resultados-experimento-a.md` v1.1 · `12-jss-resultados-experimento-b.md` v1.2 · `13-jss-conclusiones.md` v1.2 (fuente principal de las cifras formales) · `18-jss-extension-modelos-de-pago.md` v2.1 · `19-jss-sesgo-por-rol.md` v1.1 · `20-jss-sensibilidad-suficiencia.md` v2.0 · `21-jss-brecha-del-extractor.md` v1.1 · `22-jss-retroalimentacion-preinforme-02.md` v1.1 · `docs/avances/informes/02-jss-pre-informe.md` v1.4 (título y encuadre para un lector externo; solo lectura) · `07-jss-guion-video-afg2-semana7.md` v1.3 (continuidad con el video #3) · figuras de `docs/entregables/figuras/` |
 | **Duración objetivo** | 14:00 (máximo de la rúbrica: 15:00) |
 | **Formato** | Tres presentadores en cuatro bloques consecutivos, en este orden: Jason, Germán, Gustavo, Jason. El plan de láminas sirve de referencia para construir las diapositivas de apoyo, que se hacen fuera del repositorio |
-| **Extensión hablada** | 1.902 palabras, repartidas en 465 + 546 + 501 + 390. A 145 palabras por minuto son 13:07 y a 140, 13:35. El objetivo de 14:00 incluye pausas y 24 cambios de lámina |
+| **Extensión hablada** | 1.961 palabras, repartidas en 465 + 546 + 528 + 422. A 145 palabras por minuto son 13:31 y a 140, 14:00. Hay que grabar a 145 palabras por minuto o más; si un ensayo pasa de 14:00, aplicar la lista de recortes |
 
 > **Por qué existe este documento.** La presentación final cierra AFG2 y el equipo docente evalúa
 > solo el video: todo lo que la rúbrica pide tiene que verse y oírse en él. El guion cuenta una
@@ -27,6 +27,7 @@
 | Versión | Fecha | Cambio | Motivo |
 |---|---|---|---|
 | 1.0 | 2026-11-30 | Versión inicial: guion de la presentación final de AFG2, con plan de láminas, reparto de tiempos, lista de recortes y trazabilidad de cada cifra. Incorpora los resultados posteriores al pre-informe 02 (avances 18 a 22), con el avance 20 en su versión 2.0: los veredictos sobre el chequeo de suficiencia se presentan como no concluyentes. | Pauta y rúbrica de la semana 8. Las láminas se construyen después, desde este guion. |
+| 1.1 | 2026-11-30 | Se explicita en voz que tres análisis responden a observaciones del equipo docente sobre el pre-informe 02, que el sesgo por rol responde a otra de ellas y que la priorización de los próximos pasos fue una recomendación. El costo de la extensión se dice completo, pilotos más corridas: USD 70,93. | Pedido del equipo antes de grabar: que se note cómo se incorporó la retroalimentación y que el costo incluya los pilotos. La cifra queda registrada en el avance 18 v2.2. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -64,10 +65,10 @@ uno y la sección que lo cubre.
 |---|---|---|---|---|
 | 1 La pregunta (0:00 – 0:50), 2 El problema y su relevancia (0:50 – 2:00) y 3 Trabajos relacionados (2:00 – 3:25) | Jason | 465 | 0:00 – 3:25 | Las decisiones y sus cambios quedan enterrados en el texto; falta una medición controlada; tres trabajos y el vacío que aborda el proyecto frente a cada uno |
 | 4 Metodología en fases (3:25 – 5:20) y 5 Modelado de datos (5:20 – 7:25) | Germán | 546 | 3:25 – 7:25 | Cuatro condiciones, cuatro fases y un criterio fijado antes; el *pipeline* como modelo, modelos por rol con su justificación, librerías y límites |
-| 6 Referencia y comparación (7:25 – 8:40), 7 Dónde se pierde el valor (8:40 – 9:40) y 8 Tres análisis posteriores (9:40 – 11:10) | Gustavo | 501 | 7:25 – 11:10 | Referencia confiable; la base automática responde peor que el texto y D16 no se respalda; el control C3 ubica la pérdida en la extracción; extractores de pago, brecha del extractor y chequeo de suficiencia (no concluyente) |
-| 9 Análisis ético y profesional (11:10 – 13:00) y 10 Limitaciones, próximos pasos y cierre (13:00 – 14:00) | Jason | 390 | 11:10 – 14:00 | El sistema hereda la jerarquía y subrepresenta al diseñador de interfaz; riesgos, privacidad y aplicabilidad; límites, líneas abiertas y cierre |
+| 6 Referencia y comparación (7:25 – 8:40), 7 Dónde se pierde el valor (8:40 – 9:40) y 8 Tres análisis posteriores (9:40 – 11:10) | Gustavo | 528 | 7:25 – 11:10 | Referencia confiable; la base automática responde peor que el texto y D16 no se respalda; el control C3 ubica la pérdida en la extracción; extractores de pago, brecha del extractor y chequeo de suficiencia (no concluyente) |
+| 9 Análisis ético y profesional (11:10 – 13:00) y 10 Limitaciones, próximos pasos y cierre (13:00 – 14:00) | Jason | 422 | 11:10 – 14:00 | El sistema hereda la jerarquía y subrepresenta al diseñador de interfaz; riesgos, privacidad y aplicabilidad; límites, líneas abiertas y cierre |
 
-Reparto por persona: Jason 465 + 390 = 855 palabras, Germán 546, Gustavo 501. Gustavo pasa de la
+Reparto por persona: Jason 465 + 422 = 887 palabras, Germán 546, Gustavo 528. Gustavo pasa de la
 parte más corta del video #3 (218 palabras) a un bloque completo de resultados, con los tres
 análisis posteriores al pre-informe 02. Las palabras por
 sección están en la tabla de trazabilidad.
@@ -246,7 +247,7 @@ Ahora **OE3**, la comparación. Esta es la proporción de respuestas correctas: 
 
 > **▶ Lámina 17 — se muestra al decir «Primero, si un extractor más capaz».**
 >
-> Título (conclusión): «Extractores más capaces encuentran más decisiones». Visual: figura de calidad de la extracción por modelo, **pendiente de exportar desde el notebook 33** (sección 5); si no está, tabla de seis filas con modelo, *recall* y F1 del avance 18, sección 3, más la línea base local. Texto en pantalla: «4 de 6 mejoran (regla fijada antes) · mejor *recall* 0,71 frente a 0,31 · seis corridas: USD 68,35». Pie: «Descriptivo: las series de evaluación ya se habían usado».
+> Título (conclusión): «Extractores más capaces encuentran más decisiones». Visual: figura de calidad de la extracción por modelo, **pendiente de exportar desde el notebook 33** (sección 5); si no está, tabla de seis filas con modelo, *recall* y F1 del avance 18, sección 3, más la línea base local. Texto en pantalla: «4 de 6 mejoran (regla fijada antes) · mejor *recall* 0,71 frente a 0,31 · pilotos y corridas: USD 70,93». Pie: «Descriptivo: las series de evaluación ya se habían usado».
 >
 > **▶ Lámina 18 — se muestra al decir «Segundo, cuánto debería mejorar».**
 >
@@ -263,7 +264,7 @@ Ahora **OE3**, la comparación. Esta es la proporción de respuestas correctas: 
 >
 > Pie: «Verificación humana del juez, 60 respuestas: kappa 0,500 en corrección (umbral 0,70) → ambos veredictos no concluyentes».
 
-Tras la revisión del pre-informe hicimos tres análisis más, todos descriptivos. Primero, si un extractor más capaz arregla ese eslabón. Repetimos la extracción con seis modelos de pago, de OpenAI, Anthropic y Google. Cuatro mejoran según una regla fijada antes, y el mejor encuentra **0,71** de las decisiones. Las seis corridas costaron 68,35 dólares. Segundo, cuánto debería mejorar la extracción para que C2 alcance a C1 en evolución. Una estimación lineal pide un *recall* de **0,79**, con un intervalo de 0,52 a 0,96: más del doble del actual, y es una cota optimista. Ningún modelo de pago llega, y cuando C2 responde con cada uno, ninguno alcanza a C1. Extraer más ayuda, pero no basta. Tercero, tratamos la verificación de suficiencia como un parámetro. Al apagarla, C2 acierta 18 puntos más, pero sus respuestas sin respaldo suben 34,7 puntos: cambia abstenciones por respuestas sin respaldo. En C3 la mejora queda justo en el borde de la regla. Ambas lecturas son **no concluyentes**: en una verificación humana de 60 respuestas, el juez obtuvo un kappa de 0,500 en corrección, bajo el umbral de 0,70. La medición de referencia sigue siendo la corrida formal. Jason cierra con la ética y lo que sigue.
+El pre-informe recibió cuatro observaciones del equipo docente. Tres las respondimos con análisis nuevos, todos descriptivos, y la cuarta, priorizar los próximos pasos, la estamos acordando. Primero, si un extractor más capaz arregla ese eslabón. Repetimos la extracción con seis modelos de pago, de OpenAI, Anthropic y Google. Cuatro mejoran según una regla fijada antes, y el mejor encuentra **0,71** de las decisiones. Con un piloto previo por modelo y las seis corridas completas, el costo total fue de **70,93 dólares**. Segundo, cuánto debería mejorar la extracción para que C2 alcance a C1 en evolución. Una estimación lineal pide un *recall* de **0,79**, con un intervalo de 0,52 a 0,96: más del doble del actual, y es una cota optimista. Ningún modelo de pago llega, y cuando C2 responde con cada uno, ninguno alcanza a C1. Extraer más ayuda, pero no basta. Tercero, tratamos la verificación de suficiencia como un parámetro. Al apagarla, C2 acierta 18 puntos más, pero sus respuestas sin respaldo suben 34,7 puntos: cambia abstenciones por respuestas sin respaldo. En C3 la mejora queda justo en el borde de la regla. Ambas lecturas son **no concluyentes**: en una verificación humana de 60 respuestas, el juez obtuvo un kappa de 0,500 en corrección, bajo el umbral de 0,70. La medición de referencia sigue siendo la corrida formal. Jason cierra con la ética y lo que sigue.
 
 ---
 
@@ -288,7 +289,7 @@ Tras la revisión del pre-informe hicimos tres análisis más, todos descriptivo
 >
 > Título (conclusión): «Cada riesgo ético se convirtió en algo que se mide». Visual: tres columnas con un ícono cada una. Texto en pantalla: Responsabilidad · un error extraído se lee en cada consulta → OE4 · Transparencia · respuesta sin fuente = falla → el chequeo relajado sube las respuestas sin respaldo · Privacidad · corpus público y anonimizado; ejecución local como requisito; extensión de pago declarada. Pie: «Marco: NIST AI RMF 1.0, funciones *Measure* y *Manage*».
 
-Vuelvo yo, con la ética. Seguimos tres principios, transparencia, justicia y responsabilidad, con el marco de riesgos de NIST. Justicia: en estas reuniones, el jefe de proyecto respalda casi la mitad de las decisiones. La pregunta no es si el sistema recupera mucho de lo que dice, sino si lo favorece más que la fuente. Para eso definimos, antes de los datos, la **amplificación por rol**: la proporción de un rol en lo que el sistema recupera dividida por su proporción en la referencia, con un intervalo *bootstrap*. El jefe de proyecto pasa de 46,3 % a 53,9 %: una razón de **1,16**, una amplificación moderada y frágil, que desaparece con análisis más exigentes. El diseñador de interfaz cae de 15,1 % a 6,5 %: una razón de **0,43**, y es lo más firme. El sistema no crea la jerarquía, pero pierde de forma desigual a quienes deciden.
+Vuelvo yo, con la ética. Seguimos tres principios, transparencia, justicia y responsabilidad, con el marco de riesgos de NIST. Justicia, y aquí respondemos otra de esas observaciones: juntar el sesgo que ya trae el material con el que agrega el sistema. En estas reuniones, el jefe de proyecto respalda casi la mitad de las decisiones. La pregunta no es si el sistema recupera mucho de lo que dice, sino si lo favorece más que la fuente. Para eso definimos, antes de los datos, la **amplificación por rol**: la proporción de un rol en lo que el sistema recupera dividida por su proporción en la referencia, con un intervalo *bootstrap*. El jefe de proyecto pasa de 46,3 % a 53,9 %: una razón de **1,16**, una amplificación moderada y frágil, que desaparece con análisis más exigentes. El diseñador de interfaz cae de 15,1 % a 6,5 %: una razón de **0,43**, y es lo más firme. El sistema no crea la jerarquía, pero pierde de forma desigual a quienes deciden.
 
 Responsabilidad: en una base, un error de extracción se escribe una vez y se lee en cada consulta; por eso lo medimos en OE4. Transparencia: una respuesta sin fuente cuenta como falla aunque sea correcta, y apagar la verificación de suficiencia aumenta ese riesgo. Privacidad: el corpus es público y anonimizado, pero una organización real exigiría ejecución local; en la extensión de pago enviamos transcripciones públicas a terceros, y lo declaramos.
 
@@ -308,23 +309,22 @@ En lo profesional, estos resultados no respaldan reemplazar la búsqueda en el t
 >
 > Título (conclusión): «Con buenas decisiones, la base responde mejor; obtenerlas automáticamente es el desafío». Visual: la pregunta de la lámina 1 y dos cifras grandes. Texto en pantalla: «Referencia humana · C3 0,80 · Extracción automática con un modelo pequeño · C2 0,49».
 
-Las **limitaciones**: un solo modelo local pequeño y una sola corrida formal, con tres repeticiones; 99 preguntas, con intervalos amplios; un corpus en inglés, con un escenario de diseño; y un juez confiable en la corrección de la corrida formal, pero no para la evidencia ni para las respuestas desactualizadas, nuestra hipótesis H4. Vemos tres líneas abiertas. Primera, proponer cambios al código abierto de OpenKOS, porque aun con buenos extractores C2 se abstiene en más de la mitad de las preguntas de evolución. Segunda, un juez capaz de evaluar H4. Tercera, entender por qué más decisiones extraídas no se traducen en mejores respuestas. La prioridad para AFG3 la está acordando el equipo. Volviendo a la pregunta inicial: con buenas decisiones, la base responde mejor; obtenerlas automáticamente sigue siendo el desafío. Muchas gracias por su atención.
+Las **limitaciones**: un solo modelo local pequeño y una sola corrida formal, con tres repeticiones; 99 preguntas, con intervalos amplios; un corpus en inglés, con un escenario de diseño; y un juez confiable en la corrección de la corrida formal, pero no para la evidencia ni para las respuestas desactualizadas, nuestra hipótesis H4. Vemos tres líneas abiertas. Primera, proponer cambios al código abierto de OpenKOS, porque aun con buenos extractores C2 se abstiene en más de la mitad de las preguntas de evolución. Segunda, un juez capaz de evaluar H4. Tercera, entender por qué más decisiones extraídas no se traducen en mejores respuestas. Como nos recomendó el equipo docente, vamos a priorizar entre ellas; esa prioridad para AFG3 la está acordando el equipo. Volviendo a la pregunta inicial: con buenas decisiones, la base responde mejor; obtenerlas automáticamente sigue siendo el desafío. Muchas gracias por su atención.
 
 ---
 
 ## Lista de recortes
 
 Si un ensayo pasa de 14:00, recortar en este orden y volver a cronometrar después de cada paso.
-Nunca se recortan los objetivos, las explicaciones de las métricas ni el bloque de ética.
+Nunca se recortan los objetivos, las explicaciones de las métricas, el bloque de ética, el costo total ni las menciones a la retroalimentación del equipo docente.
 
 | Orden | Qué se recorta | Sección | Ahorro aproximado |
 |---|---|---|---|
 | 1 | La frase del tiempo de consulta («Además, consultar la base tarda…»); la cifra queda en el pie de la lámina 16 | 7 | 11 palabras |
-| 2 | El costo de las corridas de pago («Las seis corridas costaron…»); queda en la lámina 17 | 8 | 6 palabras |
-| 3 | La frase del *preprint* de GraphRAG; queda en la lámina 4 | 3 | 8 palabras |
-| 4 | Las ablaciones de C1 («Y su búsqueda híbrida… frente a 31 % y 46 %»); quedan en la lámina 10 | 5 | 33 palabras |
-| 5 | Los intervalos dichos en voz de D16 y de la brecha del extractor; quedan en pantalla | 6 y 8 | 18 palabras |
-| 6 | La frase del resumen oficial que contradice a su transcripción | 2 | 13 palabras |
+| 2 | La frase del *preprint* de GraphRAG; queda en la lámina 4 | 3 | 8 palabras |
+| 3 | Las ablaciones de C1 («Y su búsqueda híbrida… frente a 31 % y 46 %»); quedan en la lámina 10 | 5 | 33 palabras |
+| 4 | Los intervalos dichos en voz de D16 y de la brecha del extractor; quedan en pantalla | 6 y 8 | 18 palabras |
+| 5 | La frase del resumen oficial que contradice a su transcripción | 2 | 13 palabras |
 
 ---
 
@@ -364,17 +364,17 @@ respuestas.
 | 7 |  | 31 de cada 100; *recall* 0,308, *precision* 0,149, F1 0,201, τ = 0,70; concordancia de la regla de alineamiento 0,825 frente a 0,80; `resultados-oe2-embudo.png` | 13, §2 (OE2) y §2.2 |
 | 7 |  | OE4: 21, 11 y 11 de 43 respuestas incorrectas en hechos puntuales; `resultados-oe4-causas.png` | 13, §2 (OE4) y §2.4 |
 | 7 |  | 15,3 s por consulta a la base frente a 5,7 s al RAG | 13, §5 |
-| 8 | 201 | Seis modelos de pago; 4 de 6 mejoran con la regla del ADR 0026; mejor *recall* 0,71 frente a 0,31; USD 68,35 las seis corridas completas | 18, «En una página» y §3; nb. 33, §5 y §6 |
+| 8 | 228 | Seis modelos de pago; 4 de 6 mejoran con la regla del ADR 0026; mejor *recall* 0,71 frente a 0,31; USD 70,93 en total: pilotos USD 2,58 más corridas completas USD 68,35 | 18 (v2.2), «En una página» y §3; 15 a 17, §3; nb. 33, §5 y §6 |
 | 8 |  | *Recall* necesario en E3: 0,787 (dicho 0,79), intervalo de 0,52 a 0,96; cota optimista | 21, §3 y «En una página»; nb. 39, §3 |
 | 8 |  | Con respuestas reales ningún extractor alcanza a C1: C2 entre 0,17 y 0,38 en E3, C1 actual 0,43 (en pantalla) | 21, §6; 18, §7; nb. 33, §8 |
 | 8 |  | Chequeo apagado: C2 +18,0 puntos de corrección y +34,7 de respuestas sin respaldo; C3 +6,3 y +7,7, límite inferior en 0 | 20, §3.1 y §3.2; nb. 40, §3 |
 | 8 |  | Verificación humana del juez: 60 respuestas, kappa 0,500 en corrección, umbral 0,70; veredictos no concluyentes; la corrida formal sigue siendo la referencia | 20, §4 y §5 (v2.0); 22, §3; nb. 40, §7 |
-| 9 | 255 | Tres principios y NIST AI RMF 1.0 (*Measure* y *Manage*) | 05, «Por qué tres principios» y §3 |
+| 9 | 276 | Tres principios y NIST AI RMF 1.0 (*Measure* y *Manage*) | 05, «Por qué tres principios» y §3 |
 | 9 |  | Amplificación por rol fijada antes de los datos; PM 46,3 % → 53,9 %, razón 1,16 (1,02 a 1,30), frágil; UI 15,1 % → 6,5 %, razón 0,43 (0,23 a 0,66), lo más firme; ME y ID en pantalla | 19, «En una página», §3.1 y §3.2; 05, §2; nb. 38, §3 y §4 |
 | 9 |  | Error persistido medido en OE4; respuesta sin fuente cuenta como falla | 05, §1 y §3 |
 | 9 |  | Corpus público y anonimizado; ejecución local como requisito; transcripciones enviadas a terceros en la extensión de pago | 05, «Aclaración necesaria sobre privacidad»; 18, §9 |
 | 9 |  | No respaldan reemplazar la búsqueda de texto por una base automática con un modelo pequeño | 13, §6 |
-| 10 | 135 | Un modelo pequeño, una corrida formal, tres repeticiones, 99 preguntas, corpus en inglés, juez no confiable en evidencia (0,438) ni en H4 | 13, §7 y §3 |
+| 10 | 146 | Un modelo pequeño, una corrida formal, tres repeticiones, 99 preguntas, corpus en inglés, juez no confiable en evidencia (0,438) ni en H4 | 13, §7 y §3 |
 | 10 |  | C2 se abstiene en 53 % a 72 % de las preguntas de E3 según el extractor | 21, §8; 18, §7 |
 | 10 |  | Líneas abiertas: cambios a OpenKOS, juez para H4, por qué más decisiones no dan mejores respuestas; priorización para AFG3 pendiente (issue #341) | 13, §8 punto 3; 21, §8; 22, §3; video #3, sección 8 (cambios a OpenKOS y juez para H4) |
 | 10 |  | C3 0,80 frente a C2 0,49 (lámina 24) | 13, «En una página» |
