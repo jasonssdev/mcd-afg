@@ -4,8 +4,8 @@
 |---|---|
 | **Documento** | 13 — Conclusiones del proyecto |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 1.2 |
-| **Fecha** | 2026-11-29 |
+| **Versión** | 1.3 |
+| **Fecha** | 2026-11-30 |
 | **Estado** | Vigente |
 
 ## Historial de versiones
@@ -15,6 +15,7 @@
 | 1.0 | 2026-11-07 | Versión inicial. Reúne en un solo lugar la respuesta a los cuatro objetivos específicos y a las hipótesis, el costo, lo que los resultados significan, sus límites y el trabajo futuro. | Los dos experimentos formales, las verificaciones humanas y el análisis final quedaron completos (issue #294, épica #288) y el [notebook 31](../../notebooks/31-jss-resultados-finales.ipynb) reúne las cifras; ningún documento contrastaba aún los resultados con los objetivos y las hipótesis. |
 | 1.1 | 2026-11-09 | La sección 5 identifica la máquina en que se midieron los tiempos (MacBook Pro de 16 pulgadas de 2024, Apple M4 Pro, 48 GB de memoria unificada, macOS 27), registrada también en `config/experiments.toml` (`[execution_hardware]`). Sin cambios de cifras. | Los tiempos de pared no se pueden interpretar ni reproducir sin conocer el equipo; la revisión del pre-informe 02 para lectura externa detectó la omisión. |
 | 1.2 | 2026-11-29 | Nota de remisión en la sección 8: la priorización de los pasos futuros para la AFG3, pedida por el profesor, es una propuesta pendiente del acuerdo del equipo (issue #341) y se registra en el avance 22. No cambia ninguna conclusión. | Retroalimentación del profesor sobre el preinforme 02; las respuestas viven en los avances 19 a 22. |
+| 1.3 | 2026-11-30 | Propuesta de precisiones para la presentación final. Se explicita que C3 incorpora decisiones y relaciones de referencia y se conecta la lectura del control con los análisis posteriores de los avances 18 a 21. | Facilitar una lectura conjunta de los resultados formales y de la extensión descriptiva, con el alcance del ADR 0013 y la incertidumbre de las comparaciones. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -27,10 +28,11 @@
 > [documento 12](12-jss-resultados-experimento-b.md) (OE3 y OE4). Las series son de
 > **evaluación**: se muestran identificadores, etiquetas y cifras agregadas, nunca texto de
 > respuestas, de decisiones ni de transcripciones ([ADR 0005](../decisions/0005-adr-development-evaluation-split.md)).
-> Cada cifra remite al [notebook 31](../../notebooks/31-jss-resultados-finales.ipynb) (sección
+> Cada cifra formal remite al [notebook 31](../../notebooks/31-jss-resultados-finales.ipynb) (sección
 > indicada entre paréntesis), que a su vez lee las salidas de los notebooks
 > [28](../../notebooks/28-jss-experimento-a.ipynb), [29](../../notebooks/29-jss-anotacion-f3-referencia.ipynb)
-> y [30](../../notebooks/30-jss-experimento-b.ipynb) y las tablas `reports/tables/final-*`.
+> y [30](../../notebooks/30-jss-experimento-b.ipynb) y las tablas `reports/tables/final-*`. La lectura posterior de la sección 4 remite a los
+> avances 18, 20 y 21 y a sus notebooks 33, 39 y 40.
 
 ## En una página
 
@@ -39,13 +41,14 @@
   las transcripciones, en lugar de buscar fragmentos del texto cada vez que alguien pregunta?
 - **Respuesta corta.** Con el modelo local pequeño que se usó, **todavía no**: la base construida
   automáticamente responde peor que buscar en el texto (corrección de **0,49 frente a 0,72** en el
-  total). Pero la misma base, con las decisiones corregidas por personas, llega a **0,80**. La
-  idea de la base de decisiones **funciona cuando las decisiones son buenas**; lo que falla es
-  obtenerlas automáticamente con un modelo pequeño.
+  total). Con las decisiones y relaciones de la referencia humana, C3 llega a **0,80**. El
+  control muestra el potencial de consultar esa referencia. La extensión posterior mejora la
+  extracción con cuatro modelos, pero ninguno demuestra superar a C1 en evolución
+  ([avance 18](18-jss-extension-modelos-de-pago.md), §7).
 - **Dónde se pierde el dato.** La máquina encuentra cerca de **3 de cada 10** decisiones de la
   referencia humana (recall 0,308). Cuando la base responde mal en preguntas de un hecho puntual,
-  la causa más frecuente es la extracción (**21 de 43** respuestas incorrectas, 48,8 %), no la
-  consulta.
+  la causa más frecuente es la extracción (**21 de 43** respuestas incorrectas, 48,8 %).
+  Recuperación y síntesis también contribuyen al fallo (sección 2.4).
 - **Hipótesis.** El criterio principal (D16) **no se respalda**, y la dirección es la contraria
   a la esperada. Dos hipótesis quedan no concluyentes (H2 y H3) y una no se puede evaluar con el
   juez automático (H4).
@@ -70,11 +73,13 @@ El proyecto compara dos formas de contestar preguntas sobre las reuniones
 | **C0** | Sin ayuda: el modelo contesta solo con lo que ya sabe. Es el punto de referencia. |
 | **C1** | Buscar en el texto: se recuperan los fragmentos más parecidos a la pregunta (la técnica usual llamada RAG). |
 | **C2** | La base automática: una base de decisiones construida por un modelo local a partir de las transcripciones. |
-| **C3** | La base con decisiones humanas: la misma base de C2, pero con las decisiones de la referencia hecha por personas. |
+| **C3** | La base de C2 con las decisiones y sus relaciones sustituidas por la referencia humana. |
 
-C2 y C3 comparten el código que consulta la base, así que **la única diferencia entre ambas son las
-decisiones**. Por eso la distancia entre C3 y C2 mide cuánto cuestan los errores de la extracción
-automática (notebook 31, sección 2.3).
+C2 y C3 comparten el código que consulta la base y su contenido no decisorio. La sustitución
+abarca **las decisiones y sus enlaces de relación**, escritos desde la referencia humana
+([ADR 0013](../decisions/0013-adr-composicion-de-la-base-c3.md), decisiones 2 a 4).
+La distancia entre C3 y C2 expresa el cambio observado al sustituir esa información
+(notebook 31, sección 2.3). «Costo de los errores» se refiere aquí a pérdida de corrección.
 
 ## 2. Qué se encontró en cada objetivo
 
@@ -146,11 +151,13 @@ compilado gane; el aporte es la medición, no el sistema».
 
 ## 4. Qué significa
 
-1. **La idea de la base de decisiones es viable cuando las decisiones son buenas.** C3 y C2 usan el
-   mismo código de consulta; al reemplazar las decisiones automáticas por las de la referencia, la
-   corrección en E3 pasa de 0,17 a 0,71 (una brecha de 0,54) y en el total de 0,49 a 0,80. El
-   código de consulta no es lo que limita a C2 (notebook 31, sección 7).
-2. **El cuello de botella es obtener esas decisiones automáticamente con un modelo local pequeño.**
+1. **C3 muestra el potencial de consultar información decisoria de referencia.** C3 y C2 usan el
+   mismo código de consulta. Al sustituir las decisiones y sus relaciones, la corrección en E3
+   pasa de 0,17 a 0,71 (una brecha de 0,54) y en el total de 0,49 a 0,80
+   (notebook 31, sección 7). Esta intervención combina la calidad de las decisiones y la de
+   sus enlaces. Las etapas de consulta también pueden limitar las respuestas obtenidas con
+   extractores más capaces, como sugiere la extensión descriptiva (avance 18, §7).
+2. **La extracción es una limitación importante de la configuración formal.**
    La extracción encuentra 0,308 de las decisiones (OE2) y es la etapa más frecuente del fallo de
    C2 (48,8 %, OE4). La causa no se puede atribuir a una sola cosa: el diseño de la extracción de
    OpenKOS y la capacidad del modelo local (qwen3:8b) están **confundidos** y el experimento no
@@ -163,6 +170,15 @@ compilado gane; el aporte es la medición, no el sistema».
    en el total) son un dato de contexto, no una conclusión.
 5. **El resultado negativo de D16 es un resultado.** En este dominio y con este modelo, un RAG
    convencional supera a la base compilada automáticamente en todos los estratos con respuesta.
+
+La lectura posterior reúne un matiz adicional. En los avances
+[18](18-jss-extension-modelos-de-pago.md) y [21](21-jss-brecha-del-extractor.md), el mejor
+recall llega a 0,71 y las medias de corrección de C2 en E3 van de 0,17 a 0,38, frente a
+0,43 de C1 en la misma infraestructura. Solo un extractor queda por debajo de C1 con
+certeza estadística y los demás intervalos incluyen el empate. Mejorar la extracción
+todavía fue insuficiente para demostrar una ventaja frente al RAG. La sensibilidad al
+chequeo de suficiencia conserva una lectura no concluyente por la verificación del juez
+([avance 20](20-jss-sensibilidad-suficiencia.md), §4).
 
 ## 5. Costos
 
@@ -245,7 +261,8 @@ este proyecto no probó ese diseño ni midió el esfuerzo humano que exigiría.
 
 | Contenido | Fuente |
 |---|---|
-| Todas las cifras de este documento | [`notebooks/31-jss-resultados-finales.ipynb`](../../notebooks/31-jss-resultados-finales.ipynb) |
+| Cifras de la corrida formal | [`notebooks/31-jss-resultados-finales.ipynb`](../../notebooks/31-jss-resultados-finales.ipynb) |
+| Lectura posterior al preinforme 02 | [Avances 18](18-jss-extension-modelos-de-pago.md), [20](20-jss-sensibilidad-suficiencia.md) y [21](21-jss-brecha-del-extractor.md), con respaldo en los notebooks 33, 39 y 40 |
 | Tablas y figuras finales | [`reports/tables/`](../../reports/tables/) (archivos `final-*`) |
 | OE1: referencia y confiabilidad | [documento 10](10-jss-confiabilidad-de-la-referencia.md), [`notebooks/29-jss-anotacion-f3-referencia.ipynb`](../../notebooks/29-jss-anotacion-f3-referencia.ipynb) |
 | OE2: Experimento A | [documento 11](11-jss-resultados-experimento-a.md), [`notebooks/28-jss-experimento-a.ipynb`](../../notebooks/28-jss-experimento-a.ipynb) |

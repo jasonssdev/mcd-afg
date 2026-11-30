@@ -4,8 +4,8 @@
 |---|---|
 | **Documento** | 20 — Sensibilidad al chequeo de suficiencia |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 2.0 |
-| **Fecha** | 2026-11-29 |
+| **Versión** | 2.1 |
+| **Fecha** | 2026-11-30 |
 | **Estado** | Vigente |
 
 ## Historial de versiones
@@ -16,6 +16,7 @@
 | 1.1 | 2026-11-29 | Se aclara la lectura del efecto de la infraestructura: la caída de C1 en E3 (0,431 frente a 0,542) deja de presentarse como un efecto y pasa a «no demostrada», porque su intervalo del 95 % llega a 0. No cambia ninguna cifra. | El intervalo de esa diferencia, [-0,24; 0,00], tiene el extremo superior exactamente en 0 una vez tratado el ruido numérico del borde (notebook 33, sección 8); la versión 1.0 la leía como un efecto de las condiciones. |
 | 1.2 | 2026-11-29 | Se enlaza el avance 22, que reúne la retroalimentación del preinforme 02. No cambia ninguna cifra. | Retroalimentación del profesor sobre el preinforme 02; las respuestas viven en los avances 19 a 22. |
 | 2.0 | 2026-11-30 | Los veredictos de la sección 3 pasan a **no concluyentes**: la verificación humana del juez (60 respuestas etiquetadas a ciegas, issue #358, PR #361) dio un acuerdo por debajo del umbral prerregistrado de kappa 0,70 (corrección 0,500; respaldo de la evidencia 0,353; respuestas desactualizadas 0,000). Ninguna cifra de la sección 3 cambia. | Aplicación de la regla del ADR 0027 (punto 6): si el juez no es confiable con estas respuestas, los veredictos se informan igual pero marcados como no concluyentes. Los desacuerdos no se adjudicaron; las etiquetas humanas se mantienen. |
+| 2.1 | 2026-11-30 | Se explicita desde el resumen que los cambios principales son estimaciones del juez sobre E1 a E3 y conservan una lectura no concluyente. | Facilitar su traslado al guion y al bloque ético con la misma cautela de la verificación humana. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -39,11 +40,13 @@
 - **Qué se hizo.** Se corrieron C2 y C3 con el chequeo activo («estricto») y apagado
   («relajado»), sobre la misma extracción, la misma infraestructura y las mismas 99 preguntas,
   con tres repeticiones cada una (notebook 40, sección 2).
-- **Resultado en C2.** Apagar el chequeo sube la proporción de respuestas correctas en 18,0
+- **Resultado en C2, no concluyente.** En las 74 preguntas de E1 a E3, según el juez,
+  apagar el chequeo sube la proporción de respuestas correctas en 18,0
   puntos (intervalo de +9,0 a +27,9), pero también sube en 34,7 puntos las respuestas sin
   respaldo (de +23,9 a +46,4). El veredicto de la regla fijada de antemano es: **cambia
   abstenciones por respuestas sin respaldo** (notebook 40, sección 3).
-- **Resultado en C3.** La corrección sube 6,3 puntos (de +1,4 a +12,6) y las respuestas sin
+- **Resultado en C3, no concluyente.** En el mismo conjunto y según el juez,
+  la corrección sube 6,3 puntos (de +1,4 a +12,6) y las respuestas sin
   respaldo suben 7,7 puntos (de 0,0 a +16,7). El veredicto es **mejora**, pero es
   **frágil**: el límite inferior de las respuestas sin respaldo cae exactamente en 0, que es
   el borde de la regla (notebook 40, sección 3).
@@ -94,6 +97,10 @@ de lectura con cuatro veredictos posibles:
   referencia en las mismas condiciones.
 
 ## 3. Resultados
+
+Las cifras de esta sección son estimaciones del juez automático. Sus veredictos tienen
+carácter **no concluyente** por la verificación humana de la sección 4. La comparación
+principal reúne 74 preguntas de E1 a E3, promediadas sobre tres repeticiones.
 
 ### 3.1 Resultado principal: apagado menos activo, en E1 a E3
 
@@ -196,9 +203,9 @@ umbral en corrección. Con las respuestas que el chequeo apagado desbloqueó, no
 
 ## 5. Qué significa y sus límites
 
-- **Para la tesis.** El chequeo de suficiencia no es neutro. Apagarlo en C2 sube la
-  corrección, pero a costa de cambiar abstenciones por respuestas sin respaldo; en C3 el
-  efecto es menor y su lectura es frágil. Ambas lecturas quedan **no concluyentes** por la
+- **Para la tesis.** Las estimaciones del juez sugieren un intercambio entre
+  abstención y respuestas sin respaldo al apagar el chequeo en C2. En C3 el efecto estimado
+  es menor y su lectura es frágil. Ambas lecturas quedan **no concluyentes** por la
   verificación humana del juez. Los resultados formales con el chequeo activo
   siguen siendo la medición de referencia.
 - **Límites.**

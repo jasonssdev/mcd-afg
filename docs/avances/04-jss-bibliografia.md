@@ -4,8 +4,8 @@
 |---|---|
 | **Documento** | 04 — Bibliografía |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 1.7 |
-| **Fecha** | 2026-11-02 |
+| **Versión** | 1.8 |
+| **Fecha** | 2026-11-30 |
 | **Estado** | Vigente |
 
 ## Historial de versiones
@@ -20,6 +20,7 @@
 | 1.5 | 2026-10-15 | Se actualiza la nota de ConsistencyGate al estado cerrado: el trabajo fue leído (2026-10-07) y no acota la afirmación de novedad (`propuesta.md` §9). Se corrigen las referencias de numeración a las secciones reales de este documento (1 a 7). Las entradas bibliográficas no cambian. | Auditoría de gobernanza del 2026-10-15: la nota seguía pidiendo una lectura ya hecha y citaba secciones 8.x que no existen en este documento. |
 | 1.6 | 2026-11-01 | La condición C3 se describe sin decir que la distancia entre C1 y C3 mide «el valor de la estructura»: con C1 como RAG convencional, esa distancia estima el valor del sistema compilado frente a un RAG convencional, y la de C3 a C2, el costo de construir la base con una máquina. Las referencias al documento 09 (el LLM-as-a-judge) pasan de §4 a §6.3, su numeración actual. Las entradas bibliográficas no cambian. | Decisión del 2026-11-01 ([ADR 0014](../decisions/0014-adr-c1-como-rag-convencional.md)) y renumeración del documento 09. |
 | 1.7 | 2026-11-02 | Se agrega la referencia de OpenKOS 0.7.0 como software (repositorio público, licencia Apache 2.0), en el grupo 7, y se aclara que lo desarrolló un integrante del equipo. Las demás entradas no cambian. | El pre-informe de AFG2 cita OpenKOS y no tenía una referencia verificable; la versión 0.7.0 es la fijada para las corridas. |
+| 1.8 | 2026-11-30 | Se precisa el alcance de C3 en el vínculo con GraphRAG. | Explicitar qué información sustituye el control y el carácter descriptivo de C3 frente a C1. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -404,9 +405,10 @@ condición C2 (documento 03, OE3).
 *Qué vacío aborda.* La evidencia disponible compara sistemas completos entre sí: si el sistema
 con índice responde mejor, no se sabe cuánto de la mejora viene de tener el índice y cuánto
 del modelo que lo construyó (documento 01, §2). El proyecto complementa ese trabajo con la
-condición C3, la misma base construida desde la anotación humana: la distancia entre C1 y C3
-estima el valor del sistema compilado frente a un RAG convencional, y la distancia entre C3 y C2
-mide el costo de construirla con una máquina que se equivoca. GraphRAG es además un preprint sin revisión por pares, por lo que
+condición C3. Ese control sustituye las decisiones y sus relaciones por la referencia humana,
+conservando el código de consulta y el resto de la base (ADR 0013). C3 frente a C1 es una
+comparación descriptiva del sistema compilado con referencia humana frente al RAG. C3 frente a
+C2 mide el cambio observado al sustituir conjuntamente esa información decisoria. GraphRAG es además un preprint sin revisión por pares, por lo que
 se lo usa como antecedente y no como evidencia concluyente.
 
 ### Detección de decisiones en AMI: Hsueh y Moore (2007a) y Fernández et al. (2008)
