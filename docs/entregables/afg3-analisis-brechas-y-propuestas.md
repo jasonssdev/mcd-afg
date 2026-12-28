@@ -2,7 +2,7 @@
 
 | Campo | Detalle |
 |---|---|
-| Versión | 1.0 |
+| Versión | 1.1 |
 | Fecha | 2026-12-28 |
 | Estado | Propuesta para revisión de Germán, Jason y Gustavo |
 | Antecedentes | PR #367, issue #341, avances 13, 22 y 23 |
@@ -23,7 +23,7 @@ El syllabus define cuatro resultados de aprendizaje: analizar los resultados y s
 | Evaluación entre equipos | 11/01/2027, 23:59 | 10% | Clase 1, calendario; syllabus |
 | Informe final | 01/02/2027, 23:59 | 45% | Clase 1, calendario; syllabus |
 
-El año se desprende del calendario de diciembre de 2026. Conviene confirmar los plazos en Coursera. La guía de semana 2 menciona un video de avance, mientras el calendario de la primera clase contempla reunión con tutor; podríamos confirmar si existe alguna actividad adicional pendiente. La participación de todos en el video es altamente deseable según la segunda clase; una ausencia justificada es admisible. El examen de grado es posterior al cierre del curso y su calendario se comunica separadamente.
+El año se desprende del calendario de diciembre de 2026. Conviene confirmar los plazos en Coursera. La guía de semana 2 menciona un video de avance, pero la primera clase aclara que no hay videos periódicos obligatorios para los tutores y que se deben coordinar reuniones de retroalimentación. La participación de todos en el video es altamente deseable según la segunda clase; una ausencia justificada es admisible. El examen de grado es posterior al cierre del curso y su calendario se comunica separadamente.
 
 ## 3. Presentación final: contraste con la rúbrica
 
@@ -139,7 +139,7 @@ Podríamos comenzar con trazas ya disponibles y una muestra acordada, manteniend
 
 ### 6.1. Cómo podríamos elegir
 
-Para cada alternativa, podríamos valorar: contribución a la pregunta principal, relación con la retroalimentación docente, disponibilidad de datos y trazas, confiabilidad de evaluación, esfuerzo de implementación/anotación, riesgo para la fecha del video y posibilidad de comunicar resultados antes del informe. Una opción razonable para conversar es consolidar A para el 4 de enero, evaluar B y C según viabilidad y dejar D como trabajo futuro salvo acuerdo distinto. No es una decisión tomada.
+Para cada alternativa, podríamos valorar: contribución a la pregunta principal, relación con la retroalimentación docente, disponibilidad de datos y trazas, confiabilidad de evaluación, esfuerzo de implementación/anotación, riesgo para la fecha del video y posibilidad de comunicar resultados antes del informe. Una opción para conversar es consolidar A y acordar antes del video si B, C o D son necesarios para el cierre experimental; las alternativas no indispensables podrían quedar como trabajo futuro. No es una decisión tomada.
 
 ## 7. Evaluación entre equipos — 11 de enero
 
@@ -193,55 +193,36 @@ Resumen e índice 2; introducción 1; problema y objetivos 2; estado del arte 4;
 | Integrar informe | Borrador autocontenido y matriz de rúbrica | Enero | Resultados acordados |
 | Revisión final | Citas, cifras, extensión, coherencia y entrega | Antes del 1 febrero | Borrador integrado |
 
-No se asignan responsables ni compromisos individuales. Podríamos definirlos juntos después de revisar el esfuerzo y disponibilidad. Si se permiten análisis posteriores al video, convendría documentar su fecha, alcance y diferencia respecto de lo presentado.
+No se asignan responsables ni compromisos individuales. Podríamos definirlos juntos después de revisar el esfuerzo y disponibilidad. La primera clase establece que el video debe presentar resultados finales y completos; cualquier análisis posterior no sustituye esa exigencia.
 
 ## 10. Consultas propuestas para la reunión con el ayudante
 
-Al revisar los requerimientos y nuestros avances, me surgieron algunas consultas que podríamos conversar hoy con el ayudante, especialmente de cara a la presentación del 4 de enero. Las dejo para que las revisemos juntos y podamos complementarlas o seleccionar las que nos parezcan más pertinentes.
+Me surgieron algunas consultas al revisar nuestros resultados y la retroalimentación anterior. Podríamos seleccionar entre nosotros las que nos parezcan más pertinentes y complementarlas con otras dudas. Las condiciones generales ya aclaradas en clases quedan recogidas en los lineamientos del PR #367.
 
 ### Presentación final — 4 de enero
 
-| ID | Consulta | Aspecto por aclarar |
+| ID | Consulta | Aspecto por revisar |
 |---|---|---|
-| C01 | ¿El video debe reflejar el cierre experimental definitivo o podemos incorporar análisis complementarios posteriormente en el informe? | Alcance experimental. |
-| C02 | A partir de los resultados disponibles, ¿qué aspectos considera que podríamos fortalecer antes de la presentación? | Prioridades. |
-| C03 | ¿Qué nivel de profundidad técnica se espera dentro de los 18 minutos? | Selección de contenidos. |
-| C04 | ¿Qué relevancia convendría dar a los análisis derivados de la retroalimentación del segundo preinforme? | Equilibrio entre resultados formales y complementarios. |
-| C05 | ¿Se requiere la participación oral de todos los integrantes? | Organización del video. |
-| C06 | ¿Habrá retroalimentación posterior a la presentación que podamos incorporar al informe? | Planificación de enero. |
+| C01 | Considerando los resultados formales y los análisis complementarios, ¿identifica algún aspecto de nuestra investigación que sería importante fortalecer antes de la presentación final? | Brechas relevantes. |
+| C02 | Dado que C2 no supera a C1 y C3 presenta resultados descriptivamente superiores, ¿qué aspectos podríamos destacar para comunicar adecuadamente nuestra contribución científica? | Comunicación de hallazgos. |
+| C03 | ¿Los análisis de sesgo por rol, sensibilidad de suficiencia y brecha del extractor responden adecuadamente a las observaciones del segundo preinforme? | Retroalimentación previa. |
 
 ### Alcance científico y metodológico
 
-| ID | Consulta | Aspecto por aclarar |
+| ID | Consulta | Aspecto por revisar |
 |---|---|---|
-| C07 | Considerando que C2 no supera a C1 en los resultados formales, ¿la evidencia disponible permite cerrar adecuadamente la investigación si explicitamos sus límites? | Suficiencia de la evidencia. |
-| C08 | ¿Los análisis complementarios responden suficientemente a las observaciones del segundo preinforme? | Retroalimentación previa. |
-| C09 | Dada la concordancia de la evaluación complementaria de suficiencia, ¿convendría adjudicar los desacuerdos o documentar la limitación? | Confiabilidad. |
-| C10 | ¿Sería pertinente profundizar en recuperación, suficiencia y síntesis para comprender la brecha entre C2 y C1? | Diagnóstico del sistema. |
-| C11 | ¿Podríamos mantener las hipótesis no concluyentes o no evaluables como tales y proponer líneas futuras? | Cierre de hipótesis. |
-| C12 | ¿Aportaría valor ampliar la doble anotación o sería suficiente explicitar su cobertura actual? | Referencia humana. |
-| C13 | ¿Sería pertinente un contraste adicional C3–C1 o mantener la comparación como descriptiva? | Alcance de la comparación. |
-| C14 | ¿Qué análisis adicionales aportarían mayor valor y cuáles podrían quedar como trabajo futuro? | Priorización. |
-
-### Evaluación entre equipos — 11 de enero
-
-| ID | Consulta | Aspecto por aclarar |
-|---|---|---|
-| C15 | ¿Se utilizará la rúbrica de presentación o un instrumento específico? | Criterios. |
-| C16 | ¿La evaluación se entrega individualmente o por equipo? | Modalidad. |
-| C17 | ¿Qué formato y profundidad se esperan para la retroalimentación? | Preparación. |
+| C04 | ¿Identifica alguna brecha metodológica que pueda comprometer la validez de nuestras conclusiones? | Riesgos científicos. |
+| C05 | Dada la concordancia de la evaluación complementaria de suficiencia, ¿convendría adjudicar los desacuerdos existentes o mantener los resultados como no concluyentes? | Confiabilidad. |
+| C06 | Dado que los extractores alternativos mejoran el recall sin demostrar ventaja de C2 sobre C1, ¿profundizar en recuperación, suficiencia y síntesis podría aportar evidencia relevante para explicar esta brecha? | Diagnóstico. |
+| C07 | Entre evaluar H4, ampliar la doble anotación y realizar un contraste adicional C3–C1, ¿identifica alguna alternativa especialmente relevante para el cierre? | Priorización. |
 
 ### Informe final — 1 de febrero
 
-| ID | Consulta | Aspecto por aclarar |
+| ID | Consulta | Aspecto por revisar |
 |---|---|---|
-| C18 | ¿Hay aspectos del segundo preinforme que convendría reformular especialmente al adaptarlo al informe final? | Estrategia de redacción. |
-| C19 | Dentro de las 30 páginas, ¿qué nivel de detalle metodológico y experimental se espera en el cuerpo principal? | Distribución del espacio. |
-| C20 | ¿Existe alguna restricción adicional para los anexos? | Evidencia complementaria. |
-| C21 | ¿Qué información debería quedar autocontenida en el informe y cuál podría respaldarse mediante enlaces a notebooks, protocolos y ADR? | Trazabilidad. |
-| C22 | ¿Cómo convendría integrar los experimentos posteriores al diseño original, distinguiéndolos de los resultados formales? | Comunicación científica. |
-| C23 | ¿Qué profundidad se espera en la discusión ética sobre sesgo por rol, confiabilidad y privacidad? | Alcance ético. |
-| C24 | ¿Podríamos recibir retroalimentación sobre un borrador antes de la entrega definitiva? | Revisión. |
+| C08 | A partir de la retroalimentación del segundo preinforme, ¿qué aspectos específicos de nuestra discusión científica podríamos desarrollar con mayor profundidad? | Discusión. |
+| C09 | Considerando los hallazgos sobre sesgo por rol, errores de extracción, confiabilidad y privacidad, ¿identifica algún alcance ético adicional pertinente para nuestro proyecto? | Ética aplicada. |
+| C10 | Considerando los resultados y limitaciones, ¿qué aspectos de la aplicabilidad en escenarios organizacionales reales podríamos profundizar? | Implicaciones prácticas. |
 
 ### Registro de orientaciones y acuerdos
 
@@ -253,7 +234,7 @@ También podríamos revisar entre nosotros el estado de la PPT, el guion y el bo
 
 ## 11. Fuentes y trazabilidad
 
-Material académico consultado (carpeta AFG 3): `Syllabus del Curso.docx`, `AFG_3__Clase_1.pdf`, `Clase sincrónica 1.docx`, `Clase sincrónica 2.docx`, `Guidelines semana 2.docx`, `Guidelines semana 3.docx`, `Guidelines semana 4.docx`, `Rubrica presentacion final AFG 3.pdf`, `Rubrica_AFG_III_ver_2.pdf`, `revision entre equipos.pdf`. Se resumen los criterios; no se reproducen ni se publican los archivos docentes. Las carpetas de semanas 5–8 de la copia revisada no contienen materiales; podrían existir actualizaciones en la plataforma.
+Material académico consultado (carpeta AFG 3): `Actividad final de graduación.docx`, `Syllabus del Curso.docx`, `AFG_3__Clase_1.pdf`, `Clase sincrónica 1.docx`, `Clase sincrónica 2.docx`, `Guidelines semana 2.docx`, `Guidelines semana 3.docx`, `Guidelines semana 4.docx`, `Rubrica presentacion final AFG 3.pdf`, `Rubrica_AFG_III_ver_2.pdf`, `revision entre equipos.pdf`. Las matrices de niveles y orientaciones académicas se detallan en el PR #367; son paráfrasis de los documentos oficiales, no una publicación de los archivos docentes. Las carpetas de semanas 5–8 de la copia revisada no contienen materiales; podrían existir actualizaciones en la plataforma.
 
 Antecedentes del proyecto:
 
