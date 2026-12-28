@@ -167,3 +167,7 @@ Este documento consolida los lineamientos académicos
 y propone listas de verificación para el equipo.
 No reemplaza las instrucciones oficiales del curso
 ni establece nuevas decisiones metodológicas.
+
+## Complemento de evaluación
+
+[Rubricas y orientaciones para las entregas](afg3-rubricas-y-orientaciones.md).
