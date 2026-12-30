@@ -1,11 +1,20 @@
 # AFG III — Análisis de brechas y propuestas para el cierre del proyecto
 
-| Campo | Detalle |
+| | |
 |---|---|
-| Versión | 1.1 |
-| Fecha | 2026-12-28 |
-| Estado | Propuesta para revisión de Germán, Jason y Gustavo |
-| Antecedentes | PR #367, issue #341, avances 13, 22 y 23 |
+| **Documento** | 26 — Análisis de brechas y propuestas para el cierre de AFG III |
+| **Autor** | Gustavo Martínez |
+| **Versión** | 1.1 |
+| **Fecha** | 2026-12-28 |
+| **Estado** | Propuesta para revisión de Germán, Jason y Gustavo |
+| **Base de trabajo** | Avances 13, 22, 23, 24 y 25; issue #341 |
+
+## Historial de versiones
+
+| Versión | Fecha | Cambio | Motivo |
+|---|---|---|---|
+| 1.0 | 2026-12-28 | Se contrastan las rúbricas de AFG III con la evidencia del proyecto y se proponen alternativas de cierre. | Preparar la conversación del equipo y la reunión con el ayudante. |
+| 1.1 | 2026-12-28 | Se precisan las consultas para el ayudante y las orientaciones para el cierre. | Acotar las consultas a lo no aclarado en clases. |
 
 ## 1. Propósito y alcance
 
@@ -197,32 +206,32 @@ No se asignan responsables ni compromisos individuales. Podríamos definirlos ju
 
 ## 10. Consultas propuestas para la reunión con el ayudante
 
-Me surgieron algunas consultas al revisar nuestros resultados y la retroalimentación anterior. Podríamos seleccionar entre nosotros las que nos parezcan más pertinentes y complementarlas con otras dudas. Las condiciones generales ya aclaradas en clases quedan recogidas en los lineamientos del PR #367.
+Me surgieron algunas consultas al revisar nuestros resultados y la retroalimentación anterior. Podríamos seleccionar entre nosotros las que nos parezcan más pertinentes y complementarlas con otras dudas. Las condiciones generales ya aclaradas en clases quedan recogidas en el [avance 24](24-gm-afg3-lineamientos-entregas.md).
 
 ### Presentación final — 4 de enero
 
 | ID | Consulta | Aspecto por revisar |
 |---|---|---|
-| C01 | Considerando los resultados formales y los análisis complementarios, ¿identifica algún aspecto de nuestra investigación que sería importante fortalecer antes de la presentación final? | Brechas relevantes. |
-| C02 | Dado que C2 no supera a C1 y C3 presenta resultados descriptivamente superiores, ¿qué aspectos podríamos destacar para comunicar adecuadamente nuestra contribución científica? | Comunicación de hallazgos. |
-| C03 | ¿Los análisis de sesgo por rol, sensibilidad de suficiencia y brecha del extractor responden adecuadamente a las observaciones del segundo preinforme? | Retroalimentación previa. |
+| P01 | Considerando los resultados formales y los análisis complementarios, ¿identifica algún aspecto de nuestra investigación que sería importante fortalecer antes de la presentación final? | Brechas relevantes. |
+| P02 | Dado que C2 no supera a C1 y C3 presenta resultados descriptivamente superiores, ¿qué aspectos podríamos destacar para comunicar adecuadamente nuestra contribución científica? | Comunicación de hallazgos. |
+| P03 | ¿Los análisis de sesgo por rol, sensibilidad de suficiencia y brecha del extractor responden adecuadamente a las observaciones del segundo preinforme? | Retroalimentación previa. |
 
 ### Alcance científico y metodológico
 
 | ID | Consulta | Aspecto por revisar |
 |---|---|---|
-| C04 | ¿Identifica alguna brecha metodológica que pueda comprometer la validez de nuestras conclusiones? | Riesgos científicos. |
-| C05 | Dada la concordancia de la evaluación complementaria de suficiencia, ¿convendría adjudicar los desacuerdos existentes o mantener los resultados como no concluyentes? | Confiabilidad. |
-| C06 | Dado que los extractores alternativos mejoran el recall sin demostrar ventaja de C2 sobre C1, ¿profundizar en recuperación, suficiencia y síntesis podría aportar evidencia relevante para explicar esta brecha? | Diagnóstico. |
-| C07 | Entre evaluar H4, ampliar la doble anotación y realizar un contraste adicional C3–C1, ¿identifica alguna alternativa especialmente relevante para el cierre? | Priorización. |
+| P04 | ¿Identifica alguna brecha metodológica que pueda comprometer la validez de nuestras conclusiones? | Riesgos científicos. |
+| P05 | Dada la concordancia de la evaluación complementaria de suficiencia, ¿convendría adjudicar los desacuerdos existentes o mantener los resultados como no concluyentes? | Confiabilidad. |
+| P06 | Dado que los extractores alternativos mejoran el recall sin demostrar ventaja de C2 sobre C1, ¿profundizar en recuperación, suficiencia y síntesis podría aportar evidencia relevante para explicar esta brecha? | Diagnóstico. |
+| P07 | Entre evaluar H4, ampliar la doble anotación y realizar un contraste adicional C3–C1, ¿identifica alguna alternativa especialmente relevante para el cierre? | Priorización. |
 
 ### Informe final — 1 de febrero
 
 | ID | Consulta | Aspecto por revisar |
 |---|---|---|
-| C08 | A partir de la retroalimentación del segundo preinforme, ¿qué aspectos específicos de nuestra discusión científica podríamos desarrollar con mayor profundidad? | Discusión. |
-| C09 | Considerando los hallazgos sobre sesgo por rol, errores de extracción, confiabilidad y privacidad, ¿identifica algún alcance ético adicional pertinente para nuestro proyecto? | Ética aplicada. |
-| C10 | Considerando los resultados y limitaciones, ¿qué aspectos de la aplicabilidad en escenarios organizacionales reales podríamos profundizar? | Implicaciones prácticas. |
+| P08 | A partir de la retroalimentación del segundo preinforme, ¿qué aspectos específicos de nuestra discusión científica podríamos desarrollar con mayor profundidad? | Discusión. |
+| P09 | Considerando los hallazgos sobre sesgo por rol, errores de extracción, confiabilidad y privacidad, ¿identifica algún alcance ético adicional pertinente para nuestro proyecto? | Ética aplicada. |
+| P10 | Considerando los resultados y limitaciones, ¿qué aspectos de la aplicabilidad en escenarios organizacionales reales podríamos profundizar? | Implicaciones prácticas. |
 
 ### Registro de orientaciones y acuerdos
 
@@ -234,12 +243,12 @@ También podríamos revisar entre nosotros el estado de la PPT, el guion y el bo
 
 ## 11. Fuentes y trazabilidad
 
-Material académico consultado (carpeta AFG 3): `Actividad final de graduación.docx`, `Syllabus del Curso.docx`, `AFG_3__Clase_1.pdf`, `Clase sincrónica 1.docx`, `Clase sincrónica 2.docx`, `Guidelines semana 2.docx`, `Guidelines semana 3.docx`, `Guidelines semana 4.docx`, `Rubrica presentacion final AFG 3.pdf`, `Rubrica_AFG_III_ver_2.pdf`, `revision entre equipos.pdf`. Las matrices de niveles y orientaciones académicas se detallan en el PR #367; son paráfrasis de los documentos oficiales, no una publicación de los archivos docentes. Las carpetas de semanas 5–8 de la copia revisada no contienen materiales; podrían existir actualizaciones en la plataforma.
+Material académico consultado (carpeta AFG 3): `Actividad final de graduación.docx`, `Syllabus del Curso.docx`, `AFG_3__Clase_1.pdf`, `Clase sincrónica 1.docx`, `Clase sincrónica 2.docx`, `Guidelines semana 2.docx`, `Guidelines semana 3.docx`, `Guidelines semana 4.docx`, `Rubrica presentacion final AFG 3.pdf`, `Rubrica_AFG_III_ver_2.pdf`, `revision entre equipos.pdf`. Las matrices de niveles y orientaciones académicas se detallan en el [avance 25](25-gm-afg3-rubricas-y-orientaciones.md); son paráfrasis de los documentos oficiales, no una publicación de los archivos docentes. Las carpetas de semanas 5–8 de la copia revisada no contienen materiales; podrían existir actualizaciones en la plataforma.
 
 Antecedentes del proyecto:
 
-- [Avance 01: problema](../avances/01-jss-problema.md), [02: datos](../avances/02-jss-fuente-de-datos.md), [03: objetivos](../avances/03-jss-objetivos.md), [04: bibliografía](../avances/04-jss-bibliografia.md), [05: ética](../avances/05-jss-aspectos-eticos.md).
-- [06: metodología](../avances/06-jss-metodologia.md), [07: exploración](../avances/07-jss-analisis-exploratorio.md), [08: métricas](../avances/08-jss-metricas-y-criterio-de-exito.md), [09: modelos](../avances/09-jss-modelos-y-justificacion.md).
-- [10: referencia](../avances/10-jss-confiabilidad-de-la-referencia.md), [11: experimento A](../avances/11-jss-resultados-experimento-a.md), [12: experimento B](../avances/12-jss-resultados-experimento-b.md), [13: conclusiones](../avances/13-jss-conclusiones.md).
-- [18: extensión](../avances/18-jss-extension-modelos-de-pago.md), [19: rol](../avances/19-jss-sesgo-por-rol.md), [20: suficiencia](../avances/20-jss-sensibilidad-suficiencia.md), [21: brecha](../avances/21-jss-brecha-del-extractor.md), [22: retroalimentación](../avances/22-jss-retroalimentacion-preinforme-02.md), [23: propuesta complementaria](../avances/23-gm-propuesta-presentacion-final.md).
-- [Notebook 31](../../notebooks/31-jss-resultados-finales.ipynb), [issue #341](https://github.com/jasonssdev/mcd-afg/issues/341), [PR #367](https://github.com/jasonssdev/mcd-afg/pull/367), [OpenKOS](https://github.com/jasonssdev/openkos).
+- [Avance 01: problema](01-jss-problema.md), [02: datos](02-jss-fuente-de-datos.md), [03: objetivos](03-jss-objetivos.md), [04: bibliografía](04-jss-bibliografia.md), [05: ética](05-jss-aspectos-eticos.md).
+- [06: metodología](06-jss-metodologia.md), [07: exploración](07-jss-analisis-exploratorio.md), [08: métricas](08-jss-metricas-y-criterio-de-exito.md), [09: modelos](09-jss-modelos-y-justificacion.md).
+- [10: referencia](10-jss-confiabilidad-de-la-referencia.md), [11: experimento A](11-jss-resultados-experimento-a.md), [12: experimento B](12-jss-resultados-experimento-b.md), [13: conclusiones](13-jss-conclusiones.md).
+- [18: extensión](18-jss-extension-modelos-de-pago.md), [19: rol](19-jss-sesgo-por-rol.md), [20: suficiencia](20-jss-sensibilidad-suficiencia.md), [21: brecha](21-jss-brecha-del-extractor.md), [22: retroalimentación](22-jss-retroalimentacion-preinforme-02.md), [23: propuesta complementaria](23-gm-propuesta-presentacion-final.md).
+- [Notebook 31](../../notebooks/31-jss-resultados-finales.ipynb), [issue #341](https://github.com/jasonssdev/mcd-afg/issues/341), [avance 24](24-gm-afg3-lineamientos-entregas.md), [avance 25](25-gm-afg3-rubricas-y-orientaciones.md), [OpenKOS](https://github.com/jasonssdev/openkos).
