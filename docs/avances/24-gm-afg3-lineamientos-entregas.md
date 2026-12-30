@@ -1,11 +1,19 @@
 # AFG III — Lineamientos para las entregas finales
 
-Magíster en Ciencia de Datos
-Pontificia Universidad Católica de Chile
+| | |
+|---|---|
+| **Documento** | 24 — Lineamientos para las entregas finales de AFG III |
+| **Autor** | Gustavo Martínez |
+| **Versión** | 1.0 |
+| **Fecha** | 2026-12-28 |
+| **Estado** | Para revisión del equipo |
+| **Base de trabajo** | Syllabus, clases, guías semanales y rúbricas de AFG III |
 
-- Fecha de elaboración: 28 de diciembre de 2026.
-- Versión: 1.0.
-- Estado: Para revisión del equipo.
+## Historial de versiones
+
+| Versión | Fecha | Cambio | Motivo |
+|---|---|---|---|
+| 1.0 | 2026-12-28 | Se consolidan calendario, ponderaciones, criterios de evaluación, listas de verificación y aspectos pendientes de validación. | Coordinar al equipo para las entregas finales de AFG III. |
 
 ## 1. Propósito
 
@@ -124,17 +132,17 @@ del informe cuentan dentro de este límite.
 Los siguientes documentos constituyen antecedentes
 para preparar las entregas:
 
-- [Metodología](../avances/06-jss-metodologia.md).
-- [Métricas y criterio de éxito](../avances/08-jss-metricas-y-criterio-de-exito.md).
-- [Resultados del experimento A](../avances/11-jss-resultados-experimento-a.md).
-- [Resultados del experimento B](../avances/12-jss-resultados-experimento-b.md).
-- [Conclusiones](../avances/13-jss-conclusiones.md).
-- [Extensión con modelos de pago](../avances/18-jss-extension-modelos-de-pago.md).
-- [Sesgo por rol](../avances/19-jss-sesgo-por-rol.md).
-- [Sensibilidad al chequeo de suficiencia](../avances/20-jss-sensibilidad-suficiencia.md).
-- [Brecha del extractor](../avances/21-jss-brecha-del-extractor.md).
-- [Retroalimentación del preinforme 02](../avances/22-jss-retroalimentacion-preinforme-02.md).
-- [Propuesta complementaria](../avances/23-gm-propuesta-presentacion-final.md).
+- [Metodología](06-jss-metodologia.md).
+- [Métricas y criterio de éxito](08-jss-metricas-y-criterio-de-exito.md).
+- [Resultados del experimento A](11-jss-resultados-experimento-a.md).
+- [Resultados del experimento B](12-jss-resultados-experimento-b.md).
+- [Conclusiones](13-jss-conclusiones.md).
+- [Extensión con modelos de pago](18-jss-extension-modelos-de-pago.md).
+- [Sesgo por rol](19-jss-sesgo-por-rol.md).
+- [Sensibilidad al chequeo de suficiencia](20-jss-sensibilidad-suficiencia.md).
+- [Brecha del extractor](21-jss-brecha-del-extractor.md).
+- [Retroalimentación del preinforme 02](22-jss-retroalimentacion-preinforme-02.md).
+- [Propuesta complementaria](23-gm-propuesta-presentacion-final.md).
 
 Repositorio del sistema evaluado:
 https://github.com/jasonssdev/openkos
@@ -170,4 +178,4 @@ ni establece nuevas decisiones metodológicas.
 
 ## Complemento de evaluación
 
-[Rubricas y orientaciones para las entregas](afg3-rubricas-y-orientaciones.md).
+[Avance 25: rúbricas y orientaciones para las entregas](25-gm-afg3-rubricas-y-orientaciones.md).

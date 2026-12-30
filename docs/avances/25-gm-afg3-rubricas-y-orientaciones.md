@@ -1,6 +1,21 @@
 # AFG III — Rúbricas y orientaciones para las entregas
 
-Complemento de los lineamientos del PR #367 y del análisis del PR #368. Las matrices siguientes son paráfrasis de los 84 descriptores de los PDF oficiales, no una transcripción literal ni una rúbrica nueva. Para calificar prevalecen los originales disponibles en Coursera.
+| | |
+|---|---|
+| **Documento** | 25 — Rúbricas y orientaciones para las entregas de AFG III |
+| **Autor** | Gustavo Martínez |
+| **Versión** | 1.0 |
+| **Fecha** | 2026-12-28 |
+| **Estado** | Para revisión del equipo |
+| **Base de trabajo** | Rúbricas oficiales de presentación e informe final, clases 1 y 2, guías semanales |
+
+## Historial de versiones
+
+| Versión | Fecha | Cambio | Motivo |
+|---|---|---|---|
+| 1.0 | 2026-12-28 | Se parafrasean las matrices de las dos rúbricas oficiales y se reúnen las orientaciones confirmadas en clases. | Complementar los lineamientos con los criterios de evaluación detallados. |
+
+Complemento de los [lineamientos del avance 24](24-gm-afg3-lineamientos-entregas.md) y del [análisis de brechas del avance 26](26-gm-afg3-analisis-brechas-y-propuestas.md). Las matrices siguientes son paráfrasis de los 84 descriptores de los PDF oficiales, no una transcripción literal ni una rúbrica nueva. Para calificar prevalecen los originales disponibles en Coursera.
 
 ## Presentación final — 4 de enero, 45 %
 
