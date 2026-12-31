@@ -5,13 +5,13 @@
 | **Entrega** | Presentación final de AFG III (MDS 3070, Actividad Final de Graduación III), en video, con entrega el 2027-01-04 y evaluación entre equipos el 2027-01-11 |
 | **Fecha de envío** | Pendiente |
 | **Estado** | Para revisión del equipo |
-| **Versión** | 1.0 |
+| **Versión** | 1.1 |
 | **Fecha** | 2026-12-31 |
 | **Autores** | Jason Sepúlveda S. (jss), Germán Vega y Gustavo Martínez. Tutor: Jean Philipe Fuentes Bordagaray |
 | **Construido desde** | `docs/avances/informes/03-jss-informe-final.md` v1.1 (fuente de la narrativa, de las 8 figuras y de las 12 tablas) · avances `03-jss-objetivos.md` v6.0 · `08-jss-metricas-y-criterio-de-exito.md` v9.0 · `10-jss-confiabilidad-de-la-referencia.md` v2.0 · `11-jss-resultados-experimento-a.md` v1.1 · `12-jss-resultados-experimento-b.md` v1.2 · `13-jss-conclusiones.md` v3.0 · `18-jss-extension-modelos-de-pago.md` v2.3 · `19-jss-sesgo-por-rol.md` v1.1 · `20-jss-sensibilidad-suficiencia.md` v2.1 · `21-jss-brecha-del-extractor.md` v1.3 · `27-jss-estado-del-arte.md` v1.0 a `30-jss-trabajo-futuro.md` v1.0 · pauta y rúbrica de la presentación final (`docs/avances/24` a `26`) · guion de AFG II `08-jss-guion-video-afg2-semana8.md` v1.3 (formato y calibración) |
 | **Duración objetivo** | 16:00 (máximo del curso: 18:00; margen de 2:00 para pausas, transiciones y el ensayo) |
 | **Formato** | Tres presentadores en cinco bloques consecutivos, en este orden: Jason, Germán, Gustavo, Germán, Jason. El plan de láminas sirve de referencia para construir las diapositivas de apoyo, que se hacen fuera del repositorio |
-| **Extensión hablada** | 2.295 palabras, repartidas en 489 + 501 + 629 + 299 + 377. A 145 palabras por minuto, el mismo ritmo calibrado del guion de AFG II (`08-jss-guion-video-afg2-semana8.md`), son 15:50. Las pausas y la lectura de los gráficos quedan dentro de los 2:10 que restan al máximo de 18:00 |
+| **Extensión hablada** | 2.325 palabras, repartidas en 519 + 501 + 629 + 299 + 377. A 145 palabras por minuto, el mismo ritmo calibrado del guion de AFG II (`08-jss-guion-video-afg2-semana8.md`), son 16:02. Las pausas y la lectura de los gráficos quedan dentro de los 1:58 que restan al máximo de 18:00 |
 
 > **Por qué existe este documento.** El equipo docente evalúa solo el video, así que todo lo que pide la rúbrica tiene que verse y oírse en él. El guion sigue el arco del informe final v1.1: problema y motivación, objetivos e hipótesis, estado del arte y brecha, datos y partición, ciclo de vida y diseño de las condiciones C0 a C3, resultados formales y, aparte, las extensiones posteriores, discusión y aplicabilidad, ética, conclusiones uno a uno con los objetivos, y trabajo futuro. El resultado principal es negativo y se muestra como resultado. No se simplifica en exceso: las técnicas, las métricas y las reglas de decisión se nombran en voz o en pantalla (RAG, kappa de Cohen, IC 95 %, contraste preregistrado D16, precision, recall y F1 con el umbral τ, juez verificado por personas). Ninguna cifra se calcula aquí: todas salen del informe o de los avances. Se dicen solo agregados e identificadores, nunca texto de decisiones, transcripciones, preguntas ni respuestas ([ADR 0005](../decisions/0005-adr-development-evaluation-split.md)).
 
@@ -20,6 +20,7 @@
 | Versión | Fecha | Cambio | Motivo |
 |---|---|---|---|
 | 1.0 | 2026-12-31 | Versión inicial: guion de 16:00 de la presentación final de AFG III, con plan de láminas, reparto de tiempos por presentador, cobertura de la rúbrica y trazabilidad de las láminas al informe. | Presentación final de AFG III, con entrega el 2027-01-04. Las láminas se construyen después, desde este guion. |
+| 1.1 | 2026-12-31 | Se enuncia el objetivo general en la sección 2 y en la lámina 3, con el texto de la sección 2.2 del informe; el segmento pasa de 124 a 154 palabras y los tiempos acumulados se recalculan (total 16:02). | Revisión del equipo: el guion mencionaba el objetivo general sin decirlo, y la conclusión de la lámina 18 responde a él. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -33,12 +34,12 @@ Objetivo de la entrega: presentar el proyecto completo con resultados finales y 
 
 | Bloque | Persona | Láminas | Palabras | Tiempo previsto | Mensaje central |
 |---|---|---|---|---|---|
-| 1 | Jason | 1 a 4 | 489 | 0:00 – 3:22 (3:22) | Problema, objetivos, hipótesis y estado del arte |
-| 2 | Germán | 5 a 8 | 501 | 3:22 – 6:50 (3:27) | Datos, referencia humana, diseño C0–C3, modelos y métricas |
-| 3 | Gustavo | 9 a 14 | 629 | 6:50 – 11:10 (4:20) | Resultados formales y extensiones, con su incertidumbre |
-| 4 | Germán | 15 a 16 | 299 | 11:10 – 13:14 (2:04) | Discusión, limitaciones y aplicabilidad |
-| 5 | Jason | 17 a 19 | 377 | 13:14 – 15:50 (2:36) | Ética, conclusiones, trabajo futuro y cierre |
-| | | | **2295** | **0:00 – 15:50** | |
+| 1 | Jason | 1 a 4 | 519 | 0:00 – 3:35 (3:35) | Problema, objetivos, hipótesis y estado del arte |
+| 2 | Germán | 5 a 8 | 501 | 3:35 – 7:02 (3:27) | Datos, referencia humana, diseño C0–C3, modelos y métricas |
+| 3 | Gustavo | 9 a 14 | 629 | 7:02 – 11:22 (4:20) | Resultados formales y extensiones, con su incertidumbre |
+| 4 | Germán | 15 a 16 | 299 | 11:22 – 13:26 (2:04) | Discusión, limitaciones y aplicabilidad |
+| 5 | Jason | 17 a 19 | 377 | 13:26 – 16:02 (2:36) | Ética, conclusiones, trabajo futuro y cierre |
+| | | | **2325** | **0:00 – 16:02** | |
 
 | Persona | Palabras | Minutos |
 |---|---|---|
@@ -64,7 +65,7 @@ El conteo corresponde al texto hablado (sin las fichas de lámina ni los título
 
 ---
 
-## Bloque 1 — Jason (0:00 – 3:22)
+## Bloque 1 — Jason (0:00 – 3:35)
 
 ### Sección 1 — El problema y su relevancia (0:00 – 1:30)
 
@@ -80,17 +81,17 @@ Hola, soy **Jason**. Junto a Germán Vega y Gustavo Martínez presentamos el inf
 
 Las organizaciones deciden en reuniones, y casi todas se transcriben. Pero una transcripción conserva lo dicho, no lo decidido. Una decisión se reparte entre varios turnos de conversación y, cuando se revisa en una reunión posterior, el cambio no queda escrito en ninguna transcripción. Quien necesita saber qué se acordó, y qué quedó sin efecto, debe releer las series completas. Hay además un riesgo concreto: en nuestros datos, un resumen oficial contradice a su propia transcripción en una decisión de diseño. Quien consulta solo el resumen recibe una respuesta segura, bien redactada y falsa. Es un problema de ciencia de datos porque exige extraer información estructurada desde texto conversacional y medirla contra una referencia confiable.
 
-### Sección 2 — Objetivos e hipótesis (1:30 – 2:21)
+### Sección 2 — Objetivos e hipótesis (1:30 – 2:34)
 
-> **▶ Lámina 3 — se muestra al empezar este segmento (1:30 – 2:21; 124 palabras).**
+> **▶ Lámina 3 — se muestra al empezar este segmento (1:30 – 2:34; 154 palabras).**
 >
-> Título (conclusión): «Cuatro objetivos y una hipótesis principal, fijados antes de medir». Muestra la tabla 1 del informe (objetivos específicos, qué se mide y criterio) en versión compacta de cuatro filas OE1 a OE4, más una línea con H1 a H4. Pie: «Un resultado contrario al esperado es igualmente publicable».
+> Título (conclusión): «Un objetivo general, cuatro específicos y una hipótesis principal, fijados antes de medir». Muestra arriba el objetivo general en una línea (sección 2.2 del informe) y debajo la tabla 1 del informe (objetivos específicos, qué se mide y criterio) en versión compacta de cuatro filas OE1 a OE4, más una línea con H1 a H4. Pie: «Un resultado contrario al esperado es igualmente publicable».
 
-Fijamos antes de los resultados un objetivo general y cuatro específicos. OE1: construir una referencia humana de decisiones y relaciones, con confiabilidad medida mediante kappa de Cohen. OE2: medir cuánto de esa referencia encuentra la máquina, con precision, recall y F1. OE3: comparar la respuesta a preguntas de cuatro condiciones. OE4: atribuir cada error de la base automática a su etapa de origen. La hipótesis principal, H1, dice que la base compilada supera al RAG en preguntas de evolución de una decisión. H2 a H4 tratan de la brecha entre base humana y automática, de la dirección de las relaciones y de las respuestas desactualizadas. Declaramos además que un resultado contrario al esperado es igualmente publicable: el aporte es la medición, no el sistema.
+Antes de medir fijamos el objetivo general: diseñar, implementar y evaluar un método que extrae de las reuniones las decisiones y su evolución, con modelos locales, para cuantificar por separado tres cosas: cuánto aporta la base compilada frente a un RAG, cuánto cuestan los errores de su extracción y en qué condiciones el resultado neto supera al RAG. Se concreta en cuatro objetivos específicos. OE1: una referencia humana, con confiabilidad medida mediante kappa de Cohen. OE2: cuánto de esa referencia encuentra la máquina, con precision, recall y F1. OE3: comparar cuatro condiciones al responder preguntas. OE4: atribuir cada error a su etapa de origen. La hipótesis principal, H1, dice que la base compilada supera al RAG en preguntas de evolución. H2 a H4 tratan de la brecha entre base humana y automática, de la dirección de las relaciones y de las respuestas desactualizadas. Un resultado contrario es igualmente publicable: el aporte es la medición.
 
-### Sección 3 — Estado del arte y brecha (2:21 – 3:22)
+### Sección 3 — Estado del arte y brecha (2:34 – 3:35)
 
-> **▶ Lámina 4 — se muestra al empezar este segmento (2:21 – 3:22; 148 palabras).**
+> **▶ Lámina 4 — se muestra al empezar este segmento (2:34 – 3:35; 148 palabras).**
 >
 > Título (conclusión): «Cada pieza tiene antecedentes; falta la medición controlada». Muestra la tabla 2 del informe (comparación de enfoques) abreviada a cuatro filas: detección de decisiones en AMI, RAG, índices estructurados (GraphRAG, LightRAG) y «LLM Wiki» y OKF, con las columnas «qué deja abierto» y «relación con este trabajo». Pie: «AMI: 288 decisiones, 0 enlaces».
 
@@ -98,31 +99,31 @@ En detección de decisiones sobre AMI, Hsueh y Moore y Fernández y colegas mues
 
 ---
 
-## Bloque 2 — Germán (3:22 – 6:50)
+## Bloque 2 — Germán (3:35 – 7:02)
 
-### Sección 4 — Datos, partición y referencia humana (3:22 – 5:03)
+### Sección 4 — Datos, partición y referencia humana (3:35 – 5:15)
 
-> **▶ Lámina 5 — se muestra al empezar este segmento (3:22 – 4:11; 117 palabras).**
+> **▶ Lámina 5 — se muestra al empezar este segmento (3:35 – 4:23; 117 palabras).**
 >
 > Título (conclusión): «14 series, una referencia humana y una partición fijada antes de evaluar». Muestra la figura 1 del informe (`informe-ciclo-de-vida.png`, ciclo de vida del estudio) y, a su lado, la tabla 3 (partición: 3 series de desarrollo y 11 de evaluación). Pie: «AMI · CC BY 4.0 · solo se publican identificadores y cifras agregadas».
 
 Gracias, Jason. Soy **Germán**. Los datos son el corpus público AMI, con licencia CC BY 4.0 verificada en la página oficial y participantes anonimizados. La unidad de análisis es la serie: cuatro personas con roles asignados que diseñan un control remoto en cuatro reuniones consecutivas. Seleccionamos 14 series, 56 reuniones, y tras el etiquetado humano la referencia tiene 358 decisiones y 46 relaciones. La partición no es de entrenamiento y prueba, porque no se entrena nada: 3 series de desarrollo, con 80 decisiones, donde se ajusta y se congela la configuración, y 11 de evaluación, con 278 decisiones, donde se reporta. Por el ADR 0005, de la evaluación solo se publican identificadores y cifras agregadas, nunca texto.
 
-> **▶ Lámina 6 — se muestra al empezar este segmento (4:11 – 5:03; 126 palabras).**
+> **▶ Lámina 6 — se muestra al empezar este segmento (4:23 – 5:15; 126 palabras).**
 >
 > Título (conclusión): «El jefe de proyecto respalda casi la mitad de las decisiones». Muestra la figura 2 del informe (`eda-decisiones-por-rol.png`): porcentaje de actos de diálogo que respaldan decisiones, por rol, y porcentaje atribuido al PM en cada sitio. Texto: «77 variables · 3 con celdas vacías · sin imputación».
 
 Antes de modelar revisamos la calidad de los datos. Solo tres de 77 variables tienen celdas vacías y no imputamos nada: estimar la evidencia de una decisión fabricaría un respaldo inexistente. Una serie completa ocupa entre 1,6 y 2,8 veces la ventana de contexto del generador, así que hay que recuperar contexto. La figura 2 muestra un sesgo de la fuente: el jefe de proyecto respalda el 47,0 % de los actos, casi el doble de un reparto uniforme. Por eso medimos después la amplificación por rol. La referencia la construyen personas, nunca un modelo, con etiqueta cerrada y evidencia obligatoria. Un filtro léxico redujo 3.071 pares a 92 para anotar, con un recall estimado de 0,407, y por eso declaramos incompleta la referencia de relaciones.
 
-### Sección 5 — Diseño: condiciones, modelos y métricas (5:03 – 6:50)
+### Sección 5 — Diseño: condiciones, modelos y métricas (5:15 – 7:02)
 
-> **▶ Lámina 7 — se muestra al empezar este segmento (5:03 – 5:55; 125 palabras).**
+> **▶ Lámina 7 — se muestra al empezar este segmento (5:15 – 6:07; 125 palabras).**
 >
 > Título (conclusión): «Cuatro condiciones con el mismo generador: C3 aísla el contenido de la base». Muestra la tabla 4 del informe (condiciones C0 a C3), con los colores fijos: C0 gris, C1 azul, C2 naranja, C3 verde. Pie: «El mismo generador y las mismas preguntas en las cuatro condiciones».
 
 El proyecto no entrena ningún modelo: evalúa el procedimiento completo con que cada condición responde. C0 responde sin contexto y es el piso. C1 es el RAG, la línea base: recupera hasta cinco fragmentos de la transcripción con búsqueda híbrida, ajustada en desarrollo sobre 32 configuraciones. C2 es la propuesta: la base compilada por la máquina con OpenKOS, que verifica si el contexto alcanza antes de responder. C3 es un control: aplica la misma consulta de C2 a una copia de su base en que las decisiones y sus enlaces son los de la referencia humana. Comparar C1 con C2 es comparar sistemas completos; comparar C2 con C3 mide el efecto conjunto de las decisiones y los enlaces. C3 es un control, no un techo.
 
-> **▶ Lámina 8 — se muestra al empezar este segmento (5:55 – 6:50; 133 palabras).**
+> **▶ Lámina 8 — se muestra al empezar este segmento (6:07 – 7:02; 133 palabras).**
 >
 > Título (conclusión): «Métricas y regla de decisión, fijadas antes de correr». Muestra la tabla 5 del informe (modelos por rol) en cinco filas, y una columna con las métricas: precision, recall y F1 con τ; corrección por estrato; kappa de Cohen. Recuadro D16: «C2 − C1 en evolución, IC 95 % por *bootstrap* entero sobre 0».
 
@@ -130,43 +131,43 @@ Los modelos corren localmente con Ollama. Qwen3 8B genera las respuestas y extra
 
 ---
 
-## Bloque 3 — Gustavo (6:50 – 11:10)
+## Bloque 3 — Gustavo (7:02 – 11:22)
 
-### Sección 6 — Resultados formales (6:50 – 10:24)
+### Sección 6 — Resultados formales (7:02 – 10:36)
 
-> **▶ Lámina 9 — se muestra al empezar este segmento (6:50 – 7:32; 103 palabras).**
+> **▶ Lámina 9 — se muestra al empezar este segmento (7:02 – 7:45; 103 palabras).**
 >
 > Título (conclusión): «La referencia es sólida donde se midió: kappa 0,783 en existencia, 0,554 en tipo». Muestra la figura 3 del informe (`informe-acuerdo-oe1.png`): kappa de Cohen y acuerdo simple por pregunta de anotación (existencia, tipo y dirección). Pie: «7 de 11 series de evaluación con un solo anotador».
 
 Gracias, Germán. Soy **Gustavo**. Empiezo por OE1. En las 4 series de evaluación con doble anotación, el kappa de Cohen fue 0,783 para la existencia de un enlace, sobre 37 pares, y 0,554 para su tipo, sobre 18 pares: acuerdo sustancial y moderado en la escala de Landis y Koch. La dirección no tiene kappa, porque ambas personas marcaron siempre la misma. La dificultad humana está en la frontera entre tipos, no en detectar el vínculo. Por eso la referencia es sólida en lo que se midió. Un límite que declaramos: 7 de las 11 series de evaluación las anotó una sola persona.
 
-> **▶ Lámina 10 — se muestra al empezar este segmento (7:32 – 8:21; 117 palabras).**
+> **▶ Lámina 10 — se muestra al empezar este segmento (7:45 – 8:33; 117 palabras).**
 >
 > Título (conclusión): «La extracción encuentra 3 de cada 10 decisiones». Muestra la tabla 6 del informe (precision, recall y F1 según el umbral τ, con IC 95 %), con la fila de τ = 0,70 destacada. Texto: «Relaciones: 11 de 111 de punta a punta · 11 de 24 con ambos extremos». Pie: «Concordancia de la regla de alineación: 0,825 (criterio 0,80)».
 
 En OE2, con tau de 0,70 sobre 33 corridas completas, la máquina encuentra 0,308 de las decisiones de la referencia, con precision de 0,149 y F1 de 0,201, con intervalo de 95 % de 0,161 a 0,240. Supera el piso del azar, un control nulo que cubre el 13,8 %, y es estable entre repeticiones. Con tau de 0,75 y 0,80, el F1 baja a 0,134 y 0,068. La precision baja no significa que la máquina invente: puede ser una decisión real que las personas no registraron. En relaciones, un enlace solo puede hallarse si se hallaron sus dos decisiones: de punta a punta son 11 de 111 ocasiones, y 11 de 24 cuando ambas estaban disponibles.
 
-> **▶ Lámina 11 — se muestra al empezar este segmento (8:21 – 9:00; 96 palabras).**
+> **▶ Lámina 11 — se muestra al empezar este segmento (8:33 – 9:13; 96 palabras).**
 >
 > Título (conclusión): «La búsqueda de texto responde mejor que la base automática». Muestra la tabla 7 del informe (corrección por condición y estrato, con n por estrato) y, debajo, la figura 4 (`informe-correccion-por-estrato.png`) con intervalos de 95 %. Pie: «En el estrato sin respuesta, lo correcto es abstenerse».
 
 En OE3 respondimos 99 preguntas en cuatro estratos: hecho puntual, estado vigente, evolución y sin respuesta, cada una con tres repeticiones. La corrección total fue 0,16 en C0, 0,72 en C1, 0,49 en C2 y 0,80 en C3. En evolución, C1 acierta 0,54 y C2, 0,17. En el estrato sin respuesta lo correcto es abstenerse, así que ese 1,00 de C2 y C3 no mide capacidad de responder. Parte de la brecha de C2 es abstención: se abstiene en 36 %, 51 % y 71 % de sus respuestas en hechos puntuales, estado vigente y evolución.
 
-> **▶ Lámina 12 — se muestra al empezar este segmento (9:00 – 9:48; 114 palabras).**
+> **▶ Lámina 12 — se muestra al empezar este segmento (9:13 – 10:00; 114 palabras).**
 >
 > Título (conclusión): «El criterio principal no se respalda, y con dirección contraria». Muestra la figura 5 del informe (`informe-diferencias-pareadas.png`): diferencias pareadas C2 − C1 y C3 − C2 por estrato, con el rombo del contraste D16. A la derecha, la tabla 8 (veredicto de cada hipótesis) abreviada. Texto: «D16: −0,38 [−0,61; −0,14]».
 
 El contraste preregistrado, D16, da una diferencia de menos 0,38, con intervalo de 95 % de menos 0,61 a menos 0,14: queda entero bajo cero. La dirección es contraria a la esperada, y H1 no se respalda para C2. Ocurre lo mismo en hechos puntuales, con menos 0,29, y en el total, con menos 0,23. H2 es no concluyente, con una diferencia de 0,25 e intervalo de menos 0,04 a 0,54. H3 también: 0 de 11 enlaces con la dirección equivocada y 5 con el tipo equivocado. Y H4 no es evaluable, porque ni el juez ni las personas marcaron una respuesta desactualizada en 42 ítems. Reportamos este resultado como negativo, no como inconcluso.
 
-> **▶ Lámina 13 — se muestra al empezar este segmento (9:48 – 10:24; 87 palabras).**
+> **▶ Lámina 13 — se muestra al empezar este segmento (10:00 – 10:36; 87 palabras).**
 >
 > Título (conclusión): «Casi la mitad de los errores nace al extraer, y consultar la base es más lento». Muestra la figura 6 del informe (`informe-causas-error.png`): etapa de origen de las 43 respuestas incorrectas de C2 en hechos puntuales. Texto: «Tiempo por consulta · C1 5,7 s · C2 15,3 s». Pie: «Equipo con chip Apple M4 Pro, 48 GB».
 
 En OE4, de 43 respuestas incorrectas de C2 en hechos puntuales, 21 se atribuyen a la extracción, 11 a la recuperación y 11 a la síntesis: el dato se pierde sobre todo al extraer, pero no solo allí. En costo, una consulta a C2 tarda 15,3 segundos frente a 5,7 de C1, unas 2,7 veces, y compilar la base de una repetición llevó 3,9 horas. El diseño suponía que la inversión se recuperaría con las consultas. No ocurrió: el punto de equilibrio no existe en este montaje.
 
-### Sección 7 — Extensiones posteriores (10:24 – 11:10)
+### Sección 7 — Extensiones posteriores (10:36 – 11:22)
 
-> **▶ Lámina 14 — se muestra al empezar este segmento (10:24 – 11:10; 112 palabras).**
+> **▶ Lámina 14 — se muestra al empezar este segmento (10:36 – 11:22; 112 palabras).**
 >
 > Título (conclusión): «Extractores de pago mejoran el recall, pero no demuestran ventaja de la base». Muestra la tabla 9 del informe (extracción con seis modelos de pago, resumida a recall, F1 y veredicto) y la figura 7 (`informe-recall-necesario.png`): recall de cada extractor frente al recall necesario. Pie: «Extensión descriptiva: se hizo con series ya conocidas y no cambia ningún veredicto».
 
@@ -174,17 +175,17 @@ Después de conocer estas cifras hicimos extensiones descriptivas, que no cambia
 
 ---
 
-## Bloque 4 — Germán (11:10 – 13:14)
+## Bloque 4 — Germán (11:22 – 13:26)
 
-### Sección 8 — Discusión y aplicabilidad (11:10 – 13:14)
+### Sección 8 — Discusión y aplicabilidad (11:22 – 13:26)
 
-> **▶ Lámina 15 — se muestra al empezar este segmento (11:10 – 12:12; 151 palabras).**
+> **▶ Lámina 15 — se muestra al empezar este segmento (11:22 – 12:25; 151 palabras).**
 >
 > Título (conclusión): «El eslabón débil es la extracción, aunque no el único». Muestra la tabla 12 del informe (lectura conjunta del montaje formal y de las extensiones) y, a la derecha, la tabla 11 (efecto de apagar el chequeo de suficiencia, E1 a E3). Pie: «Veredictos no concluyentes: kappa del juez 0,500 en corrección (umbral 0,70)».
 
 Gracias, Gustavo. Vuelvo yo, **Germán**, con la discusión. El eslabón débil es la extracción, aunque no el único: más de la mitad de los fallos nace en otras etapas, y el diseño de la extracción y la capacidad del modelo local están confundidos. El control C3 muestra que, con buenas decisiones, la corrección en evolución pasa de 0,17 a 0,71: el problema está en el contenido de la base y no en la consulta. Pero C3 no es un techo, y su comparación con C1 no se preregistró. Además, C2 se abstiene entre 53 % y 72 % en evolución, un indicio de que las etapas de consulta también limitan. En el chequeo de suficiencia, apagarlo sube la corrección de C2 en 18,0 puntos y las respuestas sin respaldo en 34,7. El kappa del juez frente a personas fue 0,500, bajo el umbral de 0,70, y el veredicto es no concluyente.
 
-> **▶ Lámina 16 — se muestra al empezar este segmento (12:12 – 13:14; 148 palabras).**
+> **▶ Lámina 16 — se muestra al empezar este segmento (12:25 – 13:26; 148 palabras).**
 >
 > Título (conclusión): «Los resultados no respaldan reemplazar la búsqueda de texto; sí fijan condiciones». Lista de cuatro limitaciones a la izquierda y seis condiciones de aplicabilidad a la derecha, según las secciones 6.4 y 6.5 del informe (sin figura ni tabla). Pie: «Condiciones derivadas, no probadas en este estudio».
 
@@ -192,27 +193,27 @@ Las limitaciones son claras. El juez es más estricto con C0 y no es confiable p
 
 ---
 
-## Bloque 5 — Jason (13:14 – 15:50)
+## Bloque 5 — Jason (13:26 – 16:02)
 
-### Sección 9 — Alcances éticos (13:14 – 14:14)
+### Sección 9 — Alcances éticos (13:26 – 14:26)
 
-> **▶ Lámina 17 — se muestra al empezar este segmento (13:14 – 14:14; 146 palabras).**
+> **▶ Lámina 17 — se muestra al empezar este segmento (13:26 – 14:26; 146 palabras).**
 >
 > Título (conclusión): «La extracción pierde una proporción mayor de decisiones del diseñador de interfaz». Muestra la figura 8 del informe (`informe-sesgo-por-rol.png`): índice de amplificación por rol con su IC 95 %, con la referencia en 1. Texto de apoyo: PM 46,3 % → 53,9 % (1,16); UI 15,1 % → 6,5 % (0,43). Pie: «NIST AI RMF 1.0 · publicación solo agregada».
 
 Gracias, Germán. Vuelvo yo con los alcances éticos, que tratamos en tres dilemas. Primero, quién desaparece del registro. La amplificación por rol divide la proporción de un rol entre lo recuperado por su proporción en la referencia; con 1, el sistema refleja la fuente. El jefe de proyecto pasa de 46,3 % a 53,9 %, un índice de 1,16, con intervalo de 1,02 a 1,30: moderado y frágil. El diseñador de interfaz pasa de 15,1 % a 6,5 %, un índice de 0,43, de 0,23 a 0,66: la lectura más firme. Segundo, errores persistentes: una base se escribe una vez y se lee muchas, por eso exigimos evidencia por decisión y contamos como falla una respuesta sin fuente. Tercero, confidencialidad: la ejecución local es un requisito, y enviar transcripciones a terceros solo fue aceptable porque el corpus es público. Seguimos el marco de riesgos del NIST.
 
-### Sección 10 — Conclusiones (14:14 – 15:13)
+### Sección 10 — Conclusiones (14:26 – 15:25)
 
-> **▶ Lámina 18 — se muestra al empezar este segmento (14:14 – 15:13; 142 palabras).**
+> **▶ Lámina 18 — se muestra al empezar este segmento (14:26 – 15:25; 142 palabras).**
 >
 > Título (conclusión): «Conclusiones, una por objetivo». Muestra una tabla de cinco filas (objetivo general y OE1 a OE4) con la cifra clave de cada conclusión, tomada de la sección 7 del informe; sin figura nueva. Pie: «H1 no respaldada · H2 y H3 no concluyentes · H4 no evaluable».
 
 Concluimos objetivo por objetivo. Objetivo general: con el modelo local pequeño usado, compilar las decisiones todavía no conviene frente a buscar en el texto, 0,49 frente a 0,72. OE1: una referencia de 14 series, 358 decisiones y 46 relaciones, con kappa de 0,783 y 0,554. OE2: la extracción encuentra 0,308 de las decisiones, con precision de 0,149. OE3: C1 supera a C2 en todos los estratos con respuesta, y la base con decisiones humanas llega a 0,80, lectura descriptiva. OE4: 21 de 43 errores nacen al extraer. H1 no se respalda, H2 y H3 son no concluyentes y H4 no es evaluable. La contribución es una referencia con enlaces tipados entre reuniones, un diseño que separa el valor de la estructura del costo de construirla, una atribución del error por etapa y la medición del punto de equilibrio, que aquí no existe.
 
-### Sección 11 — Trabajo futuro y cierre (15:13 – 15:50)
+### Sección 11 — Trabajo futuro y cierre (15:25 – 16:02)
 
-> **▶ Lámina 19 — se muestra al empezar este segmento (15:13 – 15:50; 89 palabras).**
+> **▶ Lámina 19 — se muestra al empezar este segmento (15:25 – 16:02; 89 palabras).**
 >
 > Título (conclusión): «Próximos pasos y respuesta a la pregunta inicial». Muestra la lista de trabajo futuro en cuatro casillas numeradas, según la sección 9 del informe (sin figura ni tabla), y la pregunta de la lámina 1 con la respuesta. Pie: repositorio https://github.com/jasonssdev/mcd-afg.
 
@@ -253,23 +254,23 @@ Esta tabla guía la construcción de la presentación y sus notas. Una idea por 
 |---|---|---|---|---|---|---|
 | 1 | Compilar o recuperar (título del proyecto) | Texto: título, nombres y pregunta | Jason | 0:00 – 0:42 | 102 | Portada; resumen |
 | 2 | Una decisión no está en un solo lugar, y su cambio no queda escrito | Diagrama de apoyo, sin cifras | Jason | 0:42 – 1:30 | 115 | §1 (introducción) |
-| 3 | Cuatro objetivos y una hipótesis principal, fijados antes de medir | Tabla 1 (4 filas) e hipótesis | Jason | 1:30 – 2:21 | 124 | §2.2 y §2.3, tabla 1 |
-| 4 | Cada pieza tiene antecedentes; falta la medición controlada | Tabla 2 abreviada | Jason | 2:21 – 3:22 | 148 | §3.1 a §3.8, tabla 2 |
-| 5 | 14 series, una referencia humana y una partición fijada antes de evaluar | Figura 1 y tabla 3 | Germán | 3:22 – 4:11 | 117 | §4.1, figura 1, tabla 3 |
-| 6 | El jefe de proyecto respalda casi la mitad de las decisiones | Figura 2 | Germán | 4:11 – 5:03 | 126 | §4.2, §4.3, figura 2 |
-| 7 | Cuatro condiciones con el mismo generador: C3 aísla el contenido de la base | Tabla 4 | Germán | 5:03 – 5:55 | 125 | §4.4, tabla 4 |
-| 8 | Métricas y regla de decisión, fijadas antes de correr | Tabla 5 y recuadro D16 | Germán | 5:55 – 6:50 | 133 | §4.4 tabla 5, §4.5, §4.6 |
-| 9 | La referencia es sólida donde se midió: kappa 0,783 en existencia, 0,554 en tipo | Figura 3 | Gustavo | 6:50 – 7:32 | 103 | §5.2, figura 3 |
-| 10 | La extracción encuentra 3 de cada 10 decisiones | Tabla 6 | Gustavo | 7:32 – 8:21 | 117 | §5.3, tabla 6 |
-| 11 | La búsqueda de texto responde mejor que la base automática | Tabla 7 y figura 4 | Gustavo | 8:21 – 9:00 | 96 | §5.4, tabla 7, figura 4 |
-| 12 | El criterio principal no se respalda, y con dirección contraria | Figura 5 y tabla 8 | Gustavo | 9:00 – 9:48 | 114 | §5.4 y §5.7, figura 5, tabla 8 |
-| 13 | Casi la mitad de los errores nace al extraer, y consultar la base es más lento | Figura 6 | Gustavo | 9:48 – 10:24 | 87 | §5.5, §5.6, figura 6 |
-| 14 | Extractores de pago mejoran el recall, pero no demuestran ventaja de la base | Tabla 9 y figura 7 | Gustavo | 10:24 – 11:10 | 112 | §5.8, tablas 9 y 10, figura 7 |
-| 15 | El eslabón débil es la extracción, aunque no el único | Tablas 12 y 11 | Germán | 11:10 – 12:12 | 151 | §5.8 tabla 11, §6.1, §6.2, tabla 12 |
-| 16 | Los resultados no respaldan reemplazar la búsqueda de texto; sí fijan condiciones | Limitaciones y condiciones (§6.4 y §6.5) | Germán | 12:12 – 13:14 | 148 | §6.4, §6.5 |
-| 17 | La extracción pierde una proporción mayor de decisiones del diseñador de interfaz | Figura 8 | Jason | 13:14 – 14:14 | 146 | §5.8 y §8, figura 8 |
-| 18 | Conclusiones, una por objetivo | Tabla de conclusiones (§7) | Jason | 14:14 – 15:13 | 142 | §7 |
-| 19 | Próximos pasos y respuesta a la pregunta inicial | Trabajo futuro (§9) y pregunta inicial | Jason | 15:13 – 15:50 | 89 | §9 |
+| 3 | Un objetivo general, cuatro específicos y una hipótesis principal, fijados antes de medir | Objetivo general, tabla 1 (4 filas) e hipótesis | Jason | 1:30 – 2:34 | 154 | §2.2 y §2.3, tabla 1 |
+| 4 | Cada pieza tiene antecedentes; falta la medición controlada | Tabla 2 abreviada | Jason | 2:34 – 3:35 | 148 | §3.1 a §3.8, tabla 2 |
+| 5 | 14 series, una referencia humana y una partición fijada antes de evaluar | Figura 1 y tabla 3 | Germán | 3:35 – 4:23 | 117 | §4.1, figura 1, tabla 3 |
+| 6 | El jefe de proyecto respalda casi la mitad de las decisiones | Figura 2 | Germán | 4:23 – 5:15 | 126 | §4.2, §4.3, figura 2 |
+| 7 | Cuatro condiciones con el mismo generador: C3 aísla el contenido de la base | Tabla 4 | Germán | 5:15 – 6:07 | 125 | §4.4, tabla 4 |
+| 8 | Métricas y regla de decisión, fijadas antes de correr | Tabla 5 y recuadro D16 | Germán | 6:07 – 7:02 | 133 | §4.4 tabla 5, §4.5, §4.6 |
+| 9 | La referencia es sólida donde se midió: kappa 0,783 en existencia, 0,554 en tipo | Figura 3 | Gustavo | 7:02 – 7:45 | 103 | §5.2, figura 3 |
+| 10 | La extracción encuentra 3 de cada 10 decisiones | Tabla 6 | Gustavo | 7:45 – 8:33 | 117 | §5.3, tabla 6 |
+| 11 | La búsqueda de texto responde mejor que la base automática | Tabla 7 y figura 4 | Gustavo | 8:33 – 9:13 | 96 | §5.4, tabla 7, figura 4 |
+| 12 | El criterio principal no se respalda, y con dirección contraria | Figura 5 y tabla 8 | Gustavo | 9:13 – 10:00 | 114 | §5.4 y §5.7, figura 5, tabla 8 |
+| 13 | Casi la mitad de los errores nace al extraer, y consultar la base es más lento | Figura 6 | Gustavo | 10:00 – 10:36 | 87 | §5.5, §5.6, figura 6 |
+| 14 | Extractores de pago mejoran el recall, pero no demuestran ventaja de la base | Tabla 9 y figura 7 | Gustavo | 10:36 – 11:22 | 112 | §5.8, tablas 9 y 10, figura 7 |
+| 15 | El eslabón débil es la extracción, aunque no el único | Tablas 12 y 11 | Germán | 11:22 – 12:25 | 151 | §5.8 tabla 11, §6.1, §6.2, tabla 12 |
+| 16 | Los resultados no respaldan reemplazar la búsqueda de texto; sí fijan condiciones | Limitaciones y condiciones (§6.4 y §6.5) | Germán | 12:25 – 13:26 | 148 | §6.4, §6.5 |
+| 17 | La extracción pierde una proporción mayor de decisiones del diseñador de interfaz | Figura 8 | Jason | 13:26 – 14:26 | 146 | §5.8 y §8, figura 8 |
+| 18 | Conclusiones, una por objetivo | Tabla de conclusiones (§7) | Jason | 14:26 – 15:25 | 142 | §7 |
+| 19 | Próximos pasos y respuesta a la pregunta inicial | Trabajo futuro (§9) y pregunta inicial | Jason | 15:25 – 16:02 | 89 | §9 |
 
 ## Trazabilidad
 
