@@ -10,7 +10,7 @@ Informe final de la Actividad Final de Graduación III.
 | **Curso** | MDS 3070, Actividad Final de Graduación III |
 | **Autores** | Jason Sepúlveda S., Germán Vega, Gustavo Martínez |
 | **Tutor** | Jean Philipe Fuentes Bordagaray |
-| **Versión** | 1.0 |
+| **Versión** | 1.1 |
 | **Fecha** | 2026-12-31 |
 | **Estado** | Borrador para revisión del equipo |
 
@@ -18,7 +18,8 @@ Informe final de la Actividad Final de Graduación III.
 
 | Versión | Fecha | Cambio | Motivo |
 |---|---|---|---|
-| 1.0 | 2026-12-31 | Primer borrador completo del informe final, redactado a partir del [pre-informe 02](02-jss-pre-informe.md) y de los avances [03](../03-jss-objetivos.md), [08](../08-jss-metricas-y-criterio-de-exito.md), [10](../10-jss-confiabilidad-de-la-referencia.md) a [12](../12-jss-resultados-experimento-b.md) y [18](../18-jss-extension-modelos-de-pago.md) a [21](../21-jss-brecha-del-extractor.md), y de los textos de cierre [27](../27-jss-estado-del-arte.md) (estado del arte), [28](../28-jss-discusion.md) (discusión), [29](../29-jss-conclusiones.md) (conclusiones) y [30](../30-jss-trabajo-futuro.md) (trabajo futuro). No se ha enviado. El diagrama del ciclo de vida (figura 1) queda pendiente. | El informe final de AFG III se entrega el 2027-02-01 y el equipo necesita un borrador completo, con margen de páginas, para revisarlo y completarlo. |
+| 1.1 | 2026-12-31 | Figuras en estilo académico (ocho figuras numeradas, con diagrama del ciclo de vida, pie autocontenido y fuente), partición sobre las 358 decisiones (80 de desarrollo y 278 de evaluación), n por estrato en la tabla 7 y referencias alineadas con el [avance 04](../04-jss-bibliografia.md). | Preparar el informe para su revisión con figuras legibles en impresión y sin cifras nuevas. |
+| 1.0 | 2026-12-31 | Primer borrador completo del informe final, redactado a partir del [pre-informe 02](02-jss-pre-informe.md) y de los avances [03](../03-jss-objetivos.md), [08](../08-jss-metricas-y-criterio-de-exito.md), [10](../10-jss-confiabilidad-de-la-referencia.md) a [12](../12-jss-resultados-experimento-b.md) y [18](../18-jss-extension-modelos-de-pago.md) a [21](../21-jss-brecha-del-extractor.md), y de los textos de cierre [27](../27-jss-estado-del-arte.md) (estado del arte), [28](../28-jss-discusion.md) (discusión), [29](../29-jss-conclusiones.md) (conclusiones) y [30](../30-jss-trabajo-futuro.md) (trabajo futuro). No se ha enviado. | El informe final de AFG III se entrega el 2027-02-01 y el equipo necesita un borrador completo, con margen de páginas, para revisarlo y completarlo. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero y **debe declarar la evidencia
@@ -133,13 +134,13 @@ Cada pieza del problema tiene antecedentes: reconocer decisiones, reconstruir su
 
 Esta sección describe, en el orden del ciclo de vida del proyecto, cómo se obtuvieron los datos, se construyó la referencia, se definieron las condiciones y los modelos, se fijaron las métricas y se validó la medición, para que el lector pueda juzgar si los resultados de la sección 5 se sostienen. La figura 1 resume el recorrido.
 
-> [Figura pendiente: diagrama del ciclo de vida]
-
-**Figura 1.** Ciclo de vida del proyecto, de los datos al uso: corpus AMI y partición por series → referencia humana con doble anotación → extracción con un modelo local y compilación de la base → cuatro condiciones de respuesta sobre el mismo banco de preguntas → juez automático verificado por personas → métricas y regla de decisión fijadas de antemano → ejecución local y repositorio público.
-
 ### 4.1 Datos: origen, permisos y partición
 
 Los datos son el AMI Meeting Corpus (Carletta et al., 2006): unas 100 horas de reuniones grabadas en tres centros europeos, ES (Edimburgo), IS (Idiap) y TS (TNO), cerca de dos tercios con un escenario en que un equipo de cuatro personas, cada una con un rol asignado, diseña un control remoto en cuatro reuniones consecutivas. Ese bloque es una **serie**, la unidad con que se elige y se anota, porque la evolución de una decisión solo se observa dentro de la misma serie. La licencia es CC BY 4.0, que permite usar y redistribuir citando la fuente (AMI Meeting Corpus, s.f.); se verificó en la página oficial y no en los artículos del corpus, que describen un régimen anterior más restrictivo. Los participantes están anonimizados y no se intenta reidentificarlos.
+
+![Ciclo de vida del estudio: corpus AMI dividido en desarrollo y evaluación, extracción automática y referencia humana, cuatro condiciones, generador y juez, métricas y resultados](../../entregables/figuras/informe-ciclo-de-vida.png)
+
+**Figura 1.** Ciclo de vida del estudio. El corpus AMI (14 series, 56 reuniones, 358 decisiones) se divide en 3 series de desarrollo (80 decisiones), donde se ajusta y congela la configuración, y 11 series de evaluación (278 decisiones), donde se reportan los resultados. C1 (azul) es la línea base; el juez automático se verificó contra personas (kappa de 0,807). Fuente: cuaderno 42; `config/corpus.toml` y avance 10.
 
 Una **decisión** es una frase del apartado «Decisiones» del resumen que se redactó a mano para cada reunión, y su evidencia son los actos de diálogo (los enunciados anotados en la transcripción) enlazados a ella. De 33 series completas se seleccionaron 14, equilibradas por sitio y, dentro de cada sitio, las de más decisiones: 56 reuniones, 343 frases candidatas de decisión y 3.071 pares entre reuniones. Las personas anotaron en español y la referencia se tradujo al inglés para compararla, texto con texto, con lo que la máquina extrae de las transcripciones. Tras el etiquetado humano, la referencia final tiene **358 decisiones** y **46 relaciones**.
 
@@ -165,7 +166,7 @@ A partir de los metadatos del corpus se construyó un conjunto tabular de reunio
 
 ![El jefe de proyecto enuncia casi la mitad de las decisiones, en los tres sitios](../../entregables/figuras/eda-decisiones-por-rol.png)
 
-**Figura 2.** Porcentaje de los actos de diálogo que respaldan decisiones, por rol (izquierda, 685 actos en las 14 series), y porcentaje atribuido al PM en cada sitio de grabación (derecha). La línea punteada es el reparto uniforme. Fuente: las 14 series de la referencia.
+**Figura 2.** Porcentaje de los actos de diálogo que respaldan decisiones, por rol (izquierda, 685 actos en las 14 series), y porcentaje atribuido al PM en cada sitio de grabación (derecha). La línea punteada es el reparto uniforme. Unidad: porcentaje de actos de diálogo. Fuente: las 14 series de la referencia (cuaderno 24).
 
 El PM respalda el 47,0 % de los actos, casi el doble de un reparto uniforme; siguen ID (22,8 %), ME (15,3 %) y UI (14,9 %), y en cada sitio el PM se mantiene entre 44 % y 50 %.
 
@@ -236,9 +237,9 @@ La corrección es la fracción de respuestas correctas según el juez, promediad
 
 La guía de anotación se calibró primero sobre dos series de desarrollo, que no se reportan. En las cuatro series de evaluación con doble anotación, dos personas anotaron por separado y una tercera resolvió los desacuerdos (figura 3).
 
-![Kappa de Cohen y acuerdo simple por pregunta de anotación: existencia 0,783 con 37 pares, tipo 0,554 con 18 pares y dirección indefinida con 37 pares](../../entregables/figuras/referencia-acuerdo-oe1.png)
+![Kappa de Cohen y acuerdo simple por pregunta de anotación: existencia 0,783 con 37 pares, tipo 0,554 con 18 pares y dirección indefinida con 37 pares](../../entregables/figuras/informe-acuerdo-oe1.png)
 
-**Figura 3.** Acuerdo entre anotadores en las cuatro series de evaluación con doble anotación. A la izquierda, kappa de Cohen; a la derecha, porcentaje de pares con la misma etiqueta. La dirección no tiene kappa porque las dos personas marcaron siempre la misma.
+**Figura 3.** Acuerdo entre anotadores en las 4 series de evaluación con doble anotación (fase 2): kappa de Cohen (izquierda) y porcentaje de pares con la misma etiqueta (derecha) para existencia (37 pares), tipo (18) y dirección (37). La dirección no tiene kappa porque las dos personas marcaron siempre la misma. Fuente: cuaderno 42 y tabla `agreement-pooled.csv`.
 
 Las dos personas coinciden en si dos decisiones están enlazadas (kappa de 0,783; acuerdo de 89,2 % en 37 pares) y menos en el tipo de enlace (kappa de 0,554; 72,2 % en los 18 pares que ambas enlazaron): sustancial y moderado en la escala de lectura de Landis y Koch (1977). En la dirección, ambas marcaron la misma en los 37 pares y, con un solo valor posible, el kappa no existe. La dificultad humana está en la frontera entre tipos, no en detectar el vínculo. La referencia final tiene 358 decisiones y 46 relaciones; en la evaluación, 278 decisiones y 37 relaciones, de las que 24 son de evolución (*refina*, *revierte* o *reemplaza*). De las 14 series, 6 tienen referencia adjudicada tras doble anotación (4 de las 11 de evaluación) y 8 tienen un solo anotador (7 de evaluación); esa parte no tiene medida de acuerdo. En el diagnóstico de qué frases son decisiones, el acuerdo simple fue de 81,1 % y el kappa de −0,054, porque casi todas las frases son decisiones para ambas personas y el azar explica casi todo el acuerdo.
 
@@ -262,11 +263,11 @@ La medida es estable entre repeticiones (F1 de 0,201 ± 0,003) y supera el piso 
 
 ### 5.4 Respuesta a preguntas (OE3, Experimento B)
 
-Se hicieron 99 preguntas (25 en E1, 25 en E2, 24 en E3 y 25 en E4), cada una a las 4 condiciones con 3 repeticiones (1.188 registros, ninguno con error), calificadas por el juez. La tabla 7 muestra la corrección por condición y estrato y la figura 4, la comparación de C1, C2 y C3 en los tres estratos con respuesta.
+Se hicieron 99 preguntas (25 en E1, 25 en E2, 24 en E3 y 25 en E4), cada una a las 4 condiciones con 3 repeticiones (1.188 registros, ninguno con error), calificadas por el juez. La tabla 7 muestra la corrección por condición y estrato y la figura 4, la misma información con su intervalo de 95 %.
 
-**Tabla 7.** Corrección (fracción de respuestas correctas) por condición y estrato, con intervalo de 95 % en el total. Evaluación, 99 preguntas. La línea base es C1.
+**Tabla 7.** Corrección (fracción de respuestas correctas) por condición y estrato, con intervalo de 95 % en el total. Evaluación, 99 preguntas (n por estrato: E1, 25; E2, 25; E3, 24; E4, 25). La línea base es C1.
 
-| Condición | E1 | E2 | E3 | E4 | Total [IC 95 %] |
+| Condición | E1 (n = 25) | E2 (n = 25) | E3 (n = 24) | E4 (n = 25) | Total (n = 99) [IC 95 %] |
 |---|---|---|---|---|---|
 | C0 (sin contexto) | 0,17 | 0,04 | 0,01 | 0,40 | 0,16 [0,09; 0,23] |
 | **C1 (línea base, búsqueda de texto)** | 0,72 | 0,64 | 0,54 | 0,96 | 0,72 [0,63; 0,80] |
@@ -275,11 +276,11 @@ Se hicieron 99 preguntas (25 en E1, 25 en E2, 24 en E3 y 25 en E4), cada una a l
 
 *Estratos:* E1, hecho puntual; E2, estado vigente; E3, evolución; E4, sin respuesta. En E4 lo correcto es abstenerse; C2 y C3 lo hacen siempre, de modo que ese 1,00 no mide capacidad de responder.
 
-![Corrección por condición en hecho puntual, estado vigente y evolución](../../entregables/figuras/resultados-oe3-por-tipo-sin-titulo.png)
+![Corrección por condición y estrato, con intervalo de 95 %](../../entregables/figuras/informe-correccion-por-estrato.png)
 
-**Figura 4.** Proporción de respuestas correctas de la búsqueda en el texto (C1, línea base), la base automática (C2) y la base con decisiones humanas (C3) en los tres tipos de pregunta con respuesta. Evaluación, 99 preguntas; las barras de C0 y E4 están en la tabla 7.
+**Figura 4.** Proporción de respuestas correctas por condición (C0 a C3) y estrato de pregunta (E1 a E4), con intervalo de 95 % (n = 25, 25, 24 y 25 preguntas, cada una con 3 repeticiones). Evaluación, 11 series. La línea base es C1; en E4 lo correcto es abstenerse. Fuente: cuaderno 42 y tabla `final-b-cells.csv`.
 
-**El criterio principal no se respalda.** La diferencia C2 − C1 en E3 es −0,38 (−0,375 sin redondear; restar las cifras ya redondeadas de la tabla 7 da −0,37) y su intervalo de 95 % va de −0,61 a −0,14: queda por completo por debajo de 0, es decir, la dirección observada es la contraria a la esperada y C1 supera a C2. El resultado es el mismo en hechos puntuales (−0,29 [−0,49; −0,08]), en estado vigente (−0,29 [−0,51; −0,08]) y en el total (−0,23 [−0,33; −0,13]). H1 no se respalda para C2. Parte de la brecha de C2 es abstención: cuando le falta el dato, no responde, y se abstiene en 36 %, 51 % y 71 % de sus respuestas en E1, E2 y E3, abstenciones que cuentan como incorrectas.
+**El criterio principal no se respalda** (figura 5). La diferencia C2 − C1 en E3 es −0,38 (−0,375 sin redondear; restar las cifras ya redondeadas de la tabla 7 da −0,37) y su intervalo de 95 % va de −0,61 a −0,14: queda por completo por debajo de 0, es decir, la dirección observada es la contraria a la esperada y C1 supera a C2. El resultado es el mismo en hechos puntuales (−0,29 [−0,49; −0,08]), en estado vigente (−0,29 [−0,51; −0,08]) y en el total (−0,23 [−0,33; −0,13]). H1 no se respalda para C2. Parte de la brecha de C2 es abstención: cuando le falta el dato, no responde, y se abstiene en 36 %, 51 % y 71 % de sus respuestas en E1, E2 y E3, abstenciones que cuentan como incorrectas.
 
 **Las demás hipótesis** (tabla 8). H2 queda sin respuesta: la brecha C3 − C2 es de 0,54 en E3 y de 0,29 en E1, y la diferencia entre ambas (0,25) tiene un intervalo que incluye 0. H3 se mide en el Experimento A: de los 11 enlaces detectados, ninguno tiene la dirección equivocada (cota superior de Wilson al 95 %: 0,259) y 5 tienen el tipo equivocado; son pocos casos y una sola escala de modelo, así que la cláusula sobre el tamaño no se evalúa. H4 no es evaluable: en los 42 ítems de la muestra de verificación en que el juez calificó si la respuesta estaba desactualizada, ni el juez ni las personas marcaron ninguna. C3 iguala a C1 en E1 y la supera en valor numérico en E2 y E3, pero esa comparación no se preregistró, así que es descriptiva.
 
@@ -287,13 +288,17 @@ Se hicieron 99 preguntas (25 en E1, 25 en E2, 24 en E3 y 25 en E4), cada una a l
 
 **Validez del juez.** El verificador humano revisó a ciegas 240 respuestas. El kappa de corrección (0,807) supera el umbral de 0,70; el de la métrica secundaria de evidencia respaldada (0,438) queda por debajo y la limita a una lectura descriptiva. El desglose por condición es exploratorio: en C0 el acuerdo es el menor (0,484) y el juez da menos respuestas correctas que la persona (16,7 % frente a 28,3 %), así que las diferencias frente a C0 podrían estar sobreestimadas; el criterio principal y H2 comparan otras condiciones.
 
+![Diferencias pareadas de corrección C2 − C1 y C3 − C2 por estrato y en el total, con intervalo de 95 %](../../entregables/figuras/informe-diferencias-pareadas.png)
+
+**Figura 5.** Diferencias pareadas de corrección (C2 − C1 y C3 − C2) por estrato y en el total, con intervalo de 95 %; la línea vertical marca la diferencia nula y el rombo rojo, el contraste primario preregistrado (E3). Evaluación, 11 series; n = 25, 25, 24 y 25 preguntas por estrato y 99 en el total. Fuente: cuaderno 42 y tabla `final-b-paired.csv`.
+
 ### 5.5 Atribución del error (OE4)
 
-El juez marcó 43 respuestas de C2 como incorrectas en E1, contando las tres repeticiones. La extracción fue la etapa más frecuente, con 21 casos (48,8 %), seguida de la recuperación y la síntesis, con 11 cada una (25,6 %) (figura 5). De los 43 casos, 40 los etiquetó una persona (21 de extracción, 11 de recuperación y 8 de síntesis) y 3 los atribuye a la síntesis una regla automática que compara palabras, no significados.
+El juez marcó 43 respuestas de C2 como incorrectas en E1, contando las tres repeticiones. La extracción fue la etapa más frecuente, con 21 casos (48,8 %), seguida de la recuperación y la síntesis, con 11 cada una (25,6 %) (figura 6). De los 43 casos, 40 los etiquetó una persona (21 de extracción, 11 de recuperación y 8 de síntesis) y 3 los atribuye a la síntesis una regla automática que compara palabras, no significados.
 
-![Etapa de origen de las 43 respuestas incorrectas de la base automática en hechos puntuales](../../entregables/figuras/resultados-oe4-causas-sin-titulo.png)
+![Etapa de origen de las 43 respuestas incorrectas de la base automática en hechos puntuales](../../entregables/figuras/informe-causas-error.png)
 
-**Figura 5.** Número de respuestas incorrectas de la base automática (C2) en hechos puntuales (E1) atribuidas a cada etapa, de un total de 43 (tres repeticiones). Evaluación, 11 series.
+**Figura 6.** Etapa de origen de las 43 respuestas incorrectas de la base automática (C2) en hechos puntuales (E1), contando 3 repeticiones de 25 preguntas. Evaluación, 11 series. Fuente: cuaderno 42 y tabla `final-oe4-stages.csv`.
 
 ### 5.6 Costo y latencia
 
@@ -342,17 +347,17 @@ Las cuatro extensiones siguientes se hicieron después de conocer las cifras for
 | `gemini-4-argon` | 0,71 | 0,38 | −0,06 [−0,33; +0,21] | no se distingue de C1 |
 | Línea base local (versión 0.7.3) | 0,31 | 0,19 | −0,24 [−0,51; +0,04] | no se distingue de C1 |
 
-**Brecha del extractor.** Una proyección lineal entre la base automática (recall de 0,308) y la base con decisiones humanas (recall tratado como 1) estima que, para igualar a C1 en E3, la extracción tendría que encontrar 0,79 de las decisiones (intervalo de 95 % de 0,52 a 0,96), y 0,84 (de 0,66 a 0,98) al leer E1 a E3 juntos. Ningún extractor supera esa estimación puntual (figura 6), y cuatro caen dentro del intervalo, que es ancho. La recta es optimista: en cinco de los siete extractores la corrección observada queda de 0,10 a 0,26 por debajo de la predicha. Es una proyección de dos puntos, no una predicción.
+**Brecha del extractor.** Una proyección lineal entre la base automática (recall de 0,308) y la base con decisiones humanas (recall tratado como 1) estima que, para igualar a C1 en E3, la extracción tendría que encontrar 0,79 de las decisiones (intervalo de 95 % de 0,52 a 0,96), y 0,84 (de 0,66 a 0,98) al leer E1 a E3 juntos. Ningún extractor supera esa estimación puntual (figura 7), y cuatro caen dentro del intervalo, que es ancho. La recta es optimista: en cinco de los siete extractores la corrección observada queda de 0,10 a 0,26 por debajo de la predicha. Es una proyección de dos puntos, no una predicción.
 
-![Recall necesario para alcanzar a C1 en evolución, frente al de cada extractor](../../entregables/figuras/final-recall-necesario-sin-titulo.png)
+![Recall necesario para alcanzar a C1 en evolución, frente al de cada extractor](../../entregables/figuras/informe-recall-necesario.png)
 
-**Figura 6.** Recall de extracción de cada extractor (τ = 0,70) frente al recall estimado como necesario para que C2 alcance a C1 en preguntas de evolución (línea punteada, 0,79; banda: intervalo de 95 %, de 0,52 a 0,96). Evaluación, extensión descriptiva.
+**Figura 7.** Recall de extracción (τ = 0,70) de la corrida formal (línea base, con intervalo de 95 %) y de seis extractores de pago (sin intervalo propio), frente al recall estimado como necesario para que C2 alcance a C1 en evolución (E3; línea punteada, con su intervalo de 95 % en la banda). Evaluación, 11 series, extensión descriptiva. Fuente: cuaderno 42 y cuadernos 39 y 41.
 
-**Sesgo por rol.** La amplificación por rol es la proporción de un rol entre las decisiones que el sistema recupera dividida por su proporción entre las decisiones de la referencia; 1 significa que el sistema refleja la fuente (figura 7). El PM tiene el 46,3 % de las decisiones de la referencia y el 53,9 % de las recuperadas (índice de 1,16, de 1,02 a 1,30): una amplificación moderada y frágil, porque desaparece con cualquiera de los dos análisis más exigentes. El diseñador de interfaz tiene el 15,1 % de la referencia y el 6,5 % de lo recuperado (0,43, de 0,23 a 0,66): queda subrepresentado, y es la lectura más firme, porque se mantiene con dos de los tres análisis más exigentes. Los otros dos roles no se distinguen de 1. El análisis cubre 259 decisiones con rol asignado, mide la extracción y no las respuestas, y atribuye cada decisión a un solo rol.
+**Sesgo por rol.** La amplificación por rol es la proporción de un rol entre las decisiones que el sistema recupera dividida por su proporción entre las decisiones de la referencia; 1 significa que el sistema refleja la fuente (figura 8). El PM tiene el 46,3 % de las decisiones de la referencia y el 53,9 % de las recuperadas (índice de 1,16, de 1,02 a 1,30): una amplificación moderada y frágil, porque desaparece con cualquiera de los dos análisis más exigentes. El diseñador de interfaz tiene el 15,1 % de la referencia y el 6,5 % de lo recuperado (0,43, de 0,23 a 0,66): queda subrepresentado, y es la lectura más firme, porque se mantiene con dos de los tres análisis más exigentes. Los otros dos roles no se distinguen de 1. El análisis cubre 259 decisiones con rol asignado, mide la extracción y no las respuestas, y atribuye cada decisión a un solo rol.
 
-![Índice de amplificación por rol con su intervalo de 95 %](../../entregables/figuras/final-sesgo-por-rol-sin-titulo.png)
+![Índice de amplificación por rol con su intervalo de 95 %](../../entregables/figuras/informe-sesgo-por-rol.png)
 
-**Figura 7.** Índice de amplificación por rol (proporción del rol entre lo recuperado dividida por su proporción en la referencia) con intervalo de 95 %; 1 significa que el sistema hereda el peso del rol en la fuente. Evaluación, extracción formal con τ = 0,70.
+**Figura 8.** Índice de amplificación por rol (proporción del rol entre lo recuperado dividida por su proporción en la referencia) con intervalo de 95 %; 1 significa que el sistema hereda el peso del rol en la fuente. n = decisiones de referencia por rol (259 con rol asignado). Evaluación, 11 series, extracción formal con τ = 0,70. Fuente: cuaderno 42 y tabla `final-sesgo-por-rol.csv`.
 
 **Chequeo de suficiencia.** Antes de responder, OpenKOS revisa si el material recuperado alcanza y, si no, se abstiene. En las 74 preguntas de E1 a E3, según el juez, apagar el chequeo sube la corrección de C2 en 18,0 puntos pero también las respuestas sin respaldo en 34,7 (tabla 11): C2 acierta el 32,9 % con el chequeo activo y el 50,9 % apagado, pero con el 51,4 % de sus respuestas sin respaldo frente al 16,7 %. En C3 el efecto es menor y frágil, porque el límite inferior de las respuestas sin respaldo cae exactamente en 0, el borde de la regla. Como la verificación humana de 60 respuestas dio un kappa de 0,500 en corrección y 0,353 en respaldo, bajo el umbral de 0,70, **los veredictos son no concluyentes**, y la medición de referencia sigue siendo la corrida formal con el chequeo activo.
 
@@ -494,7 +499,7 @@ Es, S., James, J., Espinosa Anke, L., y Schockaert, S. (2024). RAGAs: Automated 
 
 Fernández, R., Frampton, M., Ehlen, P., Purver, M., y Peters, S. (2008). Modelling and detecting decisions in multi-party dialogue. En *Proceedings of the 9th SIGdial Workshop on Discourse and Dialogue* (pp. 156–163). Association for Computational Linguistics. (ACL Anthology W08-0125)
 
-Google Cloud. (2026). *Open Knowledge Format (OKF): Especificación v0.1* [Borrador sin DOI ni versión estable publicada].
+Google Cloud. (2026). *Open Knowledge Format (OKF): Especificación v0.1* [Borrador].
 
 Google DeepMind. (s.f.). *Gemma 4 model card* [Documentación técnica]. Google AI for Developers. Recuperado el 9 de noviembre de 2026, de https://ai.google.dev/gemma/docs/core/model_card_4
 
@@ -601,18 +606,18 @@ El código, los cuadernos de análisis, las tablas de resultados y los registros
 | Acuerdo entre anotadores (0,783; 0,554; 37 y 18 pares) | 5.2 | Avance 10; cuaderno 29 |
 | Extracción: tabla 6, relaciones, validación manual | 5.3 | Avance 11; cuaderno 28 |
 | Corrección por condición (tabla 7), criterio principal, H2 a H4, juez | 5.4, 5.7 | Avance 12; cuadernos 30 y 31 |
-| Atribución del error (figura 5) | 5.5 | Avance 12; cuaderno 31 |
+| Atribución del error (figura 6) | 5.5 | Avance 12; cuaderno 31 |
 | Costo y latencia | 5.6 | Avance 13; cuaderno 31 |
 | Modelos de pago y respuestas con cada extractor (tablas 9 y 10) | 5.8 | Avances 15 a 18; cuaderno 33 |
-| Brecha del extractor (figura 6) | 5.8 | Avance 21; cuaderno 39 |
-| Sesgo por rol (figura 7) | 5.8, 8 | Avances 05 y 19; cuaderno 38 |
+| Brecha del extractor (figura 7) | 5.8 | Avance 21; cuaderno 39 |
+| Sesgo por rol (figura 8) | 5.8, 8 | Avances 05 y 19; cuaderno 38 |
 | Chequeo de suficiencia (tabla 11) | 5.8, 8 | Avance 20; cuaderno 40 |
 | Discusión, aplicabilidad | 6 | Avance 28 |
 | Conclusiones | 7 | Avance 29 |
 | Alcances éticos | 8 | Avances 05, 19 y 20 |
 | Trabajo futuro | 9 | Avance 30 |
 
-Las figuras 2 a 7 se reutilizan de las que el proyecto generó desde sus cuadernos y están en `docs/entregables/figuras/`; la figura 1 queda pendiente.
+Las ocho figuras se generan en el cuaderno 42 y están en `docs/entregables/figuras/` (la figura 2 proviene del cuaderno 24); no se calculó ninguna cifra nueva.
 
 ## Anexo B. Glosario breve
 
