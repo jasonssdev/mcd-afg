@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 import matplotlib
 
 matplotlib.use("Agg")
@@ -200,7 +202,7 @@ class TestPlotFailureCauses:
 class TestPlotRecallNeeded:
     NEEDED = (0.787, 0.52, 0.96)
     FORMAL = (0.308, 0.247, 0.373)
-    MODELS = {"modelo-a": 0.49, "modelo-b": 0.705}
+    MODELS: ClassVar[dict[str, float]] = {"modelo-a": 0.49, "modelo-b": 0.705}
 
     def _ax(self):
         from afg.eda.report_figures import plot_recall_needed
