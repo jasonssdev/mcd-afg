@@ -17,7 +17,7 @@ from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter
 
-from afg.eda.figures import CONDITION_COLORS, NEUTRAL_DARK, plot_hbars
+from afg.eda.figures import CONDITION_COLORS, NEUTRAL_DARK, NEUTRAL_LIGHT, NEUTRAL_MID, plot_hbars
 from afg.eda.tables import format_thousands as _es
 from afg.experiments.video_results import STAGE_LABELS
 
@@ -251,3 +251,106 @@ def plot_failure_causes(
         subtitle=subtitle or f"n = {total} respuestas incorrectas",
         color=NEUTRAL_DARK,
     )
+
+
+def plot_recall_needed(
+    needed: tuple[float, float, float],
+    formal: tuple[float, float, float],
+    models: Mapping[str, float],
+    *,
+    tau: float = 0.70,
+    title: str = "",
+) -> Figure:
+    """Recall of each extractor against the recall C2 would need to match C1 (stratum E3).
+
+    ``needed`` and ``formal`` are ``(point, lower, upper)`` with a 95 % interval; ``models`` maps
+    each paid model to its pooled recall (the stored comparison carries no interval of its own,
+    so none is drawn). The needed recall is a diamond with a dashed reference line and a shaded
+    band; the formal run, the baseline, is a filled square; the models are hollow circles ordered
+    by recall. Nothing uses a condition colour: an extractor is not a condition.
+    """
+    ordered = sorted(models.items(), key=lambda item: -item[1])
+    labels = ["Necesario para igualar a C1 (E3)", "Corrida formal (línea base)"]
+    labels += [name for name, _ in ordered]
+    fig, ax = plt.subplots()
+    low, high = needed[1], needed[2]
+    ax.axvspan(low, high, color=NEUTRAL_LIGHT, alpha=0.5, zorder=0, lw=0)
+    ax.axvline(needed[0], color=NEUTRAL_DARK, linestyle="--", linewidth=1.0, zorder=2)
+    spec = [
+        (needed, "D", NEUTRAL_DARK, NEUTRAL_DARK),
+        (formal, "s", "black", "black"),
+    ]
+    for y, ((point, lo, hi), marker, color, face) in enumerate(spec):
+        ax.errorbar(
+            point,
+            y,
+            xerr=[[point - lo], [hi - point]],
+            fmt=marker,
+            color=color,
+            mfc=face,
+            markersize=6,
+            elinewidth=1.4,
+            capsize=3,
+            zorder=3,
+        )
+        ax.text(
+            1.03,
+            y,
+            f"{_es(point, 2)} [{_es(lo, 2)}; {_es(hi, 2)}]",
+            transform=ax.get_yaxis_transform(),
+            va="center",
+            ha="left",
+        )
+    for k, (_, value) in enumerate(ordered, start=2):
+        ax.errorbar(value, k, fmt="o", color=NEUTRAL_MID, mfc="white", markersize=6, zorder=3)
+        ax.text(
+            1.03,
+            k,
+            _es(value, 2),
+            transform=ax.get_yaxis_transform(),
+            va="center",
+            ha="left",
+        )
+    ax.set_yticks(range(len(labels)), labels)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1)
+    ax.set_xlabel(f"Recall de la extracción (τ = {_es(tau, 2)}); intervalo de 95 % entre corchetes")
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: _es(v, 1)))
+    ax.grid(axis="y", visible=False)
+    handles = [
+        Line2D(
+            [],
+            [],
+            marker="D",
+            color=NEUTRAL_DARK,
+            linestyle="--",
+            markersize=5,
+            label="Recall necesario (línea: estimación; banda: intervalo)",
+        ),
+        Line2D(
+            [],
+            [],
+            marker="s",
+            color="black",
+            linestyle="",
+            markersize=5,
+            label="Corrida formal, con intervalo",
+        ),
+        Line2D(
+            [],
+            [],
+            marker="o",
+            color=NEUTRAL_MID,
+            mfc="white",
+            linestyle="",
+            markersize=5,
+            label="Modelos de pago (sin intervalo propio)",
+        ),
+    ]
+    ax.legend(
+        handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=1, frameon=False
+    )
+    if title:
+        ax.set_title(title, loc="left", fontweight="bold")
+    fig.tight_layout(rect=(0, 0, 0.82, 1))
+    return fig

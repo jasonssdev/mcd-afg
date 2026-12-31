@@ -195,3 +195,46 @@ class TestPlotFailureCauses:
 
         with pytest.raises(ValueError, match="43"):
             plot_failure_causes({"extraccion": 21}, 43)
+
+
+class TestPlotRecallNeeded:
+    NEEDED = (0.787, 0.52, 0.96)
+    FORMAL = (0.308, 0.247, 0.373)
+    MODELS = {"modelo-a": 0.49, "modelo-b": 0.705}
+
+    def _ax(self):
+        from afg.eda.report_figures import plot_recall_needed
+
+        return plot_recall_needed(self.NEEDED, self.FORMAL, self.MODELS, title="t").axes[0]
+
+    def test_rows_are_needed_then_formal_then_models_by_recall(self) -> None:
+        labels = [t.get_text() for t in self._ax().get_yticklabels()]
+        assert labels[0].startswith("Necesario")
+        assert "formal" in labels[1].lower()
+        assert labels[2:] == ["modelo-b", "modelo-a"]
+
+    def test_needed_value_is_a_reference_line_with_its_interval_band(self) -> None:
+        ax = self._ax()
+        verticals = [ln for ln in ax.lines if list(ln.get_xdata()) == [0.787, 0.787]]
+        assert len(verticals) == 1
+        band = [p for p in ax.patches if p.get_width() == pytest.approx(0.96 - 0.52)]
+        assert len(band) == 1
+
+    def test_only_needed_and_formal_have_intervals(self) -> None:
+        ax = self._ax()
+        with_interval = [c for c in ax.containers if hasattr(c, "has_xerr") and c.has_xerr]
+        assert len(with_interval) == 2
+
+    def test_formal_baseline_and_models_use_distinct_neutral_markers(self) -> None:
+        ax = self._ax()
+        markers = [c.lines[0].get_marker() for c in ax.containers if hasattr(c, "has_xerr")]
+        assert len(set(markers)) >= 3  # needed, formal, models
+        condition_colours = {v.lower() for v in CONDITION_COLORS.values()}
+        used = {to_hex(c.lines[0].get_color()) for c in ax.containers if hasattr(c, "has_xerr")}
+        assert not used & condition_colours
+
+    def test_axis_and_legend_state_unit_and_missing_intervals(self) -> None:
+        ax = self._ax()
+        assert "Recall" in ax.get_xlabel() and "0,70" in ax.get_xlabel()
+        legend = " ".join(t.get_text() for t in ax.get_legend().get_texts())
+        assert "sin intervalo" in legend.lower()
