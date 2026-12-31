@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from itertools import pairwise
 from typing import ClassVar
 
 import matplotlib
@@ -134,11 +135,19 @@ class TestPlotPairedDifferences:
         assert len(containers) == 6
         assert [x for x in (ln.get_xdata() for ln in ax.lines) if list(x) == [0, 0]]
         assert "Diferencia" in ax.get_xlabel()
+        assert len(ax.get_xlabel()) < 45  # a long label would squeeze the axes
+
+    def test_ticks_are_regular_and_match_their_labels(self) -> None:
+        ax = self._fig().axes[0]
+        low, high = ax.get_xlim()
+        ticks = [round(t, 2) for t in ax.get_xticks() if low - 1e-9 <= t <= high + 1e-9]
+        steps = {round(b - a, 2) for a, b in pairwise(ticks)}
+        assert steps == {0.2}
 
     def test_rows_are_named_with_stratum_and_n(self) -> None:
         ax = self._fig().axes[0]
         labels = [t.get_text() for t in ax.get_yticklabels() if t.get_text()]
-        assert labels[0].startswith("E1") and labels[0].endswith("n = 25")
+        assert labels[0] == "E1 · Hecho puntual, n = 25"
         assert any(label.startswith("Total") and label.endswith("n = 99") for label in labels)
         texts = [t.get_text() for t in ax.texts]
         assert "C2 \u2212 C1" in texts and "C3 \u2212 C2" in texts  # group headings
@@ -148,7 +157,7 @@ class TestPlotPairedDifferences:
         containers = [c for c in ax.containers if hasattr(c, "has_xerr")]
         markers = [c.lines[0].get_marker() for c in containers]
         assert markers.count("D") == 1  # only the pre-registered contrast
-        legend = [t.get_text() for t in ax.get_legend().get_texts()]
+        legend = [t.get_text() for t in ax.figure.legends[0].get_texts()]
         assert any("primario" in t for t in legend)
 
     def test_values_are_written_with_a_decimal_comma(self) -> None:
@@ -192,6 +201,13 @@ class TestPlotFailureCauses:
         assert "respuestas incorrectas" in ax.get_xlabel().lower()
         assert any("n = 3" in t.get_text() for t in ax.texts)
 
+    def test_title_is_bold_like_the_other_report_figures(self) -> None:
+        from afg.eda.report_figures import plot_failure_causes
+
+        ax = plot_failure_causes({"extraccion": 2, "sintesis": 1}, 3, title="t").axes[0]
+        title = ax._left_title  # type: ignore[attr-defined]
+        assert title.get_fontweight() == "bold"
+
     def test_counts_that_do_not_add_up_to_the_total_raise(self) -> None:
         from afg.eda.report_figures import plot_failure_causes
 
@@ -214,6 +230,12 @@ class TestPlotRecallNeeded:
         assert labels[0].startswith("Necesario")
         assert "formal" in labels[1].lower()
         assert labels[2:] == ["modelo-b", "modelo-a"]
+
+    def test_ticks_are_regular_and_match_their_labels(self) -> None:
+        ax = self._ax()
+        low, high = ax.get_xlim()
+        ticks = [round(t, 2) for t in ax.get_xticks() if low - 1e-9 <= t <= high + 1e-9]
+        assert ticks == [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
 
     def test_needed_value_is_a_reference_line_with_its_interval_band(self) -> None:
         ax = self._ax()
@@ -238,8 +260,9 @@ class TestPlotRecallNeeded:
     def test_axis_and_legend_state_unit_and_missing_intervals(self) -> None:
         ax = self._ax()
         assert "Recall" in ax.get_xlabel() and "0,70" in ax.get_xlabel()
-        legend = " ".join(t.get_text() for t in ax.get_legend().get_texts())
+        legend = " ".join(t.get_text() for t in ax.figure.legends[0].get_texts())
         assert "sin intervalo" in legend.lower()
+        assert len(ax.get_xlabel()) < 45  # a long label would squeeze the axes
 
 
 class TestPlotRoleBias:
@@ -260,6 +283,10 @@ class TestPlotRoleBias:
         assert len(containers) == 3
         assert any(list(ln.get_xdata()) == [1, 1] for ln in ax.lines)
         assert "amplificación" in ax.get_xlabel()
+        assert len(ax.get_xlabel()) < 45  # a long label would squeeze the axes
+        low, high = ax.get_xlim()
+        ticks = [round(t, 1) for t in ax.get_xticks() if low - 1e-9 <= t <= high + 1e-9]
+        assert ticks[:3] == [0.0, 0.2, 0.4]
 
     def test_rows_carry_the_number_of_reference_decisions(self) -> None:
         labels = [t.get_text() for t in self._ax().get_yticklabels()]
@@ -271,7 +298,7 @@ class TestPlotRoleBias:
         faces = [c.lines[0].get_markerfacecolor() for c in containers]
         assert faces[0] != "white" and faces[2] != "white"  # PM and UI exclude 1
         assert faces[1] == "white"  # ME includes 1
-        legend = " ".join(t.get_text() for t in ax.get_legend().get_texts())
+        legend = " ".join(t.get_text() for t in ax.figure.legends[0].get_texts())
         assert "excluye" in legend and "incluye" in legend
 
     def test_values_are_written_with_a_decimal_comma_and_no_condition_colour(self) -> None:
@@ -350,3 +377,13 @@ class TestPlotLifecycle:
         ax = self._fig().axes[0]
         assert not ax.axison
         assert ax.get_title(loc="left") == "t"
+
+
+class TestSignedNumbers:
+    def test_a_value_that_rounds_to_zero_has_no_minus_sign(self) -> None:
+        from afg.eda.report_figures import _signed
+
+        assert _signed(-0.0) == "0,000"
+        assert _signed(-0.0004) == "0,000"
+        assert _signed(-0.375) == "\u22120,375"
+        assert _signed(0.04, 2) == "0,04"

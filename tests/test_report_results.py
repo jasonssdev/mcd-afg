@@ -61,6 +61,13 @@ class TestPairedContrast:
         assert out.loc["E1", "upper"] == pytest.approx(0.507)
         assert not out["primary"].any()
 
+    def test_a_reversed_zero_difference_is_plain_zero_not_negative_zero(self) -> None:
+        table = _paired()
+        table.loc[table["stratum"] == "ALL", ["difference", "difference_lower"]] = 0.0
+        out = paired_contrast(table, "C3", "C2").set_index("stratum")
+        assert str(out.loc["ALL", "difference"]) == "0.0"
+        assert str(out.loc["ALL", "upper"]) == "0.0"
+
     def test_missing_contrast_is_an_error_not_an_empty_table(self) -> None:
         with pytest.raises(ValueError, match=r"C3 and C1"):
             paired_contrast(_paired(), "C3", "C1")

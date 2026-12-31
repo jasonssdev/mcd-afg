@@ -16,7 +16,7 @@ import pandas as pd
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
-from matplotlib.ticker import FuncFormatter
+from matplotlib.ticker import FuncFormatter, MultipleLocator
 
 from afg.eda.figures import CONDITION_COLORS, NEUTRAL_DARK, NEUTRAL_LIGHT, NEUTRAL_MID, plot_hbars
 from afg.eda.tables import format_thousands as _es
@@ -114,8 +114,21 @@ def plot_correctness_by_stratum(
 _PRIMARY_COLOR = "#B2182B"  # dark red: not one of the four condition colours
 
 
+def _bottom_legend(fig: Figure, handles: Sequence[Line2D], *, ncol: int) -> float:
+    """Legend centred under the figure (outside the axes) and the bottom fraction it needs.
+
+    A legend attached to the axes widens the layout box, so a long one squeezes the plot;
+    a figure legend does not. The returned fraction is the ``rect`` bottom for ``tight_layout``.
+    """
+    fig.legend(handles=handles, loc="lower center", ncol=ncol, frameon=False)
+    rows = -(-len(handles) // ncol)
+    return (0.05 + 0.2 * rows) / fig.get_size_inches()[1]
+
+
 def _signed(value: float, decimals: int = 3) -> str:
-    """Spanish number with a decimal comma and a true minus sign."""
+    """Spanish number with a decimal comma and a true minus sign (never ``-0,000``)."""
+    if round(value, decimals) == 0:
+        value = 0.0
     return _es(value, decimals).replace("-", "\u2212")
 
 
@@ -176,6 +189,7 @@ def plot_paired_differences(
             transform=ax.get_yaxis_transform(),
             va="center",
             ha="left",
+            fontsize=8,
             fontweight="bold" if primary else "normal",
             color=color,
         )
@@ -183,17 +197,17 @@ def plot_paired_differences(
     ax.set_ylim(y - 0.4, -0.7)
     for ypos, heading in headings:
         ax.text(
-            0.01,
+            -0.03,
             ypos,
             heading,
             transform=ax.get_yaxis_transform(),
-            ha="left",
+            ha="right",
             va="center",
             fontweight="bold",
         )
-    ax.set_xlabel(
-        xlabel or "Diferencia en la proporción de respuestas correctas (intervalo de 95 %)"
-    )
+    ax.xaxis.set_major_locator(MultipleLocator(0.2))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: _signed(v, 1)))
+    ax.set_xlabel(xlabel or "Diferencia de proporción correcta")
     ax.grid(axis="y", visible=False)
     handles = [
         Line2D(
@@ -218,12 +232,10 @@ def plot_paired_differences(
             label="Total de preguntas",
         ),
     ]
-    ax.legend(
-        handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, frameon=False
-    )
+    bottom = _bottom_legend(fig, handles, ncol=3)
     if title:
         ax.set_title(title, loc="left", fontweight="bold")
-    fig.tight_layout(rect=(0, 0, 0.8, 1))
+    fig.tight_layout(rect=(0, bottom, 1, 1))
     return fig
 
 
@@ -244,7 +256,7 @@ def plot_failure_causes(
         raise ValueError(f"the causes add up to {sum(causes.values())}, not to {total}.")
     values = {STAGE_LABELS.get(stage, stage): float(n) for stage, n in causes.items()}
     notes = [f"{n} ({_es(n / total * 100, 1)} %)" for n in causes.values()]
-    return plot_hbars(
+    fig = plot_hbars(
         values,
         annotations=notes,
         xlabel="Respuestas incorrectas (número)",
@@ -252,6 +264,9 @@ def plot_failure_causes(
         subtitle=subtitle or f"n = {total} respuestas incorrectas",
         color=NEUTRAL_DARK,
     )
+    if title:  # same bold title as the other report figures, close to the subtitle
+        fig.axes[0].set_title(title, loc="left", fontweight="bold", pad=18)
+    return fig
 
 
 def plot_recall_needed(
@@ -315,7 +330,8 @@ def plot_recall_needed(
     ax.set_yticks(range(len(labels)), labels)
     ax.invert_yaxis()
     ax.set_xlim(0, 1)
-    ax.set_xlabel(f"Recall de la extracción (τ = {_es(tau, 2)}); intervalo de 95 % entre corchetes")
+    ax.set_xlabel(f"Recall de la extracción (τ = {_es(tau, 2)})")
+    ax.xaxis.set_major_locator(MultipleLocator(0.2))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: _es(v, 1)))
     ax.grid(axis="y", visible=False)
     handles = [
@@ -326,7 +342,7 @@ def plot_recall_needed(
             color=NEUTRAL_DARK,
             linestyle="--",
             markersize=5,
-            label="Recall necesario (línea: estimación; banda: intervalo)",
+            label="Recall necesario: línea = estimación, banda = intervalo de 95 %",
         ),
         Line2D(
             [],
@@ -335,7 +351,7 @@ def plot_recall_needed(
             color="black",
             linestyle="",
             markersize=5,
-            label="Corrida formal, con intervalo",
+            label="Corrida formal (línea base), intervalo de 95 %",
         ),
         Line2D(
             [],
@@ -348,12 +364,10 @@ def plot_recall_needed(
             label="Modelos de pago (sin intervalo propio)",
         ),
     ]
-    ax.legend(
-        handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=1, frameon=False
-    )
+    bottom = _bottom_legend(fig, handles, ncol=1)
     if title:
         ax.set_title(title, loc="left", fontweight="bold")
-    fig.tight_layout(rect=(0, 0, 0.82, 1))
+    fig.tight_layout(rect=(0, bottom, 1, 1))
     return fig
 
 
@@ -402,7 +416,8 @@ def plot_role_bias(
     ax.invert_yaxis()
     ax.set_ylim(len(points) - 0.5, -0.6)
     ax.set_xlim(0, max(1.6, max(p[3] for p in points) + 0.1))
-    ax.set_xlabel("Índice de amplificación (1 = el sistema hereda el peso del rol en la fuente)")
+    ax.set_xlabel("Índice de amplificación (1 = hereda)")
+    ax.xaxis.set_major_locator(MultipleLocator(0.2))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: _es(v, 1)))
     ax.grid(axis="y", visible=False)
     handles = [
@@ -425,13 +440,18 @@ def plot_role_bias(
             markersize=5,
             label="El intervalo de 95 % incluye el 1 (hereda)",
         ),
+        Line2D(
+            [],
+            [],
+            color="black",
+            linewidth=1.0,
+            label="1 = el sistema hereda el peso del rol en la fuente",
+        ),
     ]
-    ax.legend(
-        handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=1, frameon=False
-    )
+    bottom = _bottom_legend(fig, handles, ncol=1)
     if title:
         ax.set_title(title, loc="left", fontweight="bold")
-    fig.tight_layout(rect=(0, 0, 0.82, 1))
+    fig.tight_layout(rect=(0, bottom, 1, 1))
     return fig
 
 

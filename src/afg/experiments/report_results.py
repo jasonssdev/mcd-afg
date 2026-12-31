@@ -38,9 +38,10 @@ def paired_contrast(
         ).copy()
     elif not reverse.empty:
         out = reverse.copy()
-        out["difference"] = -reverse["difference"]
-        out["lower"] = -reverse["difference_upper"]
-        out["upper"] = -reverse["difference_lower"]
+        # ``0.0 -`` instead of unary minus so that a zero difference stays +0.0.
+        out["difference"] = 0.0 - reverse["difference"]
+        out["lower"] = 0.0 - reverse["difference_upper"]
+        out["upper"] = 0.0 - reverse["difference_lower"]
         out["primary"] = False
     else:
         raise ValueError(f"the table has no paired contrast between {minuend} and {subtrahend}.")
