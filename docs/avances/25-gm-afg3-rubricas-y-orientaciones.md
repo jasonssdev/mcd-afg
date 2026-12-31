@@ -4,16 +4,17 @@
 |---|---|
 | **Documento** | 25 — Rúbricas y orientaciones para las entregas de AFG III |
 | **Autor** | Gustavo Martínez |
-| **Versión** | 1.0 |
-| **Fecha** | 2026-12-28 |
+| **Versión** | 1.1 |
+| **Fecha** | 2026-12-31 |
 | **Estado** | Para revisión del equipo |
-| **Base de trabajo** | Rúbricas oficiales de presentación e informe final, clases 1 y 2, guías semanales |
+| **Base de trabajo** | Rúbricas oficiales de presentación e informe final, clases 1 a 3, guías semanales 1 a 8, material del examen de grado |
 
 ## Historial de versiones
 
 | Versión | Fecha | Cambio | Motivo |
 |---|---|---|---|
 | 1.0 | 2026-12-28 | Se parafrasean las matrices de las dos rúbricas oficiales y se reúnen las orientaciones confirmadas en clases. | Complementar los lineamientos con los criterios de evaluación detallados. |
+| 1.1 | 2026-12-31 | Se actualizan el inventario de fuentes y las orientaciones con las guías de las semanas 5 a 8, la clase 3 y su documento de consejos, la asignación de revisión entre equipos y el examen de grado. | La versión 1.0 se basó en una copia parcial del curso. |
 
 Complemento de los [lineamientos del avance 24](24-gm-afg3-lineamientos-entregas.md) y del [análisis de brechas del avance 26](26-gm-afg3-analisis-brechas-y-propuestas.md). Las matrices siguientes son paráfrasis de los 84 descriptores de los PDF oficiales, no una transcripción literal ni una rúbrica nueva. Para calificar prevalecen los originales disponibles en Coursera.
 
@@ -59,23 +60,40 @@ El modelo de informe (pp. 5–7) incluye portada, resumen conciso de objetivo, m
 | Duración | Máximo 18 minutos por equipo; descuento anunciado de 10 puntos si se excede. No se infiere una fórmula adicional de conversión de nota. | Clase 1 |
 | Participación | Altamente deseable que participen todos; ausencia justificada admisible. | Clase 2 |
 | Publicación | Tarea de presentación final y foro de discusión. | Clase 1 |
-| Evaluación entre equipos | 11 de enero, 10 %; consultar asignación y actividad en Coursera. No se presupone instrumento ni modalidad no confirmados. | Clase 1; documento de revisión entre equipos |
+| Evaluación entre equipos | 11 de enero, 10 %. Jean14 revisa a Antonio20; Jose23 revisa a Jean14. Compartir el video en el foro, revisar el del equipo asignado, comentar en el foro y completar la rúbrica en el formulario. El contenido de la rúbrica y del formulario no figura en el material: confirmar en Coursera. | Clase 2; guía semana 5; asignación |
 | Informe | 30 páginas de contenido, excluidas portada, bibliografía y anexos; figuras y tablas del cuerpo cuentan. | Clases 1 y 2 |
 | Anexos | Mínimos necesarios; unas diez páginas como referencia oral, no límite formal. | Clase 2 |
 | Código | No se exige entrega ni ejecución; enlaces a GitHub válidos como evidencia. Informe comprensible por sí mismo. | Clase 2 |
 | Tutorías | Semanas 2 y 5 según syllabus; coordinar retroalimentación, idealmente sincrónica. No hay videos periódicos obligatorios para tutores según clase 1, aunque guía semana 2 menciona uno. | Syllabus, clase 1 y guía semana 2 |
 | Semana 3 | Preparación de presentación y revisión de rúbrica. | Guía semana 3 |
 | Semana 4 | Continuar proyecto con foco en informe; entrega de presentación según calendario. | Guía semana 4 y syllabus |
-| Semana 6 | Sesión sincrónica de orientaciones para informe. | Syllabus y clase 1 |
-| Semanas 7–8 | Preparación y entrega del informe. | Syllabus |
-| Examen de grado | Individual, posterior al cierre de AFG III; calendario y formato definitivo por comunicar. | Clases 1 y 2; información general AFG |
+| Semana 6 | Sesión sincrónica de orientaciones para el informe (clase 3, con documento de consejos); revisar todos los puntos de la rúbrica. | Syllabus, clase 1, guía semana 6 y clase 3 |
+| Semana 5 | Foro de videos y revisión entre equipos (ver arriba); foco en el informe. | Guía semana 5 |
+| Semana 7 | Entrega del informe final; revisar la rúbrica. | Guía semana 7 |
+| Semana 8 | Cierre del curso; llegan las calificaciones del informe y las instrucciones del examen de grado. | Guía semana 8 |
+| Citas y datos | Un estilo (APA, IEEE u otro oficial) aplicado de forma consistente; citar los datos abiertos; informar el tamaño de cada partición. | Clase 1 |
+| Ética | Pocos dilemas (dos o tres), en profundidad y conectados con metodología y resultados; análisis transversal, no un anexo. | Clase 2 |
+| Examen de grado | Individual, posterior al cierre: informe breve con dos preguntas sobre el proyecto, enviadas al correo institucional; dos o tres semanas para responder; el calendario se envía al cerrar la asignatura. | Clases 1 y 2; material del examen de grado |
+
+## Orientaciones del documento de la clase 3
+
+Fuente: documento de consejos y autoevaluación del informe final (fecha impresa: 13 de enero). Paráfrasis:
+
+- Trazabilidad uno a uno: problema, objetivos, métricas, resultados, discusión y conclusiones. Cada objetivo tiene evidencia en los resultados y cada conclusión remite a un objetivo, sin material nuevo.
+- Resultados comparables: baseline explícito, métricas coherentes con el problema y partición declarada (entrenamiento, validación y prueba); tablas y figuras con título, qué miden, unidad y partición.
+- Objetivos específicos y medibles, con criterio de éxito.
+- Estado del arte crítico y comparativo, con el vacío justificado; resumen técnico con el ciclo de vida completo y decisiones justificadas, con diagramas en lugar de código.
+- Discusión que interpreta (no repite), con limitaciones y aplicabilidad. Ética con riesgos concretos y mitigaciones definidos desde temprano.
+- Presupuesto de páginas: ver el [avance 24](24-gm-afg3-lineamientos-entregas.md), sección 5, donde también se señala su diferencia con el avance 26.
+- Autoevaluación: nota esperada de 5 a 1 por dimensión, marcando solo lo que tenga evidencia explícita; si una dimensión clave (de la 1 a la 7) queda bajo 4, se corrige antes de entregar. El documento indica que se trata de predecir al evaluador, no de ser optimista.
 
 ## Inventario de fuentes académicas
 
 - Semana 01: información general de AFG, syllabus, presentación de clase 1, transcripción de clase 1 y rúbrica del informe.
 - Semana 02: guía semanal.
-- Semana 03: guía semanal, transcripción de clase 2, rúbrica de presentación y asignación de revisión entre equipos.
+- Semana 03: guía semanal, asignación de tutores, transcripción de clase 2, rúbrica de presentación y asignación de revisión entre equipos (el PDF llamado «revisión entre equipos» es solo la tabla de asignación de grupos, no una rúbrica).
 - Semana 04: guía semanal.
-- Semanas 05–08: sin archivos en la copia compartida; revisar actualizaciones en Coursera.
+- Semanas 05 a 08: guías semanales; la semana 06 incluye además la presentación de la clase 3 con el documento de consejos del informe.
+- Semana 09: material del examen de grado y reglamento del programa.
 
-Los originales se mantienen en la plataforma académica. No se adjuntan archivos docentes ni la asignación de grupos al repositorio público. Podríamos utilizar estas matrices para revisar conjuntamente cada entregable antes de su publicación, sin asignar calificaciones anticipadas.
+Los originales se mantienen en la plataforma académica. No se adjuntan archivos docentes al repositorio público. Podríamos utilizar estas matrices para revisar conjuntamente cada entregable antes de su publicación, sin asignar calificaciones anticipadas.

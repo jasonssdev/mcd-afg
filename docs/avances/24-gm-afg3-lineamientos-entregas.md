@@ -4,16 +4,17 @@
 |---|---|
 | **Documento** | 24 — Lineamientos para las entregas finales de AFG III |
 | **Autor** | Gustavo Martínez |
-| **Versión** | 1.0 |
-| **Fecha** | 2026-12-28 |
+| **Versión** | 1.1 |
+| **Fecha** | 2026-12-31 |
 | **Estado** | Para revisión del equipo |
-| **Base de trabajo** | Syllabus, clases, guías semanales y rúbricas de AFG III |
+| **Base de trabajo** | Syllabus, clases 1 a 3, guías semanales 1 a 8, rúbricas, documento de consejos para el informe final y material del examen de grado de AFG III |
 
 ## Historial de versiones
 
 | Versión | Fecha | Cambio | Motivo |
 |---|---|---|---|
 | 1.0 | 2026-12-28 | Se consolidan calendario, ponderaciones, criterios de evaluación, listas de verificación y aspectos pendientes de validación. | Coordinar al equipo para las entregas finales de AFG III. |
+| 1.1 | 2026-12-31 | Se incorporan las guías de las semanas 5 a 8, la clase 3 con su documento de consejos para el informe, la asignación de revisión entre equipos y el material del examen de grado. Se actualizan los aspectos pendientes de validación. | Completar la versión 1.0, que se basó en una copia parcial del curso. |
 
 ## 1. Propósito
 
@@ -38,6 +39,12 @@ y las rúbricas de evaluación del curso.
 - Penalización por exceder la duración: 10 puntos.
 - Entrega del video en la actividad correspondiente.
 - Publicación en el foro para la evaluación entre equipos.
+- Participación de todos los integrantes: altamente deseable,
+  porque hay un solo video. No es un ítem de evaluación y la
+  ausencia justificada es admisible.
+- Alcance: resultados finales y completos, no parciales.
+- Datos: indicar si son abiertos y citarlos; informar el tamaño
+  de cada partición (entrenamiento, validación y prueba).
 
 ### Criterios de evaluación
 
@@ -81,7 +88,22 @@ y las rúbricas de evaluación del curso.
 
 Ponderación: 10%.
 
+Asignación (documento de revisión entre equipos, corregida en
+la plataforma durante la clase 2): el equipo Jean14 revisa
+al equipo Antonio20, y el equipo Jose23 revisa a Jean14.
+El tutor es el mismo de AFG II.
+
+Según la guía de la semana 5, el procedimiento es:
+compartir el video en el foro, revisar el video del equipo
+asignado, comentar en el foro y completar la rúbrica de
+revisión entre equipos en el formulario correspondiente.
+El contenido de esa rúbrica y del formulario no figura en el
+material disponible: se confirma en Coursera.
+
 - [ ] Revisar las instrucciones oficiales.
+- [ ] Compartir el video en el foro.
+- [ ] Comentar en el foro el video del equipo asignado.
+- [ ] Completar la rúbrica en el formulario correspondiente.
 - [ ] Revisar las presentaciones asignadas.
 - [ ] Aplicar los criterios de evaluación establecidos.
 - [ ] Completar la actividad dentro del plazo.
@@ -95,6 +117,19 @@ excluyendo portada, bibliografía y anexos.
 
 Las tablas y figuras incorporadas en el cuerpo
 del informe cuentan dentro de este límite.
+Exceder las 30 páginas reduce la calidad evaluada del informe
+(no se indica un descuento fijo).
+
+Otros requisitos confirmados en clase:
+
+- Citas: un estilo reconocido (APA, IEEE u otro oficial),
+  aplicado de forma consistente.
+- Anexos: los mínimos necesarios; unas diez páginas es una
+  referencia oral, no una regla escrita.
+- Código: no se exige; los enlaces a GitHub son válidos como
+  evidencia, porque los profesores los abren.
+- Ética: análisis profundo y transversal, con dos o tres dilemas
+  conectados con la metodología y los resultados; no es un anexo.
 
 ### Dimensiones de evaluación
 
@@ -113,7 +148,12 @@ del informe cuentan dentro de este límite.
 
 ### Lista de verificación
 
-- [ ] Verificar la trazabilidad entre objetivos y resultados.
+- [ ] Verificar la trazabilidad uno a uno: problema, objetivos,
+  métricas, resultados, discusión y conclusiones.
+- [ ] Confirmar que las conclusiones no incorporan material nuevo.
+- [ ] Declarar un baseline explícito.
+- [ ] Declarar la partición de datos y su tamaño.
+- [ ] Redactar objetivos específicos con criterio de éxito.
 - [ ] Justificar las decisiones metodológicas.
 - [ ] Documentar datos, particiones y experimentos.
 - [ ] Incorporar evidencia de los resultados.
@@ -124,8 +164,36 @@ del informe cuentan dentro de este límite.
 - [ ] Revisar referencias y citas.
 - [ ] Verificar el límite de páginas.
 - [ ] Revisar la rúbrica oficial.
+- [ ] Completar la autoevaluación de la clase 3 (ver abajo).
 - [ ] Realizar la revisión final del equipo.
 - [ ] Entregar el informe.
+
+### Consejos de la clase 3 para el informe
+
+El documento de la clase 3 (fecha impresa: 13 de enero)
+propone lo siguiente, en paráfrasis:
+
+- Distribución orientativa de páginas: introducción y problema,
+  3 a 4; estado del arte, 5 a 6; resumen técnico, 8 a 10;
+  resultados, 5 a 6; discusión, 4 a 5; conclusiones, ética y
+  trabajo futuro, 3 a 4. La introducción no supera 2 páginas.
+- Errores típicos: sin baseline, métricas que no reflejan el
+  objetivo, resultados sin partición definida, discusión
+  superficial y conclusiones desconectadas de los objetivos.
+- Autoevaluación: marcar solo lo que tenga evidencia explícita
+  en el texto y asignar una nota esperada de 5 a 1 por dimensión.
+  Si una dimensión clave (de la 1 a la 7) queda bajo 4,
+  se corrige antes de entregar.
+- Diagnóstico final: baseline y partición descritos, cada
+  decisión técnica justificada y el informe dentro de las 30 páginas.
+
+Nota para alinear: el presupuesto de páginas del
+[avance 26](26-gm-afg3-analisis-brechas-y-propuestas.md), sección 8.1
+(resumen e índice 2, introducción 1, problema 2, estado del arte 4,
+resumen técnico 6, resultados 6, discusión 4, conclusiones 2,
+ética 2, futuro 1), difiere del documento de la clase 3 en el
+estado del arte (4 frente a 5 a 6) y en el resumen técnico
+(6 frente a 8 a 10). El equipo decide cómo conciliarlos.
 
 ## 6. Vinculación con el proyecto de investigación
 
@@ -149,25 +217,41 @@ https://github.com/jasonssdev/openkos
 
 ## 7. Aspectos pendientes de validación
 
-Para la reunión con el ayudante:
+Resueltos con el material completo:
 
-- Confirmar el alcance esperado de la presentación final.
+- Alcance de la presentación: resultados finales y completos.
+- Participación en el video: altamente deseable, no obligatoria.
+- Anexos: mínimos; unas diez páginas como referencia oral.
+- Procedimiento de evaluación entre equipos: ver sección 4.
+- Guías frente a clases: la guía de la semana 2 menciona un
+  video de avance, pero la clase 1 y el syllabus indican
+  sesiones de retroalimentación con el tutor, sin video.
+  Prevalece la clase 1.
+
+Siguen abiertos, para la reunión con el ayudante:
+
 - Validar las prioridades de investigación para AFG III.
-- Confirmar los requisitos de participación en el video.
-- Aclarar las instrucciones de evaluación entre equipos.
-- Confirmar las condiciones de extensión de los anexos.
-- Aclarar las diferencias entre las guías semanales
-  y las instrucciones comunicadas en clases.
+  Continúan vinculadas al issue #341 y sujetas al acuerdo del equipo.
+- Contenido de la rúbrica y del formulario de evaluación entre
+  equipos: no figura en el material; confirmar en Coursera.
 
-La priorización de las actividades de investigación
-continúa vinculada al issue #341 y está sujeta
-al acuerdo del equipo.
+## 8. Examen de grado
 
-## 8. Fuentes académicas
+Posterior al cierre de AFG III y de carácter individual: un breve
+informe escrito con dos preguntas sobre el proyecto, que los
+profesores elaboran al evaluar los informes. Las preguntas llegan
+al correo institucional. El plazo para responder es de dos o tres
+semanas. El calendario se envía al cerrar la asignatura; mientras
+tanto no se debe dar por supuesta ninguna fecha.
+
+## 9. Fuentes académicas
 
 - Syllabus de AFG III.
-- Presentaciones de las clases de AFG III.
-- Guías semanales de trabajo.
+- Presentaciones y transcripciones de las clases 1 a 3 de AFG III.
+- Guías semanales de trabajo (semanas 1 a 8).
+- Documento de consejos y autoevaluación del informe final.
+- Asignación de revisión entre equipos.
+- Material del examen de grado.
 - Rúbrica de presentación final.
 - Rúbrica de informe final.
 
