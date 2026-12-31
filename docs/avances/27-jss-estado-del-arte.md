@@ -39,6 +39,10 @@
 - **Construir un índice ayuda, pero está mal medido.** Los sistemas que organizan el contenido
   antes de consultarlo se comparan entre sí como sistemas completos, así que no se sabe cuánto
   aporta la estructura y cuánto quien la construye.
+- **La idea de compilar tiene origen y formato, pero no evaluación.** El patrón «LLM Wiki»
+  (Karpathy, 2026) propone que un modelo mantenga una base de páginas enlazadas en lugar de
+  buscar en las fuentes cada vez, y OKF (Google Cloud, 2026) la lleva a un formato portable; son
+  una propuesta de practicante y un borrador, sin medición publicada de si compilar conviene.
 - **Los errores de extracción son un riesgo conocido.** Un error escrito una vez en una base se lee
   en cada consulta; la literatura lo advierte, pero casi no lo mide en este dominio.
 - **Lo que falta.** Una medición controlada que separe el valor de la estructura, el costo de
@@ -145,12 +149,27 @@ el cocinero. Además, sus grafos modelan entidades y relaciones generales, no de
 evidencia y estado vigente, y GraphRAG es un *preprint* sin revisión por pares, por lo que se usa
 como antecedente y no como evidencia concluyente.
 
+**El patrón «LLM Wiki» y OKF.** La idea de compilar antes de consultar tiene también un origen
+fuera de la literatura académica. Karpathy (2026) publicó el patrón «LLM Wiki»: en lugar de buscar en
+los documentos originales en cada consulta, como hace RAG, un modelo de lenguaje construye y mantiene
+de forma incremental una base de páginas enlazadas entre el usuario y sus fuentes, de modo que el
+conocimiento se elabora una vez y se mantiene al día. OKF (Google Cloud, 2026), en su borrador v0.1,
+lo formaliza como un formato portable, y es el que usa el instrumento OpenKOS para su representación
+persistente. Ambos suponen que mantener la base cuesta poco y que la estructura añadida rinde más de
+lo que cuesta producirla y vigilarla. Su fortaleza es plantear con claridad la alternativa a RAG y
+un formato para registrar el origen de cada afirmación; su límite es que uno es una propuesta de un
+practicante, sin revisión por pares, y el otro un borrador, y que ninguno publica una evaluación
+empírica de si compilar conviene frente a recuperar.
+
 **Relación con este proyecto.** Es la familia más cercana a C2. El diseño de tres condiciones
 descompone la comparación: C2 frente a C3 aísla el efecto de que la base la construya una máquina
 que se equivoca, porque ambas comparten el mismo código de consulta y solo cambian las decisiones y
 sus enlaces. C3 frente a C1 es una lectura descriptiva, no preregistrada
 ([avance 13](13-jss-conclusiones.md), §4). Con ello no se elimina la confusión entre el diseño de
-la extracción y la capacidad del modelo, y así se declara.
+la extracción y la capacidad del modelo, y así se declara. El patrón «LLM Wiki» y OKF explican de
+dónde viene la pregunta y por qué el instrumento tiene la forma que tiene; este estudio no los
+evalúa como propuestas ni trata de OpenKOS, sino que lo usa como instrumento para medir, bajo
+condiciones controladas, si compilar rinde frente a recuperar.
 
 ## 6. Extracción de información con modelos de lenguaje y propagación de errores
 
@@ -273,6 +292,7 @@ diseño, y el marco del NIST estructura el análisis ético.
 | Auditoría de decisiones (Murray et al., 2009) | Muestra que reconstruir la historia de una decisión es real y difícil | Sin datos reutilizables ni medición de sistemas automáticos | Construye la referencia reutilizable y mide el seguimiento automático |
 | RAG (Lewis et al., 2020) | Responde con fragmentos relevantes, sin preparar los documentos | Sin memoria entre consultas; no ve la relación entre pasajes lejanos; unidad = fragmento | Es la condición C1, la práctica actual |
 | Índices estructurados (Edge et al., 2024; Guo et al., 2025) | Reúne información dispersa mediante una estructura previa | Sistemas completos comparados entre sí; no separan estructura y constructor; no modelan decisiones | Condición C2; C3 permite separar el costo de construirla con una máquina |
+| Compilar antes de consultar: patrón «LLM Wiki» (Karpathy, 2026) y OKF (Google Cloud, 2026) | Propone mantener una base de páginas enlazadas en lugar de recuperar fuentes en cada consulta, y un formato portable para ella | Propuesta de practicante y borrador, sin revisión por pares ni evaluación empírica; la estructura añadida debe justificar su costo | Origen de la pregunta y del instrumento OpenKOS; el estudio mide si compilar rinde frente a RAG |
 | Extracción con modelos de lenguaje y propagación de errores (Dagdelen et al., 2024; Cai y O'Connor, 2025; Zhang y Li, 2026) | Extrae información estructurada; advierte que el error se propaga | Tareas con definición estable; poca medición sobre la respuesta final en este dominio | Atribuye cada error a su etapa de origen (OE4) |
 | Conocimiento temporal (Liska et al., 2022; Vu et al., 2024; Cai et al., 2023) | Evalúa respuestas vigentes frente a desactualizadas | Hechos del mundo, no decisiones internas; no mide el aporte de registrar la evolución | Sustenta H4; adopta validez frente a registro (Kulkarni y Michels, 2012) |
 | Memoria organizacional y racionalidad de diseño (Walsh y Ungson, 1991; Buckingham Shum y Hammond, 1994; Zhou et al., 2026) | Formula el costo de registrar frente al beneficio de recordar | Depende de que alguien documente; el trabajo con modelos no sigue decisiones entre reuniones | Extrae de la transcripción y mide el costo del camino automático |
@@ -282,7 +302,7 @@ diseño, y el marco del NIST estructura el análisis ético.
 ## 12. Por qué este estudio es necesario
 
 Cada pieza del problema tiene antecedentes: reconocer decisiones, reconstruir su historia, indexar
-antes de consultar, extraer con modelos de lenguaje, razonar sobre el tiempo y medir con jueces
+antes de consultar (incluida la propuesta de compilar en lugar de recuperar), extraer con modelos de lenguaje, razonar sobre el tiempo y medir con jueces
 automáticos. Lo que falta es la combinación medida con control, y tres hechos lo muestran.
 
 Primero, los estudios de índices estructurados comparan sistemas completos entre sí y no separan el
@@ -313,7 +333,7 @@ algo que hasta ahora aparecía mezclado.
 | Sección de este documento | Fuente que la alimenta |
 |---|---|
 | 2 a 4 (decisiones en reuniones, seguimiento, RAG) | [Avance 04](04-jss-bibliografia.md), secciones 1 y 2 y «Trabajos relacionados»; [avance 01](01-jss-problema.md), §2 y §3 |
-| 5 y 6 (índices estructurados, extracción y errores) | Avance 04, secciones 2 y 3; [pre-informe 02](informes/02-jss-pre-informe.md), §2.2 y §7.1; [avance 13](13-jss-conclusiones.md), §4 |
+| 5 y 6 (índices estructurados, patrón «LLM Wiki» y OKF, extracción y errores) | Avance 04, secciones 2, 3 y 7; [pre-informe 02](informes/02-jss-pre-informe.md), §2.2 y §7.1; [avance 13](13-jss-conclusiones.md), §4 |
 | 7 y 8 (tiempo, memoria organizacional) | Avance 04, secciones 5 y 6; [avance 03](03-jss-objetivos.md), H4 |
 | 9 y 10 (jueces, atribución, procedencia) | Avance 04, secciones 4 y 7; [avance 06](06-jss-metodologia.md) |
 | 12 (brecha) | [Avance 01](01-jss-problema.md), §4 y §5; pre-informe 02, §2.2 |

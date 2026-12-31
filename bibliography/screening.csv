@@ -47,4 +47,5 @@ zhou2026using,Using LLMs in Generating Design Rationale for Software Architectur
 lebo2013provo,PROV-O: The PROV Ontology,2013,W3C Recommendation,,true,local-first-privacy,8.7,included,w3-org,"W3C Recommendation, 30 April 2013; basis for extraction provenance model."
 singh2019decision,Decision Provenance: Harnessing Data Flow for Accountable Systems,2019,IEEE Access 7,10.1109/ACCESS.2018.2887201,true,local-first-privacy,8.7,included,crossref-doi,
 tabassi2023airmf,Artificial Intelligence Risk Management Framework (AI RMF 1.0),2023,NIST AI 100-1,10.6028/NIST.AI.100-1,true,local-first-privacy,8.7,included,nist-gov,Ethics framework used in thesis section 6.4; NIST notes it is under review.
+karpathy2026llmwiki,LLM Wiki,2026,GitHub Gist (grey literature),,false,rag-vs-compiled,8.2,included,primary-source,"Gist (llm-wiki.md), created 2026-04-04. Practitioner proposal, not peer reviewed; conceptual origin of the compile-versus-retrieve question."
 okf2026spec,Open Knowledge Format (OKF) - specification v0.1 (draft),2026,Google Cloud (draft spec),,false,local-first-privacy,8.7,included,primary-source,"Draft spec; format used by the OpenKOS instrument, cite as draft."
