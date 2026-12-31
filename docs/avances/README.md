@@ -37,6 +37,7 @@ modelos y los resultados con sus conclusiones.
 | [`24-gm-afg3-lineamientos-entregas.md`](24-gm-afg3-lineamientos-entregas.md) | Lineamientos de las entregas finales de AFG III: calendario y ponderaciones, criterios de la presentación y del informe, listas de verificación y aspectos pendientes de validar con el ayudante |
 | [`25-gm-afg3-rubricas-y-orientaciones.md`](25-gm-afg3-rubricas-y-orientaciones.md) | Paráfrasis de las rúbricas oficiales de presentación e informe final de AFG III y orientaciones confirmadas en clases |
 | [`26-gm-afg3-analisis-brechas-y-propuestas.md`](26-gm-afg3-analisis-brechas-y-propuestas.md) | Contraste entre las rúbricas de AFG III y la evidencia del proyecto, alternativas para cubrir las brechas y consultas para el ayudante, sujetas a acuerdo del equipo (issue #341) |
+| [`27-jss-estado-del-arte.md`](27-jss-estado-del-arte.md) | Estado del arte crítico y comparado para el informe final de AFG III: nueve familias de trabajos (detección de decisiones, seguimiento entre reuniones, RAG, índices estructurados, extracción y errores, conocimiento temporal, memoria organizacional, jueces y atribución, procedencia) con supuestos, fortalezas y límites, tabla comparativa y el argumento de por qué el estudio es necesario. Sintetiza el avance 04; no agrega referencias ni resultados |
 | [`informes/`](informes/) | Los informes del curso como documentos vivos (pre-informe de AFG2 y, después, informe final de AFG3), armados a partir de estos avances |
 
 ## Plantilla
