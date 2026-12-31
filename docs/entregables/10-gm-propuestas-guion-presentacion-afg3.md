@@ -4,7 +4,7 @@
 |---|---|
 | Autor | Gustavo Martínez (gm) |
 | Fecha | 31 de diciembre de 2026 |
-| Estado | Sugerencias para revisión de Jason y Germán |
+| Estado | Propuestas integradas en el informe final v1.2, el guion v1.3 y la presentación revisada (guardada en la carpeta del equipo, fuera del repositorio) |
 | Base revisada | Guion 09, v1.1; informe final 03, v1.1; PowerPoint «AFG3 Entrega 01 - Presentación final Propuesta», 19 láminas |
 | Versión del repositorio | `2fc8f35cee369659ddefe46b91a8fb26a6e3b29a` |
 | Entrega que se prepara | Video del 4 de enero de 2027; esta revisión también identifica precisiones que podrían trasladarse al informe final |
