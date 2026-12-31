@@ -38,6 +38,14 @@ El eje se registra por referencia en `screening.csv` (columna `axis`), no en `re
 porque la asignación de eje de una referencia es un juicio editorial hecho durante el
 cribado, no un hecho bibliográfico.
 
+## Modelos, software y estadística
+
+Las referencias que no pertenecen a una de las siete secciones (modelos y software con que
+se corrió el proyecto, y las referencias estadísticas del acuerdo entre personas) llevan en
+`keywords` la marca `extra-software` o `extra-agreement`, y `extra` en la columna `section`
+de `screening.csv`. Corresponden al grupo 8 y al grupo 4 de la bibliografía comentada
+(`docs/avances/04-jss-bibliografia.md`).
+
 ## Cómo entra una referencia nueva a esta bibliografía
 
 1. **Agregar la entrada BibTeX a `refs.bib`**, en la sección a la que pertenece, con una
