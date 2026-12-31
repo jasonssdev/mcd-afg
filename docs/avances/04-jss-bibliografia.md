@@ -4,7 +4,7 @@
 |---|---|
 | **Documento** | 04 — Bibliografía |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 1.9 |
+| **Versión** | 1.10 |
 | **Fecha** | 2026-12-31 |
 | **Estado** | Vigente |
 
@@ -22,6 +22,7 @@
 | 1.7 | 2026-11-02 | Se agrega la referencia de OpenKOS 0.7.0 como software (repositorio público, licencia Apache 2.0), en el grupo 7, y se aclara que lo desarrolló un integrante del equipo. Las demás entradas no cambian. | El pre-informe de AFG2 cita OpenKOS y no tenía una referencia verificable; la versión 0.7.0 es la fijada para las corridas. |
 | 1.8 | 2026-11-30 | Se precisa el alcance de C3 en el vínculo con GraphRAG. | Explicitar qué información sustituye el control y el carácter descriptivo de C3 frente a C1. |
 | 1.9 | 2026-12-31 | Se agrega el patrón «LLM Wiki» de Karpathy (2026) en el grupo 2, marcado como literatura gris sin revisión por pares, y se vincula en el grupo 7 con la especificación OKF. Las demás entradas no cambian. | Es el origen conceptual del instrumento evaluado y de la pregunta de compilar frente a recuperar, y no figuraba en la bibliografía. |
+| 1.10 | 2026-12-31 | Se agregan las referencias que el informe final cita y no figuraban aquí: Cohen (1960) y Landis y Koch (1977) en el grupo 4, y un grupo 8, «Modelos y software», con Chen et al. (2024), Google DeepMind (s.f.), LangChain (2026), Ollama (2026), OpenAI (2025), Qwen Team (2025) y el repositorio del proyecto (Sepúlveda et al., 2026). La entrada de OpenKOS pasa a citar las versiones 0.7.0 y 0.7.3, como el informe. Las demás entradas no cambian. | El informe final (`informes/03-jss-informe-final.md`) cita estas fuentes y este documento es la única fuente de citas del proyecto. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -42,12 +43,13 @@ proyecto parte y quiere superar, la recuperación aumentada (sección 2); luego 
 sabe sobre extraer información con modelos de lenguaje y sobre los errores que eso
 introduce (sección 3); cómo se evalúa si una respuesta es correcta y tiene fuente (sección
 4); cómo se representa que el conocimiento cambia con el tiempo (sección 5); qué entiende
-la literatura de gestión por memoria organizacional (sección 6); y, por último, los marcos
-para registrar de dónde viene cada dato y para gestionar riesgos (sección 7).
+la literatura de gestión por memoria organizacional (sección 6); después los marcos
+para registrar de dónde viene cada dato y para gestionar riesgos (sección 7); y, por último, los
+modelos y el software que se usaron (sección 8).
 
 ## Nota de estilo y verificación
 
-Formato **APA 7ª edición**, un único estilo en todo el documento. Las 50 entradas provienen
+Formato **APA 7ª edición**, un único estilo en todo el documento. Las 60 entradas provienen
 de [`../../bibliography/refs.bib`](../../bibliography/refs.bib), que a su vez transcribe la
 bibliografía verificada de la propuesta (§8). **Todas fueron contrastadas contra fuente
 primaria** (ACL Anthology, Crossref, DOI del editor, w3.org, nist.gov) antes de incorporarse
@@ -56,7 +58,9 @@ al proyecto. Los **preprints sin revisión por pares** se marcan explícitamente
 revisados. El patrón «LLM Wiki» (grupo 2) es
 literatura gris: una propuesta publicada por su autor en un repositorio abierto, sin revisión por
 pares; se marca como `[Literatura gris, sin revisión por pares]` y se usa como origen de una idea,
-no como evidencia.
+no como evidencia. Las fichas técnicas de modelos y el software (grupo 8) también son documentación
+de proveedor o de repositorio, no literatura revisada por pares: se marcan como `[Documentación técnica]`
+o `[Software]` y se citan para fijar qué modelo o versión se usó, no como evidencia de resultados.
 
 ## Fuente de datos pública
 
@@ -244,7 +248,7 @@ Rashkin et al. y Bohnet et al. definen cómo medirla, y es la base de la regla d
 tratan sobre usar un modelo de lenguaje como juez de otro (la técnica llamada LLM-as-a-judge): Zheng et al. muestran que puede
 funcionar, y Wang et al. y Panickssery et al. muestran sus sesgos, en particular que un
 modelo tiende a favorecer sus propias respuestas. Por eso el LLM-as-a-judge del proyecto pertenece a
-otra familia de modelos y se valida con personas.
+otra familia de modelos y se valida con personas. Cohen y Landis y Koch son las referencias estadísticas de la medida de acuerdo entre personas (kappa) y de la escala con que se lee.
 
 Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang, Y., Madotto, A., &
 Fung, P. (2023). Survey of hallucination in natural language generation. *ACM Computing
@@ -280,6 +284,10 @@ Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.acl-
 Panickssery, A., Bowman, S. R., & Feng, S. (2024). LLM evaluators recognize and favor their
 own generations. En *Advances in Neural Information Processing Systems 37 (NeurIPS 2024)*
 (pp. 68772–68802).
+
+Cohen, J. (1960). A coefficient of agreement for nominal scales. *Educational and Psychological Measurement*, *20*(1), 37–46. https://doi.org/10.1177/001316446002000104
+
+Landis, J. R., & Koch, G. G. (1977). The measurement of observer agreement for categorical data. *Biometrics*, *33*(1), 159–174. https://doi.org/10.2307/2529310
 
 ## 5. Temporalidad del conocimiento
 
@@ -392,8 +400,31 @@ Google Cloud. (2026). *Open Knowledge Format (OKF): Especificación v0.1* [Borra
 de la representación persistente usada por el instrumento OpenKOS (documento 06, §5–6).
 Documento borrador sin DOI ni versión estable publicada; se cita como tal.
 
-Sepúlveda, J. (2026). *OpenKOS* (Versión 0.7.0) [Software]. GitHub. https://github.com/jasonssdev/openkos Licencia Apache 2.0; versión publicada el
+Sepúlveda, J. (2026). *OpenKOS* (Versiones 0.7.0 y 0.7.3) [Software]. GitHub. https://github.com/jasonssdev/openkos Licencia Apache 2.0; la versión 0.7.0 se publicó el
 29 de octubre de 2026.
+
+## 8. Modelos y software
+
+*Para qué sirve este grupo.* Un resultado con modelos de lenguaje solo se puede repetir si se sabe
+qué modelo y qué versión se usaron. Aquí están las fichas y los informes técnicos de los modelos
+que cumplen cada rol en los experimentos (generador, extractor, juez y *embeddings*), el software
+que los ejecuta y el repositorio con el código y las tablas del proyecto. Son fuentes de proveedor,
+no estudios revisados por pares: fijan qué se usó, no respaldan ningún resultado. Los preprints se
+marcan como tales.
+
+Chen, J., Xiao, S., Zhang, P., Luo, K., Lian, D., & Liu, Z. (2024). *M3-Embedding: Multi-linguality, multi-functionality, multi-granularity text embeddings through self-knowledge distillation* (arXiv:2402.03216) [Preprint, sin revisión por pares]. https://doi.org/10.48550/arXiv.2402.03216
+
+Google DeepMind. (s.f.). *Gemma 4 model card* [Documentación técnica]. Google AI for Developers. Recuperado el 9 de noviembre de 2026, de https://ai.google.dev/gemma/docs/core/model_card_4
+
+LangChain. (2026). *langchain-text-splitters* (Versión 1.1.3) [Software]. https://github.com/langchain-ai/langchain
+
+Ollama. (2026). *Ollama* (Versión 0.32.9) [Software]. https://github.com/ollama/ollama
+
+OpenAI. (2025). *gpt-oss-120b & gpt-oss-20b model card* (arXiv:2508.10925) [Preprint, sin revisión por pares]. https://doi.org/10.48550/arXiv.2508.10925
+
+Qwen Team. (2025). *Qwen3 technical report* (arXiv:2505.09388) [Preprint, sin revisión por pares]. https://doi.org/10.48550/arXiv.2505.09388
+
+Sepúlveda, J., Vega, G., & Martínez, G. (2026). *mcd-afg: Compilar o recuperar, código, cuadernos y tablas de resultados* [Software]. GitHub. https://github.com/jasonssdev/mcd-afg
 
 ## Trabajos relacionados y su vínculo con el proyecto
 
@@ -475,7 +506,7 @@ respuestas etiquetadas a mano, con seis requisitos fijados antes de ver resultad
 
 | Afirmación | Dónde se verifica |
 |---|---|
-| Las 50 entradas y su organización temática (secciones 1 a 7) | [`../../bibliography/refs.bib`](../../bibliography/refs.bib) |
+| Las 60 entradas y su organización temática (secciones 1 a 8) | [`../../bibliography/refs.bib`](../../bibliography/refs.bib) |
 | Verificación contra fuente primaria | [`../../bibliography/refs.bib`](../../bibliography/refs.bib), cabecera del archivo |
 | Preprints marcados: Edge et al. 2024, Cai & O'Connor 2025, Zhang & Li 2026, Bohnet et al. 2022 | [`../../bibliography/refs.bib`](../../bibliography/refs.bib), campo `keywords` |
 | Página de licencia AMI como fuente de datos pública | [`../../config/corpus.toml`](../../config/corpus.toml) |
