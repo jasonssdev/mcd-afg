@@ -16,6 +16,7 @@ from typing import Any, cast
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.figure import Figure
+from matplotlib.patches import Patch
 from matplotlib.ticker import FuncFormatter, MultipleLocator, NullFormatter
 
 from afg.eda.tables import format_thousands as _es
@@ -23,6 +24,18 @@ from afg.eda.tables import format_thousands as _es
 FIGURE_DPI = 150
 _COLORS = ["#0173B2", "#DE8F05", "#029E73", "#D55E00"]  # colour-blind-safe (seaborn "colorblind")
 _GREY = "#B4BAC0"  # de-emphasised bars next to a highlighted one
+
+# Fixed colour of each experimental condition in every report figure. These four colours mean
+# a condition and nothing else: series that are not conditions use the neutral greys below.
+CONDITION_COLORS: dict[str, str] = {
+    "C0": "#7F7F7F",  # grey: no supporting text
+    "C1": "#0173B2",  # blue: conventional RAG over the text (the baseline)
+    "C2": "#DE8F05",  # orange: automatic knowledge base
+    "C3": "#029E73",  # green: base built from human decisions
+}
+NEUTRAL_DARK = "#2B2B2B"
+NEUTRAL_MID = "#6E6E6E"
+NEUTRAL_LIGHT = "#C8C8C8"
 
 
 def apply_style() -> None:
@@ -61,8 +74,12 @@ def video_style() -> Iterator[None]:
 
 
 @contextmanager
-def report_style() -> Iterator[None]:
-    """Matplotlib settings for a figure printed at page width in a written report."""
+def report_style(*, compact: bool = False) -> Iterator[None]:
+    """Matplotlib settings for a figure printed at page width in a written report.
+
+    With ``compact`` the figure is drawn at the width it will be printed (about 16 cm) with
+    9 to 10 pt text and 300 dpi, so that nothing is rescaled in the document.
+    """
     params: dict[str, Any] = {
         "font.size": 12,
         "axes.titlesize": 14,
@@ -77,6 +94,19 @@ def report_style() -> Iterator[None]:
         "axes.spines.right": False,
         "axes.axisbelow": True,
     }
+    if compact:
+        params.update(
+            {
+                "font.size": 9,
+                "axes.titlesize": 10,
+                "axes.labelsize": 9,
+                "xtick.labelsize": 9,
+                "ytick.labelsize": 9,
+                "legend.fontsize": 8.5,
+                "figure.figsize": (6.4, 3.6),
+                "savefig.dpi": 300,
+            }
+        )
     with plt.rc_context(cast("Any", params)):
         yield
 
@@ -335,8 +365,11 @@ def plot_hbars(
     log_x: bool = False,
     highlight: Collection[str] | None = None,
     subtitle: str = "",
+    color: str | None = None,
 ) -> Figure:
     """Horizontal bars in the given order, each followed by its annotation text.
+
+    ``color`` replaces the accent colour (for figures whose bars are not a condition).
 
     With ``highlight`` the named bars keep the accent colour and the others turn grey, so the
     eye lands on the key value; ``subtitle`` adds a second line under the title.
@@ -352,7 +385,8 @@ def plot_hbars(
     fig, ax = plt.subplots()
     labels = list(values)
     widths = list(values.values())
-    colors = [_COLORS[0] if highlight is None or k in highlight else _GREY for k in labels]
+    accent = _COLORS[0] if color is None else color
+    colors = [accent if highlight is None or k in highlight else _GREY for k in labels]
     ax.barh(labels, widths, color=colors, height=0.6)
     ax.invert_yaxis()
     if log_x:
@@ -472,20 +506,28 @@ def plot_role_authorship(roles: pd.DataFrame, *, title: str = "") -> Figure:
 
 
 def plot_agreement_by_axis(
-    rows: Sequence[tuple[str, int, float, float]], *, title: str = ""
+    rows: Sequence[tuple[str, int, float, float]],
+    *,
+    title: str = "",
+    colors: tuple[str, str] | None = None,
+    title_size: float = 14,
+    panel_size: float = 12,
 ) -> Figure:
     """Two panels with Cohen's kappa and simple agreement for each annotated axis.
 
     ``rows`` holds ``(axis label, number of items, kappa, simple agreement in [0, 1])``. A NaN
     kappa (no variation in the labels) is drawn as an empty bar with the word ``indefinido``,
-    never as zero.
+    never as zero. ``colors`` (kappa, agreement) replaces the default blue and orange, and the
+    agreement bars are then hatched so that the panels also differ in grayscale; the sizes of
+    the figure title and of the panel titles are parameters for print.
     """
     labels = [f"{name}\n({n} pares)" for name, n, _, _ in rows]
     kappas = [k for _, _, k, _ in rows]
     agree = [a for _, _, _, a in rows]
     fig, (kax, aax) = plt.subplots(1, 2, sharey=True)
     ys = list(range(len(rows)))
-    kax.barh(ys, [0.0 if pd.isna(k) else k for k in kappas], color=_COLORS[0], height=0.55)
+    kappa_color, agree_color = colors if colors is not None else (_COLORS[0], _COLORS[1])
+    kax.barh(ys, [0.0 if pd.isna(k) else k for k in kappas], color=kappa_color, height=0.55)
     for y, k in zip(ys, kappas, strict=True):
         if pd.isna(k):
             kax.text(0.02, y, "indefinido", va="center", style="italic", color="#555555")
@@ -494,19 +536,26 @@ def plot_agreement_by_axis(
     kax.set_xlim(0, 1.15)
     kax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: _es(v, 1)))
     kax.set_xlabel("Kappa de Cohen")
-    kax.set_title("Kappa", loc="left", fontsize=12)
-    aax.barh(ys, [a * 100 for a in agree], color=_COLORS[1], height=0.55)
+    kax.set_title("Kappa", loc="left", fontsize=panel_size)
+    aax.barh(
+        ys,
+        [a * 100 for a in agree],
+        color=agree_color,
+        height=0.55,
+        hatch="///" if colors is not None else None,
+        edgecolor="white" if colors is not None else None,
+    )
     for y, a in zip(ys, agree, strict=True):
         aax.text(a * 100 + 1, y, _pct(a), va="center")
     aax.set_xlim(0, 118)
     aax.set_xlabel("% de pares con la misma etiqueta")
-    aax.set_title("Acuerdo simple", loc="left", fontsize=12)
+    aax.set_title("Acuerdo simple", loc="left", fontsize=panel_size)
     kax.set_yticks(ys, labels)
     kax.invert_yaxis()
     for ax in (kax, aax):
         ax.grid(axis="y", visible=False)
     if title:
-        fig.suptitle(title, x=0.01, ha="left", fontsize=14, fontweight="bold")
+        fig.suptitle(title, x=0.01, ha="left", fontsize=title_size, fontweight="bold")
     fig.tight_layout()
     return fig
 
@@ -562,3 +611,56 @@ def _plain_log_axis(axis: Any, low: float, high: float, decimals: int = 0) -> No
     axis.set_ticks(ticks)
     axis.set_major_formatter(FuncFormatter(lambda v, _: _es(v, decimals)))
     axis.set_minor_formatter(NullFormatter())
+
+
+def plot_needed_recall(
+    needed: tuple[float, float, float],
+    formal_recall: float,
+    model_recalls: Mapping[str, float],
+    *,
+    title: str = "",
+) -> Figure:
+    """Video figure: the recall C2 would need to match C1 next to what each extractor reaches.
+
+    ``needed`` is ``(point, lower, upper)`` (95 % interval); ``formal_recall`` is the recall of
+    the formal run (grey) and ``model_recalls`` maps each paid model (orange) to its recall.
+    The first bar is the needed recall in blue, with a dashed line and a shaded interval; the
+    other bars follow by decreasing recall. Call inside ``with video_style():``.
+    """
+    point, low, high = needed
+    blue, orange = _COLORS[0], _COLORS[1]
+    others = [("Corrida formal", formal_recall, _GREY)]
+    others += [
+        (name, value, orange) for name, value in sorted(model_recalls.items(), key=lambda i: i[1])
+    ]
+    rows = [("Necesario para alcanzar a C1", point, blue), *sorted(others, key=lambda r: -r[1])]
+    fig, ax = plt.subplots()
+    ys = list(range(len(rows)))
+    ax.barh(ys, [r[1] for r in rows], color=[r[2] for r in rows], height=0.6, zorder=2)
+    ax.axvspan(low, high, color=blue, alpha=0.12, zorder=0, lw=0)
+    ax.axvline(point, color=blue, linestyle="--", linewidth=2, zorder=3)
+    for y, (_name, value, _) in zip(ys, rows, strict=True):
+        if y == 0:
+            ax.text(
+                low - 0.015,
+                y,
+                _es(value, 2),
+                va="center",
+                ha="right",
+                color="white",
+                fontweight="bold",
+            )
+        else:
+            ax.text(value + 0.012, y, _es(value, 2), va="center")
+    ax.set_yticks(ys, [r[0] for r in rows])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1)
+    ax.set_xlabel("Recall de la extracción (τ = 0,70)")
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: _es(v, 1)))
+    ax.grid(axis="y", visible=False)
+    label = f"Intervalo de 95 % del necesario ({_es(low, 2)} a {_es(high, 2)})"
+    handles = [Patch(color=blue, alpha=0.3, label=label)]
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.17), frameon=False)
+    if title:
+        ax.set_title(title, loc="left")
+    return fig
