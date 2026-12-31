@@ -422,3 +422,52 @@ class TestPlotSemanticChannel:
         fig = plot_semantic_channel(rows)
         alarm_line = fig.axes[0].lines[2]
         assert all(y != y for y in alarm_line.get_ydata())  # NaN, never 0
+
+
+class TestConditionPalette:
+    def test_fixed_colour_per_condition_and_no_clash(self) -> None:
+        from afg.eda.figures import CONDITION_COLORS
+
+        assert list(CONDITION_COLORS) == ["C0", "C1", "C2", "C3"]
+        assert len(set(CONDITION_COLORS.values())) == 4
+        assert CONDITION_COLORS["C2"] == "#DE8F05"  # orange, as in the video figures
+
+
+class TestCompactReportStyle:
+    def test_compact_report_is_page_width_with_print_fonts(self) -> None:
+        with report_style(compact=True):
+            width, _ = plt.rcParams["figure.figsize"]
+            assert 6.2 <= width <= 6.6
+            assert 9 <= plt.rcParams["font.size"] <= 11
+            assert plt.rcParams["savefig.dpi"] == 300
+
+    def test_default_report_style_is_unchanged(self) -> None:
+        with report_style():
+            assert plt.rcParams["font.size"] == 12
+            assert plt.rcParams["figure.figsize"] == [10, 4.6]
+
+
+class TestHbarsNeutralColour:
+    def test_single_colour_overrides_the_accent(self) -> None:
+        fig = plot_hbars({"a": 3, "b": 1}, annotations=["3", "1"], xlabel="x", color="#333333")
+        from matplotlib.colors import to_hex
+
+        assert {to_hex(p.get_facecolor()) for p in fig.axes[0].patches} == {"#333333"}
+
+
+class TestAgreementByAxisPrintOptions:
+    ROWS: ClassVar[list[tuple[str, int, float, float]]] = [("Existencia", 37, 0.78, 0.92)]
+
+    def test_colours_and_title_size_are_parametrised(self) -> None:
+        from matplotlib.colors import to_hex
+
+        fig = plot_agreement_by_axis(
+            self.ROWS, title="t", colors=("#4D4D4D", "#BDBDBD"), title_size=10, panel_size=9
+        )
+        kappa_ax, agree_ax = fig.axes
+        assert to_hex(kappa_ax.patches[0].get_facecolor()) == "#4d4d4d"
+        assert to_hex(agree_ax.patches[0].get_facecolor()) == "#bdbdbd"
+        assert agree_ax.patches[0].get_hatch()  # survives grayscale
+        assert fig._suptitle.get_fontsize() == 10  # type: ignore[union-attr]
+        assert kappa_ax.get_title(loc="left") == "Kappa"
+        assert kappa_ax.title.get_fontsize() == 9 or kappa_ax._left_title.get_fontsize() == 9
