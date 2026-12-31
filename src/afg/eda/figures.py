@@ -104,7 +104,6 @@ def report_style(*, compact: bool = False) -> Iterator[None]:
                 "legend.fontsize": 8.5,
                 "figure.figsize": (6.4, 3.6),
                 "savefig.dpi": 300,
-                "figure.constrained_layout.use": True,
             }
         )
     with plt.rc_context(cast("Any", params)):
