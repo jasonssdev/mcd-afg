@@ -1,0 +1,101 @@
+"""Tests for ``afg.eda.report_figures`` (print figures of the final report)."""
+
+from __future__ import annotations
+
+import matplotlib
+
+matplotlib.use("Agg")
+
+import matplotlib.pyplot as plt
+import pandas as pd
+import pytest
+from matplotlib.colors import to_hex
+
+from afg.eda.figures import CONDITION_COLORS
+
+
+@pytest.fixture(autouse=True)
+def _close_figures() -> None:
+    yield
+    plt.close("all")
+
+
+def _cells() -> pd.DataFrame:
+    values = {
+        "C0": [0.17, 0.04, 0.01, 0.40],
+        "C1": [0.72, 0.64, 0.54, 0.96],
+        "C2": [0.43, 0.35, 0.17, 1.00],
+        "C3": [0.72, 0.76, 0.71, 1.00],
+    }
+    rows = []
+    for condition, ys in values.items():
+        for stratum, y, n in zip(["E1", "E2", "E3", "E4"], ys, [25, 25, 24, 25], strict=True):
+            rows.append(
+                {
+                    "run": "r1",
+                    "condition": condition,
+                    "stratum": stratum,
+                    "questions": n,
+                    "correct": y,
+                    "correct_lower": max(0.0, y - 0.15),
+                    "correct_upper": min(1.0, y + 0.15),
+                }
+            )
+    rows.append(  # a later run of the same cell must not be drawn
+        {**rows[0], "run": "r2", "correct": 0.99, "correct_lower": 0.9, "correct_upper": 1.0}
+    )
+    rows.append({**rows[0], "stratum": "ALL", "questions": 99})  # the total is not a stratum
+    return pd.DataFrame(rows)
+
+
+class TestPlotCorrectnessByStratum:
+    def test_one_bar_per_condition_and_stratum_in_percent(self) -> None:
+        from afg.eda.report_figures import plot_correctness_by_stratum
+
+        fig = plot_correctness_by_stratum(_cells(), title="t")
+        ax = fig.axes[0]
+        heights = [round(p.get_height(), 1) for p in ax.patches]
+        assert len(heights) == 16
+        assert heights[:4] == [17.0, 4.0, 1.0, 40.0]  # C0 in E1..E4, first run only
+        assert ax.get_ylabel() == "Respuestas correctas (%)"
+
+    def test_condition_colours_are_the_fixed_palette(self) -> None:
+        from afg.eda.report_figures import plot_correctness_by_stratum
+
+        ax = plot_correctness_by_stratum(_cells()).axes[0]
+        colours = [to_hex(p.get_facecolor()) for p in ax.patches[::4]]
+        assert colours == [CONDITION_COLORS[c].lower() for c in ("C0", "C1", "C2", "C3")]
+
+    def test_interval_whiskers_span_the_stored_limits(self) -> None:
+        from afg.eda.report_figures import plot_correctness_by_stratum
+
+        ax = plot_correctness_by_stratum(_cells()).axes[0]
+        bars = [c for c in ax.containers if hasattr(c, "has_yerr")]
+        assert len(bars) == 4
+        segments = bars[1].lines[2][0].get_segments()  # C1, E1: 0.72 +- 0.15
+        assert segments[0][0][1] == pytest.approx(57.0)
+        assert segments[0][1][1] == pytest.approx(87.0)
+
+    def test_stratum_labels_carry_n_and_baseline_is_marked(self) -> None:
+        from afg.eda.report_figures import plot_correctness_by_stratum
+
+        fig = plot_correctness_by_stratum(_cells())
+        ax = fig.axes[0]
+        labels = [t.get_text() for t in ax.get_xticklabels()]
+        assert labels[0].endswith("n = 25") and labels[2].endswith("n = 24")
+        legend = [t.get_text() for t in ax.get_legend().get_texts()]
+        assert any("C1" in t and "línea base" in t for t in legend)
+        baseline_edge = ax.patches[4].get_linewidth()
+        assert baseline_edge > ax.patches[0].get_linewidth()
+
+    def test_conditions_differ_by_hatch_to_survive_grayscale(self) -> None:
+        from afg.eda.report_figures import plot_correctness_by_stratum
+
+        ax = plot_correctness_by_stratum(_cells()).axes[0]
+        assert len({p.get_hatch() for p in ax.patches[::4]}) == 4
+
+    def test_missing_columns_raise(self) -> None:
+        from afg.eda.report_figures import plot_correctness_by_stratum
+
+        with pytest.raises(ValueError, match="correct_lower"):
+            plot_correctness_by_stratum(_cells().drop(columns="correct_lower"))
