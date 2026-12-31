@@ -99,3 +99,62 @@ class TestPlotCorrectnessByStratum:
 
         with pytest.raises(ValueError, match="correct_lower"):
             plot_correctness_by_stratum(_cells().drop(columns="correct_lower"))
+
+
+def _contrast(sign: float, primary_stratum: str | None) -> pd.DataFrame:
+    rows = []
+    for stratum, n in (("E1", 25), ("E3", 24), ("ALL", 99)):
+        d = sign * 0.3
+        rows.append(
+            {
+                "stratum": stratum,
+                "n_pairs": n,
+                "difference": d,
+                "lower": d - 0.2,
+                "upper": d + 0.2,
+                "primary": stratum == primary_stratum,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+class TestPlotPairedDifferences:
+    def _fig(self):
+        from afg.eda.report_figures import plot_paired_differences
+
+        return plot_paired_differences(
+            {"C2 \u2212 C1": _contrast(-1, "E3"), "C3 \u2212 C2": _contrast(1, None)}, title="t"
+        )
+
+    def test_one_interval_per_stratum_and_contrast_with_a_zero_line(self) -> None:
+        ax = self._fig().axes[0]
+        containers = [c for c in ax.containers if hasattr(c, "has_xerr")]
+        assert len(containers) == 6
+        assert [x for x in (ln.get_xdata() for ln in ax.lines) if list(x) == [0, 0]]
+        assert "Diferencia" in ax.get_xlabel()
+
+    def test_rows_are_named_with_stratum_and_n(self) -> None:
+        ax = self._fig().axes[0]
+        labels = [t.get_text() for t in ax.get_yticklabels() if t.get_text()]
+        assert labels[0].startswith("E1") and labels[0].endswith("n = 25")
+        assert any(label.startswith("Total") and label.endswith("n = 99") for label in labels)
+        texts = [t.get_text() for t in ax.texts]
+        assert "C2 \u2212 C1" in texts and "C3 \u2212 C2" in texts  # group headings
+
+    def test_primary_contrast_is_highlighted_and_explained(self) -> None:
+        ax = self._fig().axes[0]
+        containers = [c for c in ax.containers if hasattr(c, "has_xerr")]
+        markers = [c.lines[0].get_marker() for c in containers]
+        assert markers.count("D") == 1  # only the pre-registered contrast
+        legend = [t.get_text() for t in ax.get_legend().get_texts()]
+        assert any("primario" in t for t in legend)
+
+    def test_values_are_written_with_a_decimal_comma(self) -> None:
+        ax = self._fig().axes[0]
+        assert any("\u22120,300 [\u22120,500; \u22120,100]" in t.get_text() for t in ax.texts)
+
+    def test_empty_input_raises(self) -> None:
+        from afg.eda.report_figures import plot_paired_differences
+
+        with pytest.raises(ValueError, match="contrast"):
+            plot_paired_differences({})

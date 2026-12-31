@@ -14,9 +14,10 @@ from collections.abc import Mapping, Sequence
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.figure import Figure
+from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter
 
-from afg.eda.figures import CONDITION_COLORS
+from afg.eda.figures import CONDITION_COLORS, NEUTRAL_DARK
 from afg.eda.tables import format_thousands as _es
 
 STRATUM_NAMES = {
@@ -105,4 +106,120 @@ def plot_correctness_by_stratum(
     if title:
         ax.set_title(title, loc="left", fontweight="bold")
     fig.tight_layout()
+    return fig
+
+
+_PRIMARY_COLOR = "#B2182B"  # dark red: not one of the four condition colours
+
+
+def _signed(value: float, decimals: int = 3) -> str:
+    """Spanish number with a decimal comma and a true minus sign."""
+    return _es(value, decimals).replace("-", "\u2212")
+
+
+def plot_paired_differences(
+    contrasts: Mapping[str, pd.DataFrame], *, title: str = "", xlabel: str = ""
+) -> Figure:
+    """Forest plot of paired differences with 95 % intervals against a zero line.
+
+    ``contrasts`` maps a heading such as ``"C2 - C1"`` to the table of
+    :func:`afg.experiments.report_results.paired_contrast` (columns ``stratum``, ``n_pairs``,
+    ``difference``, ``lower``, ``upper``, ``primary``). Each stratum is a row, the ``ALL`` total
+    is drawn as a square, and the pre-registered contrast is a larger dark-red diamond that the
+    legend names; the numbers are written at the right of each interval.
+
+    Raises:
+        ValueError: if there is no contrast to draw.
+    """
+    if not contrasts:
+        raise ValueError("at least one contrast is needed.")
+    rows: list[tuple[float, str, pd.Series]] = []
+    headings: list[tuple[float, str]] = []
+    y = 0.0
+    for heading, table in contrasts.items():
+        headings.append((y, heading))
+        y += 1
+        for _, row in table.iterrows():
+            stratum = str(row["stratum"])
+            name = (
+                "Total"
+                if stratum == "ALL"
+                else f"{stratum} · {STRATUM_NAMES.get(stratum, stratum)}"
+            )
+            rows.append((y, f"{name}, n = {int(row['n_pairs'])}", row))
+            y += 1
+        y += 0.6
+    fig, ax = plt.subplots()
+    ax.axvline(0, color="black", linewidth=1.0, zorder=2)
+    for ypos, _, row in rows:
+        primary = bool(row["primary"])
+        total = str(row["stratum"]) == "ALL"
+        marker = "D" if primary else ("s" if total else "o")
+        color = _PRIMARY_COLOR if primary else NEUTRAL_DARK
+        ax.errorbar(
+            row["difference"],
+            ypos,
+            xerr=[[row["difference"] - row["lower"]], [row["upper"] - row["difference"]]],
+            fmt=marker,
+            color=color,
+            markersize=7 if primary else 5,
+            elinewidth=2.0 if primary else 1.2,
+            capsize=3,
+            zorder=3,
+        )
+        ax.text(
+            1.03,
+            ypos,
+            f"{_signed(row['difference'])} [{_signed(row['lower'])}; {_signed(row['upper'])}]",
+            transform=ax.get_yaxis_transform(),
+            va="center",
+            ha="left",
+            fontweight="bold" if primary else "normal",
+            color=color,
+        )
+    ax.set_yticks([r[0] for r in rows], [r[1] for r in rows])
+    ax.set_ylim(y - 0.4, -0.7)
+    for ypos, heading in headings:
+        ax.text(
+            0.01,
+            ypos,
+            heading,
+            transform=ax.get_yaxis_transform(),
+            ha="left",
+            va="center",
+            fontweight="bold",
+        )
+    ax.set_xlabel(
+        xlabel or "Diferencia en la proporción de respuestas correctas (intervalo de 95 %)"
+    )
+    ax.grid(axis="y", visible=False)
+    handles = [
+        Line2D(
+            [],
+            [],
+            marker="D",
+            color=_PRIMARY_COLOR,
+            linestyle="",
+            markersize=6,
+            label="Contraste primario preregistrado",
+        ),
+        Line2D(
+            [], [], marker="o", color=NEUTRAL_DARK, linestyle="", markersize=5, label="Otro estrato"
+        ),
+        Line2D(
+            [],
+            [],
+            marker="s",
+            color=NEUTRAL_DARK,
+            linestyle="",
+            markersize=5,
+            label="Total de preguntas",
+        ),
+    ]
+    ax.legend(
+        handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, frameon=False
+    )
+    if title:
+        ax.set_title(title, loc="left", fontweight="bold")
+    fig.tight_layout(rect=(0, 0, 0.8, 1))
     return fig
