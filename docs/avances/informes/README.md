@@ -9,6 +9,7 @@ no calcula ninguna cifra nueva.
 |---|---|
 | [`01-jss-pre-informe.md`](01-jss-pre-informe.md) | Pre-informe de AFG2 en su versión anterior a los experimentos formales (solo resultados de desarrollo); se conserva sin cambios |
 | [`02-jss-pre-informe.md`](02-jss-pre-informe.md) | Pre-informe de AFG2 posterior a los experimentos: reporta los resultados formales de OE1 a OE4 (entrega del 2026-11-09), base del informe final de AFG3 |
+| [`03-jss-informe-final.md`](03-jss-informe-final.md) | Informe final de AFG3 (entrega del 2027-02-01): síntesis de los avances 01 a 30 con resultados formales y extensiones posteriores por separado; borrador para revisión del equipo |
 
 ## Convención de nombres
 
