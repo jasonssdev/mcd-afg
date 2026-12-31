@@ -143,13 +143,15 @@ Los datos son el AMI Meeting Corpus (Carletta et al., 2006): unas 100 horas de r
 
 Una **decisión** es una frase del apartado «Decisiones» del resumen que se redactó a mano para cada reunión, y su evidencia son los actos de diálogo (los enunciados anotados en la transcripción) enlazados a ella. De 33 series completas se seleccionaron 14, equilibradas por sitio y, dentro de cada sitio, las de más decisiones: 56 reuniones, 343 frases candidatas de decisión y 3.071 pares entre reuniones. Las personas anotaron en español y la referencia se tradujo al inglés para compararla, texto con texto, con lo que la máquina extrae de las transcripciones. Tras el etiquetado humano, la referencia final tiene **358 decisiones** y **46 relaciones**.
 
-**Tabla 3.** Partición de las 14 series por uso (porcentaje del total de cada columna).
+**Tabla 3.** Partición de las 14 series por uso. Unidades contadas: series, reuniones, decisiones de la referencia final (358) y relaciones entre decisiones (46); el porcentaje es la parte de cada partición sobre el total de su columna. Las preguntas son del banco del Experimento B, no de la referencia.
 
-| Partición | Series | Reuniones | Frases de decisión | Pares entre reuniones | Pares candidatos | Preguntas |
-|---|---|---|---|---|---|---|
-| Desarrollo | 3 (21,4 %) | 12 (21,4 %) | 77 (22,4 %) | 688 (22,4 %) | 11 (12,0 %) | 21 de calibración |
-| Evaluación | 11 (78,6 %) | 44 (78,6 %) | 266 (77,6 %) | 2.383 (77,6 %) | 81 (88,0 %) | 99 validadas |
-| Total | 14 | 56 | 343 | 3.071 | 92 | — |
+| Partición | Series | Reuniones | Decisiones de la referencia | Relaciones | Preguntas |
+|---|---|---|---|---|---|
+| Desarrollo | 3 (21,4 %) | 12 (21,4 %) | 80 (22,3 %) | 9 (19,6 %) | 21 de calibración |
+| Evaluación | 11 (78,6 %) | 44 (78,6 %) | 278 (77,7 %) | 37 (80,4 %) | 99 validadas |
+| Total | 14 | 56 | 358 | 46 | — |
+
+Los 358 son las decisiones finales tras el etiquetado humano; las 343 frases candidatas del párrafo anterior son el punto de partida, y la diferencia se debe a que las personas descartaron 49 frases que no eran decisiones y reemplazaron 24 frases compuestas por 88 decisiones (343 − 49 − 24 + 88 = 358). Por eso el reparto de decisiones (22,3 % y 77,7 %) difiere levemente del de las frases candidatas (22,4 % y 77,6 %).
 
 La partición no es de entrenamiento y prueba, porque nada se entrena: separa los datos donde se toman decisiones de diseño (desarrollo: ajustar la línea base, el umbral de similitud y el punto de operación de un filtro) de los datos donde se reportan resultados (evaluación, con 4 series de ES, 4 de IS y 3 de TS). Todo lo ajustado en desarrollo se congeló antes de tocar la evaluación. Dos series de desarrollo ya se habían leído por completo en un piloto y no podían servir como datos limpios; se sumó una tercera para cubrir los tres sitios. **Fuga declarada:** dos umbrales con que el motor de extracción parte las fuentes largas se fijaron en agosto de 2026 con mediciones sobre una serie de evaluación; lo medido fue si la llamada al modelo colapsaba, no si lo extraído coincidía con la referencia.
 
