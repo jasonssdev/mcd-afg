@@ -1,12 +1,17 @@
-# Conclusiones del proyecto
+# Conclusiones preliminares
 
 | | |
 |---|---|
-| **Documento** | 13 — Conclusiones del proyecto |
+| **Documento** | 13 — Conclusiones preliminares |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 2.0 |
+| **Versión** | 3.0 |
 | **Fecha** | 2026-12-31 |
-| **Estado** | Vigente |
+| **Estado** | Histórico: reemplazado por los avances 28, 29 y 30 |
+
+> **Documento histórico.** Desde la versión 3.0, la discusión, las conclusiones finales y el trabajo
+> futuro están en los avances [28](28-jss-discusion.md), [29](29-jss-conclusiones.md) y
+> [30](30-jss-trabajo-futuro.md). Las cifras de este documento siguen siendo válidas y no se
+> modifican; el nombre del archivo se conserva porque otros documentos enlazan a él.
 
 ## Historial de versiones
 
@@ -17,6 +22,7 @@
 | 1.2 | 2026-11-29 | Nota de remisión en la sección 8: la priorización de los pasos futuros para la AFG3, pedida por el profesor, es una propuesta pendiente del acuerdo del equipo (issue #341) y se registra en el avance 22. No cambia ninguna conclusión. | Retroalimentación del profesor sobre el preinforme 02; las respuestas viven en los avances 19 a 22. |
 | 1.3 | 2026-11-30 | Propuesta de precisiones para la presentación final. Se explicita que C3 incorpora decisiones y relaciones de referencia y se conecta la lectura del control con los análisis posteriores de los avances 18 a 21. | Facilitar una lectura conjunta de los resultados formales y de la extensión descriptiva, con el alcance del ADR 0013 y la incertidumbre de las comparaciones. |
 | 2.0 | 2026-12-31 | La sección 8 se reescribe: el trabajo futuro pasa de una lista abierta a la decisión sobre las prioridades de la AFG III. Se indica qué ítems se atendieron y dónde, qué queda como trabajo futuro declarado y qué se deja fuera. No cambia ninguna cifra ni conclusión de las secciones 1 a 7. | Cierre del issue #341 el 2026-12-31: el jefe de proyecto aceptó la propuesta inicial tal como estaba. Se registra también en el avance 22. |
+| 3.0 | 2026-12-31 | Se retitula «Conclusiones preliminares» y queda superado por los avances [28](28-jss-discusion.md), [29](29-jss-conclusiones.md) y [30](30-jss-trabajo-futuro.md). No se modifica ninguna cifra ni el contenido de las secciones 1 a 9. | Decisión del jefe de proyecto del 2026-12-31: la discusión, las conclusiones finales y el trabajo futuro tienen cada una su avance, redactado antes del borrador del informe. Este documento se conserva como historia y por los enlaces que apuntan a él. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
