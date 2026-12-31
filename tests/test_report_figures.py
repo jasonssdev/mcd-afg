@@ -240,3 +240,49 @@ class TestPlotRecallNeeded:
         assert "Recall" in ax.get_xlabel() and "0,70" in ax.get_xlabel()
         legend = " ".join(t.get_text() for t in ax.get_legend().get_texts())
         assert "sin intervalo" in legend.lower()
+
+
+class TestPlotRoleBias:
+    POINTS: ClassVar[list[tuple[str, float, float, float, int]]] = [
+        ("Jefe de proyecto (PM)", 1.16, 1.02, 1.30, 120),
+        ("Experto en marketing (ME)", 0.91, 0.66, 1.16, 70),
+        ("Diseñador de interfaz (UI)", 0.43, 0.23, 0.66, 40),
+    ]
+
+    def _ax(self):
+        from afg.eda.report_figures import plot_role_bias
+
+        return plot_role_bias(self.POINTS, title="t").axes[0]
+
+    def test_one_interval_per_role_and_a_reference_line_at_one(self) -> None:
+        ax = self._ax()
+        containers = [c for c in ax.containers if hasattr(c, "has_xerr")]
+        assert len(containers) == 3
+        assert any(list(ln.get_xdata()) == [1, 1] for ln in ax.lines)
+        assert "amplificación" in ax.get_xlabel()
+
+    def test_rows_carry_the_number_of_reference_decisions(self) -> None:
+        labels = [t.get_text() for t in self._ax().get_yticklabels()]
+        assert labels[0] == "Jefe de proyecto (PM)\nn = 120"
+
+    def test_marker_tells_whether_the_interval_excludes_one(self) -> None:
+        ax = self._ax()
+        containers = [c for c in ax.containers if hasattr(c, "has_xerr")]
+        faces = [c.lines[0].get_markerfacecolor() for c in containers]
+        assert faces[0] != "white" and faces[2] != "white"  # PM and UI exclude 1
+        assert faces[1] == "white"  # ME includes 1
+        legend = " ".join(t.get_text() for t in ax.get_legend().get_texts())
+        assert "excluye" in legend and "incluye" in legend
+
+    def test_values_are_written_with_a_decimal_comma_and_no_condition_colour(self) -> None:
+        ax = self._ax()
+        assert any("1,16 [1,02; 1,30]" in t.get_text() for t in ax.texts)
+        condition_colours = {v.lower() for v in CONDITION_COLORS.values()}
+        used = {to_hex(c.lines[0].get_color()) for c in ax.containers if hasattr(c, "has_xerr")}
+        assert not used & condition_colours
+
+    def test_empty_input_raises(self) -> None:
+        from afg.eda.report_figures import plot_role_bias
+
+        with pytest.raises(ValueError, match="role"):
+            plot_role_bias([])

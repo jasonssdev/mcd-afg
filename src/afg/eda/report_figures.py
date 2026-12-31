@@ -354,3 +354,81 @@ def plot_recall_needed(
         ax.set_title(title, loc="left", fontweight="bold")
     fig.tight_layout(rect=(0, 0, 0.82, 1))
     return fig
+
+
+def plot_role_bias(
+    points: Sequence[tuple[str, float, float, float, int]], *, title: str = ""
+) -> Figure:
+    """Forest plot of the amplification index of each role with its 95 % interval.
+
+    ``points`` holds ``(label, index, lower, upper, reference decisions)`` per role, as built by
+    :func:`afg.experiments.report_results.role_points`. A line at 1 marks "the system inherits
+    the weight the role has in the source". Roles whose interval excludes 1 are filled squares;
+    those whose interval includes it are hollow circles. Everything is neutral grey: a role is
+    not a condition.
+
+    Raises:
+        ValueError: if there is no role to draw.
+    """
+    if not points:
+        raise ValueError("at least one role is needed.")
+    fig, ax = plt.subplots()
+    ax.axvline(1, color="black", linewidth=1.0, zorder=2)
+    for y, (_, ratio, low, high, _n) in enumerate(points):
+        excludes_one = low > 1 or high < 1
+        ax.errorbar(
+            ratio,
+            y,
+            xerr=[[ratio - low], [high - ratio]],
+            fmt="s" if excludes_one else "o",
+            color=NEUTRAL_DARK,
+            mfc=NEUTRAL_DARK if excludes_one else "white",
+            markersize=6,
+            elinewidth=1.4,
+            capsize=3,
+            zorder=3,
+        )
+        ax.text(
+            1.03,
+            y,
+            f"{_es(ratio, 2)} [{_es(low, 2)}; {_es(high, 2)}]",
+            transform=ax.get_yaxis_transform(),
+            va="center",
+            ha="left",
+            fontweight="bold" if excludes_one else "normal",
+        )
+    ax.set_yticks(range(len(points)), [f"{p[0]}\nn = {p[4]}" for p in points])
+    ax.invert_yaxis()
+    ax.set_ylim(len(points) - 0.5, -0.6)
+    ax.set_xlim(0, max(1.6, max(p[3] for p in points) + 0.1))
+    ax.set_xlabel("Índice de amplificación (1 = el sistema hereda el peso del rol en la fuente)")
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: _es(v, 1)))
+    ax.grid(axis="y", visible=False)
+    handles = [
+        Line2D(
+            [],
+            [],
+            marker="s",
+            color=NEUTRAL_DARK,
+            linestyle="",
+            markersize=5,
+            label="El intervalo de 95 % excluye el 1 (amplifica o pierde)",
+        ),
+        Line2D(
+            [],
+            [],
+            marker="o",
+            color=NEUTRAL_DARK,
+            mfc="white",
+            linestyle="",
+            markersize=5,
+            label="El intervalo de 95 % incluye el 1 (hereda)",
+        ),
+    ]
+    ax.legend(
+        handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=1, frameon=False
+    )
+    if title:
+        ax.set_title(title, loc="left", fontweight="bold")
+    fig.tight_layout(rect=(0, 0, 0.82, 1))
+    return fig
