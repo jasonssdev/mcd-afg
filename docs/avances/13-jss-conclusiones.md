@@ -4,8 +4,8 @@
 |---|---|
 | **Documento** | 13 — Conclusiones del proyecto |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 1.3 |
-| **Fecha** | 2026-11-30 |
+| **Versión** | 2.0 |
+| **Fecha** | 2026-12-31 |
 | **Estado** | Vigente |
 
 ## Historial de versiones
@@ -16,6 +16,7 @@
 | 1.1 | 2026-11-09 | La sección 5 identifica la máquina en que se midieron los tiempos (MacBook Pro de 16 pulgadas de 2024, Apple M4 Pro, 48 GB de memoria unificada, macOS 27), registrada también en `config/experiments.toml` (`[execution_hardware]`). Sin cambios de cifras. | Los tiempos de pared no se pueden interpretar ni reproducir sin conocer el equipo; la revisión del pre-informe 02 para lectura externa detectó la omisión. |
 | 1.2 | 2026-11-29 | Nota de remisión en la sección 8: la priorización de los pasos futuros para la AFG3, pedida por el profesor, es una propuesta pendiente del acuerdo del equipo (issue #341) y se registra en el avance 22. No cambia ninguna conclusión. | Retroalimentación del profesor sobre el preinforme 02; las respuestas viven en los avances 19 a 22. |
 | 1.3 | 2026-11-30 | Propuesta de precisiones para la presentación final. Se explicita que C3 incorpora decisiones y relaciones de referencia y se conecta la lectura del control con los análisis posteriores de los avances 18 a 21. | Facilitar una lectura conjunta de los resultados formales y de la extensión descriptiva, con el alcance del ADR 0013 y la incertidumbre de las comparaciones. |
+| 2.0 | 2026-12-31 | La sección 8 se reescribe: el trabajo futuro pasa de una lista abierta a la decisión sobre las prioridades de la AFG III. Se indica qué ítems se atendieron y dónde, qué queda como trabajo futuro declarado y qué se deja fuera. No cambia ninguna cifra ni conclusión de las secciones 1 a 7. | Cierre del issue #341 el 2026-12-31: el jefe de proyecto aceptó la propuesta inicial tal como estaba. Se registra también en el avance 22. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -240,22 +241,40 @@ este proyecto no probó ese diseño ni midió el esfuerzo humano que exigiría.
 - **Un corpus y un idioma.** Reuniones de un solo corpus (AMI) y una referencia comparada en inglés
   (traducción automática).
 
-> **Revisión posterior al preinforme 02.** El profesor recomendó elegir, de esta lista, los pasos más prioritarios para la AFG3. Hay una propuesta, **pendiente del acuerdo del equipo** (issue #341), registrada en el [avance 22](22-jss-retroalimentacion-preinforme-02.md); aún no está decidida. La lista de esta sección no cambia.
-
 ## 8. Trabajo futuro
 
-1. **Correr el modelo grande.** El modelo de mayor escala está configurado
-   (`generative_model_large`) pero no se corrió. Permitiría separar el diseño de la extracción de la
-   capacidad del modelo y evaluar la cláusula de H3 sobre el tamaño.
-2. **Una persona en el circuito.** Probar la captura de decisiones confirmadas por personas, con la
-   búsqueda de texto como respaldo, y medir el esfuerzo que exige (sección 6).
-3. **Un juez que pueda evaluar H4.** Con marcas positivas de respuestas desactualizadas (casos
-   construidos a propósito o evaluación humana) para poder poner a prueba H4 y la evidencia.
-4. **Ampliar la referencia.** Doble anotación de las series que hoy tienen un solo anotador y más
-   relaciones de evolución, para sostener H2 y H3.
-5. **Medir costo completo.** Tokens, memoria y el trabajo humano, además del tiempo de pared.
-6. **Contraste preregistrado de C3 frente a C1,** si se quiere afirmar algo sobre el valor de la
-   base con buenas decisiones frente al RAG.
+El profesor recomendó elegir, de la lista de pasos futuros, los más prioritarios para la AFG III.
+El 2026-12-31 se cerró el issue #341 aceptando la propuesta inicial tal como estaba. La decisión
+queda registrada en el [avance 22](22-jss-retroalimentacion-preinforme-02.md).
+
+**Lo que se atendió en la AFG III (ya completado).**
+
+- **Correr el modelo grande** (antiguo ítem 1) queda cubierto por la extensión con modelos de
+  pago ([avance 18](18-jss-extension-modelos-de-pago.md)), que separa el diseño de la extracción
+  de la capacidad del modelo.
+- Tres análisis de seguimiento, ya hechos con datos existentes: el sesgo por rol combinado
+  ([avance 19](19-jss-sesgo-por-rol.md)), el chequeo de suficiencia como parámetro
+  ([avance 20](20-jss-sensibilidad-suficiencia.md)) y la brecha del extractor
+  ([avance 21](21-jss-brecha-del-extractor.md)).
+
+**Trabajo futuro declarado.** No se aborda en la AFG III; se declara como continuación.
+
+1. **Una persona en el circuito.** Probar la captura de decisiones confirmadas por personas, con
+   la búsqueda de texto como respaldo, y medir el esfuerzo que exige (sección 6). Es la vía para
+   mejorar la calidad de lo que se captura sin depender solo del modelo.
+2. **Un juez que pueda evaluar H4.** Con marcas positivas de respuestas desactualizadas (casos
+   construidos a propósito o evaluación humana). Sin él, H4 y la evidencia no se pueden poner a
+   prueba.
+3. **Doble anotación** de las series que hoy tienen un solo anotador, para sostener H2 y H3.
+   Exige trabajo humano que no cabe en el tiempo restante.
+4. **Contraste preregistrado de C3 frente a C1,** si se quiere afirmar algo sobre el valor de la
+   base con buenas decisiones frente al RAG. Se acompaña de **medir el costo completo** (tokens,
+   memoria y el trabajo humano, además del tiempo de pared), porque ese contraste necesita ambos
+   lados medidos con la misma regla.
+
+**Lo que se deja fuera y por qué.** No se agregan corridas nuevas en la AFG III: las cuatro líneas
+priorizadas ya cuentan con trabajo hecho, y abarcar más pasos pondría en riesgo el tiempo que
+queda. La presentación final y el informe cierran con esta lista.
 
 ## 9. Referencias
 
