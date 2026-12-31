@@ -158,3 +158,40 @@ class TestPlotPairedDifferences:
 
         with pytest.raises(ValueError, match="contrast"):
             plot_paired_differences({})
+
+
+class TestPlotFailureCauses:
+    def test_bars_follow_the_stage_order_with_count_and_share(self) -> None:
+        from afg.eda.report_figures import plot_failure_causes
+
+        fig = plot_failure_causes(
+            {"extraccion": 21, "recuperacion": 11, "sintesis": 11}, 43, title="t"
+        )
+        ax = fig.axes[0]
+        assert [t.get_text() for t in ax.get_yticklabels()] == [
+            "Extracción",
+            "Recuperación",
+            "Síntesis",
+        ]
+        assert [p.get_width() for p in ax.patches] == [21, 11, 11]
+        assert [t.get_text() for t in ax.texts][:3] == [
+            "21 (48,8 %)",
+            "11 (25,6 %)",
+            "11 (25,6 %)",
+        ]
+
+    def test_neutral_colour_and_unit_and_n_in_the_figure(self) -> None:
+        from afg.eda.figures import NEUTRAL_DARK
+        from afg.eda.report_figures import plot_failure_causes
+
+        fig = plot_failure_causes({"extraccion": 2, "sintesis": 1}, 3, title="t")
+        ax = fig.axes[0]
+        assert {to_hex(p.get_facecolor()) for p in ax.patches} == {NEUTRAL_DARK.lower()}
+        assert "respuestas incorrectas" in ax.get_xlabel().lower()
+        assert any("n = 3" in t.get_text() for t in ax.texts)
+
+    def test_counts_that_do_not_add_up_to_the_total_raise(self) -> None:
+        from afg.eda.report_figures import plot_failure_causes
+
+        with pytest.raises(ValueError, match="43"):
+            plot_failure_causes({"extraccion": 21}, 43)

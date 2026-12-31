@@ -17,8 +17,9 @@ from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter
 
-from afg.eda.figures import CONDITION_COLORS, NEUTRAL_DARK
+from afg.eda.figures import CONDITION_COLORS, NEUTRAL_DARK, plot_hbars
 from afg.eda.tables import format_thousands as _es
+from afg.experiments.video_results import STAGE_LABELS
 
 STRATUM_NAMES = {
     "E1": "Hecho puntual",
@@ -223,3 +224,30 @@ def plot_paired_differences(
         ax.set_title(title, loc="left", fontweight="bold")
     fig.tight_layout(rect=(0, 0, 0.8, 1))
     return fig
+
+
+def plot_failure_causes(
+    causes: Mapping[str, int], total: int, *, title: str = "", subtitle: str = ""
+) -> Figure:
+    """Horizontal bars with the pipeline stage that explains each wrong answer.
+
+    ``causes`` maps a stage (``extraccion``, ``recuperacion``, ``sintesis``) to its number of
+    failures, as returned by :func:`afg.experiments.video_results.failure_causes`, and ``total``
+    is the number of wrong answers analysed. Each bar is followed by its count and share. The
+    bars are neutral grey: a stage is not an experimental condition.
+
+    Raises:
+        ValueError: if the counts do not add up to ``total``.
+    """
+    if sum(causes.values()) != total:
+        raise ValueError(f"the causes add up to {sum(causes.values())}, not to {total}.")
+    values = {STAGE_LABELS.get(stage, stage): float(n) for stage, n in causes.items()}
+    notes = [f"{n} ({_es(n / total * 100, 1)} %)" for n in causes.values()]
+    return plot_hbars(
+        values,
+        annotations=notes,
+        xlabel="Respuestas incorrectas (número)",
+        title=title,
+        subtitle=subtitle or f"n = {total} respuestas incorrectas",
+        color=NEUTRAL_DARK,
+    )
