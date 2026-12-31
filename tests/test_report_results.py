@@ -82,7 +82,7 @@ class TestPooledRecallInterval:
         assert pooled_recall_interval(self.INFORME, 0.7) == (0.308, 0.247, 0.373)
 
     def test_unknown_threshold_raises(self) -> None:
-        with pytest.raises(ValueError, match="0.8"):
+        with pytest.raises(ValueError, match=r"tau 0\.8"):
             pooled_recall_interval(self.INFORME, 0.8)
 
 
