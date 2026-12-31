@@ -2,13 +2,21 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, ClassVar
 
 import pandas as pd
 import pytest
 
-from afg.experiments.report_results import paired_contrast, pooled_recall_interval, role_points
+from afg.experiments.report_results import (
+    paired_contrast,
+    pooled_recall_interval,
+    read_role_bias_table,
+    role_bias_table,
+    role_points,
+    write_role_bias_table,
+)
 
 
 def _paired() -> pd.DataFrame:
@@ -93,15 +101,53 @@ class TestPooledRecallInterval:
             pooled_recall_interval(self.INFORME, 0.8)
 
 
+def _report() -> SimpleNamespace:
+    rows = [
+        SimpleNamespace(role="PM", ratio=1.16, ci_95=(1.02, 1.30), n_reference=120),
+        SimpleNamespace(role="UI", ratio=0.43, ci_95=(0.23, 0.66), n_reference=40),
+    ]
+    return SimpleNamespace(rows=tuple(rows), seed=42, resamples=10000)
+
+
+class TestRoleBiasTable:
+    def test_table_has_one_row_per_role_with_seed_and_resamples(self) -> None:
+        table = role_bias_table(_report())
+        assert list(table.columns) == [
+            "role",
+            "ratio",
+            "ci_95_lower",
+            "ci_95_upper",
+            "n_reference",
+            "seed",
+            "resamples",
+        ]
+        assert table["role"].tolist() == ["PM", "UI"]
+        assert table["seed"].unique().tolist() == [42]
+        assert table["resamples"].unique().tolist() == [10000]
+
+    def test_write_then_read_round_trips_without_loss(self, tmp_path: Path) -> None:
+        path = tmp_path / "sub" / "final-sesgo-por-rol.csv"
+        written = write_role_bias_table(_report(), path)
+        assert written == path and path.exists()
+        back = read_role_bias_table(path)
+        pd.testing.assert_frame_equal(back, role_bias_table(_report()))
+
+    def test_read_rejects_a_table_without_the_expected_columns(self, tmp_path: Path) -> None:
+        path = tmp_path / "bad.csv"
+        pd.DataFrame({"role": ["PM"]}).to_csv(path, index=False)
+        with pytest.raises(ValueError, match="ratio"):
+            read_role_bias_table(path)
+
+
 class TestRolePoints:
-    def test_keeps_the_order_and_the_pre_registered_interval(self) -> None:
-        rows = [
-            SimpleNamespace(role="PM", ratio=1.16, ci_95=(1.02, 1.30), n_reference=120),
-            SimpleNamespace(role="UI", ratio=0.43, ci_95=(0.23, 0.66), n_reference=40),
-        ]
-        report = SimpleNamespace(rows=tuple(rows))
-        points = role_points(report, {"PM": "Jefe de proyecto (PM)", "UI": "Interfaz (UI)"})
+    def test_keeps_the_order_of_names_and_the_95_interval(self) -> None:
+        table = role_bias_table(_report())
+        points = role_points(table, {"UI": "Interfaz (UI)", "PM": "Jefe de proyecto (PM)"})
         assert points == [
-            ("Jefe de proyecto (PM)", 1.16, 1.02, 1.30, 120),
             ("Interfaz (UI)", 0.43, 0.23, 0.66, 40),
+            ("Jefe de proyecto (PM)", 1.16, 1.02, 1.30, 120),
         ]
+
+    def test_unknown_role_raises(self) -> None:
+        with pytest.raises(ValueError, match="ID"):
+            role_points(role_bias_table(_report()), {"ID": "x"})

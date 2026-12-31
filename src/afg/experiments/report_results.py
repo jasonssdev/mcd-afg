@@ -8,6 +8,7 @@ notebook that draws the figures never types a figure by hand.
 from __future__ import annotations
 
 from collections.abc import Mapping
+from pathlib import Path
 from typing import Any
 
 import pandas as pd
@@ -62,16 +63,80 @@ def pooled_recall_interval(informe: Mapping[str, Any], tau: float) -> tuple[floa
     raise ValueError(f"The report has no curve entry for tau {tau}.")
 
 
+ROLE_TABLE_COLUMNS = (
+    "role",
+    "ratio",
+    "ci_95_lower",
+    "ci_95_upper",
+    "n_reference",
+    "seed",
+    "resamples",
+)
+
+
+def role_bias_table(report: RoleBiasReport) -> pd.DataFrame:
+    """One row per role: index, 95 % interval, reference decisions, seed and resamples."""
+    return pd.DataFrame(
+        [
+            {
+                "role": row.role,
+                "ratio": row.ratio,
+                "ci_95_lower": row.ci_95[0],
+                "ci_95_upper": row.ci_95[1],
+                "n_reference": row.n_reference,
+                "seed": report.seed,
+                "resamples": report.resamples,
+            }
+            for row in report.rows
+        ],
+        columns=list(ROLE_TABLE_COLUMNS),
+    )
+
+
+def write_role_bias_table(report: RoleBiasReport, path: Path) -> Path:
+    """Write :func:`role_bias_table` as a CSV (creating the folder) and return the path."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    role_bias_table(report).to_csv(path, index=False)
+    return path
+
+
+def read_role_bias_table(path: Path) -> pd.DataFrame:
+    """Read a table written by :func:`write_role_bias_table`.
+
+    Raises:
+        ValueError: if a column is missing.
+    """
+    table = pd.read_csv(path)
+    missing = [c for c in ROLE_TABLE_COLUMNS if c not in table.columns]
+    if missing:
+        raise ValueError(f"the table needs the columns {', '.join(missing)}.")
+    return table[list(ROLE_TABLE_COLUMNS)]
+
+
 def role_points(
-    report: RoleBiasReport, names: Mapping[str, str]
+    table: pd.DataFrame, names: Mapping[str, str]
 ) -> list[tuple[str, float, float, float, int]]:
     """``(label, ratio, lower, upper, reference decisions)`` per role, in the order of ``names``.
 
-    The interval is the pre-registered 95 % one (``ci_95``).
+    Reads the table of :func:`role_bias_table`; the interval is the pre-registered 95 % one.
+
+    Raises:
+        ValueError: if a role of ``names`` is not in the table.
     """
-    by_role = {row.role: row for row in report.rows}
+    by_role = table.set_index("role")
     points = []
     for role, label in names.items():
-        row = by_role[role]
-        points.append((label, row.ratio, row.ci_95[0], row.ci_95[1], row.n_reference))
+        if role not in by_role.index:
+            raise ValueError(f"role {role!r} is not in the table.")
+        row = by_role.loc[role]
+        points.append(
+            (
+                label,
+                float(row["ratio"]),
+                float(row["ci_95_lower"]),
+                float(row["ci_95_upper"]),
+                int(row["n_reference"]),
+            )
+        )
     return points
