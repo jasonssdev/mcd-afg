@@ -16,6 +16,7 @@ from typing import Any, cast
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.figure import Figure
+from matplotlib.patches import Patch
 from matplotlib.ticker import FuncFormatter, MultipleLocator, NullFormatter
 
 from afg.eda.tables import format_thousands as _es
@@ -610,3 +611,56 @@ def _plain_log_axis(axis: Any, low: float, high: float, decimals: int = 0) -> No
     axis.set_ticks(ticks)
     axis.set_major_formatter(FuncFormatter(lambda v, _: _es(v, decimals)))
     axis.set_minor_formatter(NullFormatter())
+
+
+def plot_needed_recall(
+    needed: tuple[float, float, float],
+    formal_recall: float,
+    model_recalls: Mapping[str, float],
+    *,
+    title: str = "",
+) -> Figure:
+    """Video figure: the recall C2 would need to match C1 next to what each extractor reaches.
+
+    ``needed`` is ``(point, lower, upper)`` (95 % interval); ``formal_recall`` is the recall of
+    the formal run (grey) and ``model_recalls`` maps each paid model (orange) to its recall.
+    The first bar is the needed recall in blue, with a dashed line and a shaded interval; the
+    other bars follow by decreasing recall. Call inside ``with video_style():``.
+    """
+    point, low, high = needed
+    blue, orange = _COLORS[0], _COLORS[1]
+    others = [("Corrida formal", formal_recall, _GREY)]
+    others += [
+        (name, value, orange) for name, value in sorted(model_recalls.items(), key=lambda i: i[1])
+    ]
+    rows = [("Necesario para alcanzar a C1", point, blue), *sorted(others, key=lambda r: -r[1])]
+    fig, ax = plt.subplots()
+    ys = list(range(len(rows)))
+    ax.barh(ys, [r[1] for r in rows], color=[r[2] for r in rows], height=0.6, zorder=2)
+    ax.axvspan(low, high, color=blue, alpha=0.12, zorder=0, lw=0)
+    ax.axvline(point, color=blue, linestyle="--", linewidth=2, zorder=3)
+    for y, (_name, value, _) in zip(ys, rows, strict=True):
+        if y == 0:
+            ax.text(
+                low - 0.015,
+                y,
+                _es(value, 2),
+                va="center",
+                ha="right",
+                color="white",
+                fontweight="bold",
+            )
+        else:
+            ax.text(value + 0.012, y, _es(value, 2), va="center")
+    ax.set_yticks(ys, [r[0] for r in rows])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1)
+    ax.set_xlabel("Recall de la extracción (τ = 0,70)")
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: _es(v, 1)))
+    ax.grid(axis="y", visible=False)
+    label = f"Intervalo de 95 % del necesario ({_es(low, 2)} a {_es(high, 2)})"
+    handles = [Patch(color=blue, alpha=0.3, label=label)]
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.17), frameon=False)
+    if title:
+        ax.set_title(title, loc="left")
+    return fig

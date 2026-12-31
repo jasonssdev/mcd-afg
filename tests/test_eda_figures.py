@@ -471,3 +471,31 @@ class TestAgreementByAxisPrintOptions:
         assert fig._suptitle.get_fontsize() == 10  # type: ignore[union-attr]
         assert kappa_ax.get_title(loc="left") == "Kappa"
         assert kappa_ax.title.get_fontsize() == 9 or kappa_ax._left_title.get_fontsize() == 9
+
+
+class TestPlotNeededRecall:
+    def _fig(self) -> Figure:
+        from afg.eda.figures import plot_needed_recall
+
+        with video_style():
+            return plot_needed_recall(
+                (0.787, 0.52, 0.96), 0.308, {"modelo-a": 0.49, "modelo-b": 0.705}, title="t"
+            )
+
+    def test_bars_run_from_the_needed_recall_down_by_recall(self) -> None:
+        ax = self._fig().axes[0]
+        labels = [t.get_text() for t in ax.get_yticklabels()]
+        assert labels == [
+            "Necesario para alcanzar a C1",
+            "modelo-b",
+            "modelo-a",
+            "Corrida formal",
+        ]
+        assert [round(p.get_width(), 3) for p in ax.patches[:4]] == [0.787, 0.705, 0.49, 0.308]
+
+    def test_interval_band_and_reference_line_mark_the_needed_value(self) -> None:
+        ax = self._fig().axes[0]
+        assert any(list(ln.get_xdata()) == [0.787, 0.787] for ln in ax.lines)
+        legend = [t.get_text() for t in ax.get_legend().get_texts()]
+        assert legend == ["Intervalo de 95 % del necesario (0,52 a 0,96)"]
+        assert ax.get_xlabel() == "Recall de la extracción (τ = 0,70)"
