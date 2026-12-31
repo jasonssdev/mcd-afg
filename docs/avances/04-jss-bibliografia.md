@@ -4,8 +4,8 @@
 |---|---|
 | **Documento** | 04 — Bibliografía |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 1.8 |
-| **Fecha** | 2026-11-30 |
+| **Versión** | 1.9 |
+| **Fecha** | 2026-12-31 |
 | **Estado** | Vigente |
 
 ## Historial de versiones
@@ -21,6 +21,7 @@
 | 1.6 | 2026-11-01 | La condición C3 se describe sin decir que la distancia entre C1 y C3 mide «el valor de la estructura»: con C1 como RAG convencional, esa distancia estima el valor del sistema compilado frente a un RAG convencional, y la de C3 a C2, el costo de construir la base con una máquina. Las referencias al documento 09 (el LLM-as-a-judge) pasan de §4 a §6.3, su numeración actual. Las entradas bibliográficas no cambian. | Decisión del 2026-11-01 ([ADR 0014](../decisions/0014-adr-c1-como-rag-convencional.md)) y renumeración del documento 09. |
 | 1.7 | 2026-11-02 | Se agrega la referencia de OpenKOS 0.7.0 como software (repositorio público, licencia Apache 2.0), en el grupo 7, y se aclara que lo desarrolló un integrante del equipo. Las demás entradas no cambian. | El pre-informe de AFG2 cita OpenKOS y no tenía una referencia verificable; la versión 0.7.0 es la fijada para las corridas. |
 | 1.8 | 2026-11-30 | Se precisa el alcance de C3 en el vínculo con GraphRAG. | Explicitar qué información sustituye el control y el carácter descriptivo de C3 frente a C1. |
+| 1.9 | 2026-12-31 | Se agrega el patrón «LLM Wiki» de Karpathy (2026) en el grupo 2, marcado como literatura gris sin revisión por pares, y se vincula en el grupo 7 con la especificación OKF. Las demás entradas no cambian. | Es el origen conceptual del instrumento evaluado y de la pregunta de compilar frente a recuperar, y no figuraba en la bibliografía. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -46,13 +47,16 @@ para registrar de dónde viene cada dato y para gestionar riesgos (sección 7).
 
 ## Nota de estilo y verificación
 
-Formato **APA 7ª edición**, un único estilo en todo el documento. Las 49 entradas provienen
+Formato **APA 7ª edición**, un único estilo en todo el documento. Las 50 entradas provienen
 de [`../../bibliography/refs.bib`](../../bibliography/refs.bib), que a su vez transcribe la
 bibliografía verificada de la propuesta (§8). **Todas fueron contrastadas contra fuente
 primaria** (ACL Anthology, Crossref, DOI del editor, w3.org, nist.gov) antes de incorporarse
 al proyecto. Los **preprints sin revisión por pares** se marcan explícitamente con
 `[Preprint, sin revisión por pares]` en cada entrada — no se citan como si fueran artículos
-revisados.
+revisados. El patrón «LLM Wiki» (grupo 2) es
+literatura gris: una propuesta publicada por su autor en un repositorio abierto, sin revisión por
+pares; se marca como `[Literatura gris, sin revisión por pares]` y se usa como origen de una idea,
+no como evidencia.
 
 ## Fuente de datos pública
 
@@ -143,7 +147,11 @@ condición C1 del experimento, la práctica actual contra la que se compara todo
 al. la definen. GraphRAG y LightRAG son la familia de soluciones más cercana a la propuesta:
 construir primero un índice estructurado y consultar después; el documento 01 explica que
 sus evaluaciones comparan sistemas completos y no permiten saber cuánto aporta la
-estructura por sí sola. RAGAs y ARES son marcos para evaluar sistemas RAG; definen métricas
+estructura por sí sola. El patrón «LLM Wiki» de Karpathy es la idea de fondo de esa familia, formulada por un
+practicante: que un modelo de lenguaje redacte y mantenga una base de páginas enlazadas entre el
+usuario y sus fuentes, en lugar de buscar en las fuentes originales en cada consulta; es el
+origen conceptual de la pregunta de compilar frente a recuperar y del instrumento OpenKOS. Es
+literatura gris, sin revisión por pares ni evaluación empírica. RAGAs y ARES son marcos para evaluar sistemas RAG; definen métricas
 del mismo tipo que las que el documento 03 usa en OE3, como si la respuesta se apoya en los
 fragmentos recuperados.
 
@@ -170,6 +178,9 @@ Chapter of the Association for Computational Linguistics: System Demonstrations*
 Saad-Falcon, J., Khattab, O., Potts, C., & Zaharia, M. (2024). ARES: An automated evaluation
 framework for retrieval-augmented generation systems. En *Proceedings of NAACL-HLT 2024*
 (pp. 338–354). Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.naacl-long.20
+
+Karpathy, A. (2026, 4 de abril). *LLM Wiki* [Gist; literatura gris, sin revisión por pares].
+GitHub. https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
 
 ## 3. Extracción de información y construcción de bases de conocimiento con LLM
 
@@ -363,8 +374,8 @@ reunión, de qué pasaje, por qué proceso. PROV-O es el estándar del W3C para 
 Singh et al. proponen aplicar la misma idea a las decisiones que toman sistemas
 automatizados, para poder rendir cuentas de ellas. El marco de riesgos del NIST es el que
 el documento 05 usa para organizar los aspectos éticos. La especificación OKF describe el
-formato en que el instrumento OpenKOS guarda la base de decisiones de C2; se cita como
-borrador porque lo es. OpenKOS mismo se cita como software, en la versión fijada para las corridas;
+formato en que el instrumento OpenKOS guarda la base de decisiones de C2, y formaliza como
+formato portable el patrón «LLM Wiki» del grupo 2; se cita como borrador porque lo es. OpenKOS mismo se cita como software, en la versión fijada para las corridas;
 lo desarrolló un integrante del equipo antes de este proyecto y en la tesis es un instrumento, no un aporte.
 
 Lebo, T., Sahoo, S., & McGuinness, D. (Eds.). (2013). *PROV-O: The PROV ontology* (W3C
@@ -464,7 +475,7 @@ respuestas etiquetadas a mano, con seis requisitos fijados antes de ver resultad
 
 | Afirmación | Dónde se verifica |
 |---|---|
-| Las 49 entradas y su organización temática (secciones 1 a 7) | [`../../bibliography/refs.bib`](../../bibliography/refs.bib) |
+| Las 50 entradas y su organización temática (secciones 1 a 7) | [`../../bibliography/refs.bib`](../../bibliography/refs.bib) |
 | Verificación contra fuente primaria | [`../../bibliography/refs.bib`](../../bibliography/refs.bib), cabecera del archivo |
 | Preprints marcados: Edge et al. 2024, Cai & O'Connor 2025, Zhang & Li 2026, Bohnet et al. 2022 | [`../../bibliography/refs.bib`](../../bibliography/refs.bib), campo `keywords` |
 | Página de licencia AMI como fuente de datos pública | [`../../config/corpus.toml`](../../config/corpus.toml) |
