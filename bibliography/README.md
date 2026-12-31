@@ -42,8 +42,8 @@ cribado, no un hecho bibliográfico.
 
 Las referencias que no pertenecen a una de las siete secciones (modelos y software con que
 se corrió el proyecto, y las referencias estadísticas del acuerdo entre personas) llevan en
-`keywords` la marca `extra-software` o `extra-agreement`, y `extra` en la columna `section`
-de `screening.csv`. Corresponden al grupo 8 y al grupo 4 de la bibliografía comentada
+`keywords` la marca `extra-software`, `extra-agreement` o `extra-recent` (trabajos recientes de contexto), y `extra` en la columna `section`
+de `screening.csv`. Corresponden al grupo 8, al grupo 4 y a los grupos 2 y 5 de la bibliografía comentada
 (`docs/avances/04-jss-bibliografia.md`).
 
 ## Cómo entra una referencia nueva a esta bibliografía

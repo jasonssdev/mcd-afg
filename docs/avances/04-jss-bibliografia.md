@@ -4,7 +4,7 @@
 |---|---|
 | **Documento** | 04 — Bibliografía |
 | **Autor** | Jason Sepúlveda S. |
-| **Versión** | 1.10 |
+| **Versión** | 1.11 |
 | **Fecha** | 2026-12-31 |
 | **Estado** | Vigente |
 
@@ -23,6 +23,7 @@
 | 1.8 | 2026-11-30 | Se precisa el alcance de C3 en el vínculo con GraphRAG. | Explicitar qué información sustituye el control y el carácter descriptivo de C3 frente a C1. |
 | 1.9 | 2026-12-31 | Se agrega el patrón «LLM Wiki» de Karpathy (2026) en el grupo 2, marcado como literatura gris sin revisión por pares, y se vincula en el grupo 7 con la especificación OKF. Las demás entradas no cambian. | Es el origen conceptual del instrumento evaluado y de la pregunta de compilar frente a recuperar, y no figuraba en la bibliografía. |
 | 1.10 | 2026-12-31 | Se agregan las referencias que el informe final cita y no figuraban aquí: Cohen (1960) y Landis y Koch (1977) en el grupo 4, y un grupo 8, «Modelos y software», con Chen et al. (2024), Google DeepMind (s.f.), LangChain (2026), Ollama (2026), OpenAI (2025), Qwen Team (2025) y el repositorio del proyecto (Sepúlveda et al., 2026). La entrada de OpenKOS pasa a citar las versiones 0.7.0 y 0.7.3, como el informe. Las demás entradas no cambian. | El informe final (`informes/03-jss-informe-final.md`) cita estas fuentes y este documento es la única fuente de citas del proyecto. |
+| 1.11 | 2026-12-31 | Se incorporan dos trabajos recientes sobre memoria conversacional y recuperación temporal, Li et al. (2026), en el grupo 2, y Huynh et al. (2026), en el grupo 5, y la documentación de Ollama (s.f.), en el grupo 8. Las demás entradas no cambian. | Los propuso la revisión del guion de AFG III y se citan como antecedentes recientes del contexto, no como resultados del estudio. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -49,7 +50,7 @@ modelos y el software que se usaron (sección 8).
 
 ## Nota de estilo y verificación
 
-Formato **APA 7ª edición**, un único estilo en todo el documento. Las 60 entradas provienen
+Formato **APA 7ª edición**, un único estilo en todo el documento. Las 63 entradas provienen
 de [`../../bibliography/refs.bib`](../../bibliography/refs.bib), que a su vez transcribe la
 bibliografía verificada de la propuesta (§8). **Todas fueron contrastadas contra fuente
 primaria** (ACL Anthology, Crossref, DOI del editor, w3.org, nist.gov) antes de incorporarse
@@ -185,6 +186,8 @@ framework for retrieval-augmented generation systems. En *Proceedings of NAACL-H
 
 Karpathy, A. (2026, 4 de abril). *LLM Wiki* [Gist; literatura gris, sin revisión por pares].
 GitHub. https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
+
+Li, F., Tan, K., Zhou, Z., Wang, Y., Liu, L., Li, H., Du, F., & An, H. (2026). *KITE: Retrieval as a decision procedure for long-term conversational memory* (arXiv:2610.41521v1) [Preprint, sin revisión por pares]. https://arxiv.org/abs/2610.41521v1
 
 ## 3. Extracción de información y construcción de bases de conocimiento con LLM
 
@@ -335,6 +338,8 @@ Kulkarni, K., & Michels, J.-E. (2012). Temporal features in SQL:2011. *ACM SIGMO
 *41*(3), 34–43. https://doi.org/10.1145/2380776.2380786 — define tiempo de validez frente a
 tiempo de transacción, usado aquí para el modelo de relación temporal.
 
+Huynh, T.-L., Wang, W., Vu, T.-T., Le, T., Gašević, D., Li, Y.-F., & Do, T.-T. (2026). Efficient temporal-aware Matryoshka adaptation for temporal information retrieval. En *Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing* (pp. 5677–5701). Association for Computational Linguistics. https://doi.org/10.18653/2026.emnlp-main.249
+
 ## 6. Memoria organizacional y racionalidad de diseño
 
 *Para qué sirve este grupo.* El problema que el proyecto aborda no es nuevo: la gestión
@@ -417,6 +422,8 @@ Chen, J., Xiao, S., Zhang, P., Luo, K., Lian, D., & Liu, Z. (2024). *M3-Embeddin
 Google DeepMind. (s.f.). *Gemma 4 model card* [Documentación técnica]. Google AI for Developers. Recuperado el 9 de noviembre de 2026, de https://ai.google.dev/gemma/docs/core/model_card_4
 
 LangChain. (2026). *langchain-text-splitters* (Versión 1.1.3) [Software]. https://github.com/langchain-ai/langchain
+
+Ollama. (s.f.). *FAQ* [Documentación técnica]. Recuperado el 31 de diciembre de 2026, de https://docs.ollama.com/faq
 
 Ollama. (2026). *Ollama* (Versión 0.32.9) [Software]. https://github.com/ollama/ollama
 
@@ -506,7 +513,7 @@ respuestas etiquetadas a mano, con seis requisitos fijados antes de ver resultad
 
 | Afirmación | Dónde se verifica |
 |---|---|
-| Las 60 entradas y su organización temática (secciones 1 a 8) | [`../../bibliography/refs.bib`](../../bibliography/refs.bib) |
+| Las 63 entradas y su organización temática (secciones 1 a 8) | [`../../bibliography/refs.bib`](../../bibliography/refs.bib) |
 | Verificación contra fuente primaria | [`../../bibliography/refs.bib`](../../bibliography/refs.bib), cabecera del archivo |
 | Preprints marcados: Edge et al. 2024, Cai & O'Connor 2025, Zhang & Li 2026, Bohnet et al. 2022 | [`../../bibliography/refs.bib`](../../bibliography/refs.bib), campo `keywords` |
 | Página de licencia AMI como fuente de datos pública | [`../../config/corpus.toml`](../../config/corpus.toml) |
