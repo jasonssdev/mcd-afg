@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from types import SimpleNamespace
+from typing import Any, ClassVar
 
 import pandas as pd
 import pytest
@@ -61,12 +62,12 @@ class TestPairedContrast:
         assert not out["primary"].any()
 
     def test_missing_contrast_is_an_error_not_an_empty_table(self) -> None:
-        with pytest.raises(ValueError, match="C3.*C1"):
+        with pytest.raises(ValueError, match=r"C3 and C1"):
             paired_contrast(_paired(), "C3", "C1")
 
 
 class TestPooledRecallInterval:
-    INFORME = {
+    INFORME: ClassVar[dict[str, Any]] = {
         "curve": [
             {
                 "tau": 0.7,
