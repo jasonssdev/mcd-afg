@@ -15,6 +15,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 from matplotlib.ticker import FuncFormatter
 
 from afg.eda.figures import CONDITION_COLORS, NEUTRAL_DARK, NEUTRAL_LIGHT, NEUTRAL_MID, plot_hbars
@@ -432,3 +433,196 @@ def plot_role_bias(
         ax.set_title(title, loc="left", fontweight="bold")
     fig.tight_layout(rect=(0, 0, 0.82, 1))
     return fig
+
+
+def plot_lifecycle(
+    *,
+    n_series: int,
+    n_meetings: int,
+    n_decisions: int,
+    development: Sequence[str],
+    n_development_decisions: int,
+    n_evaluation: int,
+    n_evaluation_decisions: int,
+    n_control: int,
+    n_questions: int,
+    judge_kappa: float,
+    title: str = "",
+) -> Figure:
+    """Diagram of the study cycle, from the corpus to the results, drawn with matplotlib.
+
+    The counts are arguments (the notebook reads them from the configuration and the stored
+    reports), so no figure is typed here. The four conditions use the fixed condition colours
+    and C1 is marked as the baseline; every other node is neutral grey.
+    """
+    fig, ax = plt.subplots(figsize=(6.4, 7.6))
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 122)
+    ax.axis("off")
+
+    def node(
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        text: str,
+        *,
+        edge: str = NEUTRAL_DARK,
+        face: str = "#F2F2F2",
+        linewidth: float = 1.0,
+        linestyle: str = "-",
+    ) -> None:
+        ax.add_patch(
+            FancyBboxPatch(
+                (x, y),
+                w,
+                h,
+                boxstyle="round,pad=0.3,rounding_size=1.2",
+                facecolor=face,
+                edgecolor=edge,
+                linewidth=linewidth,
+                linestyle=linestyle,
+                zorder=2,
+            )
+        )
+        ax.text(
+            x + w / 2,
+            y + h / 2,
+            text,
+            ha="center",
+            va="center",
+            fontsize=8,
+            zorder=3,
+            linespacing=1.3,
+        )
+
+    def arrow(start: tuple[float, float], end: tuple[float, float]) -> None:
+        ax.add_patch(
+            FancyArrowPatch(
+                start,
+                end,
+                arrowstyle="-|>",
+                mutation_scale=9,
+                linewidth=1.0,
+                color=NEUTRAL_DARK,
+                shrinkA=0,
+                shrinkB=0,
+                zorder=1,
+            )
+        )
+
+    # Rows, top to bottom: (bottom edge, height).
+    corpus, split, source, cond, judge, metric, result = (
+        (110, 9),
+        (90, 13),
+        (70, 12),
+        (51, 12),
+        (33, 11),
+        (17, 11),
+        (2, 8),
+    )
+    top = lambda row: row[0] + row[1] + 0.3  # noqa: E731 - tiny geometry helpers
+    bottom = lambda row: row[0] - 0.3  # noqa: E731
+    node(
+        14,
+        corpus[0],
+        72,
+        corpus[1],
+        f"Corpus AMI\n{n_series} series · {n_meetings} reuniones · {n_decisions} decisiones",
+    )
+    node(
+        2,
+        split[0],
+        44,
+        split[1],
+        f"Desarrollo\n{len(development)} series · {n_development_decisions} decisiones\n"
+        f"({', '.join(development)})\nse ajusta y se congela",
+        face="#FFFFFF",
+        linestyle="--",
+    )
+    node(
+        54,
+        split[0],
+        44,
+        split[1],
+        f"Evaluación\n{n_evaluation} series de evaluación\n{n_evaluation_decisions} decisiones\n"
+        "aquí se reportan los resultados",
+    )
+    node(
+        2,
+        source[0],
+        46,
+        source[1],
+        "Extracción automática\nOpenKOS (instrumento)\ncompila la base de decisiones",
+    )
+    node(
+        54,
+        source[0],
+        44,
+        source[1],
+        f"Referencia humana\nanotación doble en {n_control} series\nde control (kappa de Cohen)",
+    )
+    conditions = {
+        "C0": ("C0\nSin texto\nde apoyo", 1.5),
+        "C1": ("C1 · línea base\nBúsqueda en\nel texto (RAG)", 26),
+        "C2": ("C2\nBase automática\nde OpenKOS", 50.5),
+        "C3": ("C3\nBase con decisiones\nhumanas", 75),
+    }
+    for key, (text, x) in conditions.items():
+        color = CONDITION_COLORS[key]
+        node(
+            x,
+            cond[0],
+            23,
+            cond[1],
+            text,
+            edge=color,
+            face=_tint(color),
+            linewidth=3.2 if key == _BASELINE else 1.4,
+        )
+    node(
+        8,
+        judge[0],
+        84,
+        judge[1],
+        f"Generador y juez automático\nel mismo generador responde las {n_questions} preguntas\n"
+        f"el juez se verificó contra personas (kappa = {_es(judge_kappa, 3)})",
+    )
+    node(
+        8,
+        metric[0],
+        84,
+        metric[1],
+        "Métricas y regla de decisión preregistrada\ncorrección por estrato con intervalo de 95 %\n"
+        "y criterio fijado antes de ver los resultados",
+    )
+    node(
+        20,
+        result[0],
+        60,
+        result[1],
+        "Resultados\ncorrección, causas del error, recall necesario y sesgo",
+        face="#FFFFFF",
+        linewidth=1.8,
+    )
+    arrow((30, bottom(corpus)), (24, top(split)))
+    arrow((70, bottom(corpus)), (76, top(split)))
+    arrow((70, bottom(split)), (28, top(source)))
+    arrow((82, bottom(split)), (82, top(source)))
+    arrow((38, bottom(source)), (58, top(cond)))
+    arrow((88, bottom(source)), (87, top(cond)))
+    for x_from, x_to in ((13, 16), (37.5, 38), (62, 62), (86.5, 84)):
+        arrow((x_from, bottom(cond)), (x_to, top(judge)))
+    arrow((50, bottom(judge)), (50, top(metric)))
+    arrow((50, bottom(metric)), (50, top(result)))
+    if title:
+        ax.set_title(title, loc="left", fontweight="bold")
+    fig.tight_layout()
+    return fig
+
+
+def _tint(color: str, strength: float = 0.22) -> str:
+    """Light version of ``color`` (a fill that keeps the text readable)."""
+    rgb = [int(color[i : i + 2], 16) for i in (1, 3, 5)]
+    mixed = [round(255 - (255 - c) * strength * 2) for c in rgb]
+    return "#" + "".join(f"{c:02X}" for c in mixed)

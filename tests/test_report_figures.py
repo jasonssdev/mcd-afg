@@ -286,3 +286,67 @@ class TestPlotRoleBias:
 
         with pytest.raises(ValueError, match="role"):
             plot_role_bias([])
+
+
+class TestPlotLifecycle:
+    def _fig(self):
+        from afg.eda.report_figures import plot_lifecycle
+
+        return plot_lifecycle(
+            n_series=14,
+            n_meetings=56,
+            n_decisions=343,
+            development=("ES2015", "IS1004", "TS3009"),
+            n_development_decisions=77,
+            n_evaluation=11,
+            n_evaluation_decisions=266,
+            n_control=4,
+            n_questions=99,
+            judge_kappa=0.807,
+            title="t",
+        )
+
+    def test_every_stage_of_the_cycle_is_a_labelled_node(self) -> None:
+        text = "\n".join(t.get_text() for t in self._fig().axes[0].texts)
+        for stage in (
+            "Corpus AMI",
+            "Desarrollo",
+            "Evaluación",
+            "Referencia humana",
+            "Extracción automática",
+            "OpenKOS",
+            "Generador y juez",
+            "Métricas y regla de decisión",
+            "Resultados",
+        ):
+            assert stage in text, stage
+
+    def test_counts_come_from_the_arguments(self) -> None:
+        text = "\n".join(t.get_text() for t in self._fig().axes[0].texts)
+        assert "14 series" in text and "56 reuniones" in text and "343 decisiones" in text
+        assert "3 series" in text and "77 decisiones" in text
+        assert "11 series de evaluación" in text and "266 decisiones" in text
+        assert "99 preguntas" in text and "0,807" in text
+
+    def test_four_conditions_use_the_fixed_colours_and_c1_is_the_baseline(self) -> None:
+        from matplotlib.patches import FancyBboxPatch
+
+        ax = self._fig().axes[0]
+        boxes = [p for p in ax.patches if isinstance(p, FancyBboxPatch)]
+        edges = {to_hex(p.get_edgecolor()) for p in boxes}
+        assert {c.lower() for c in CONDITION_COLORS.values()} <= edges
+        text = "\n".join(t.get_text() for t in ax.texts)
+        assert "C1 · línea base" in text
+        for c in ("C0", "C2", "C3"):
+            assert f"{c}\n" in text
+
+    def test_arrows_connect_the_stages(self) -> None:
+        from matplotlib.patches import FancyArrowPatch
+
+        arrows = [p for p in self._fig().axes[0].patches if isinstance(p, FancyArrowPatch)]
+        assert len(arrows) == 12
+
+    def test_axes_are_hidden_and_the_title_is_set(self) -> None:
+        ax = self._fig().axes[0]
+        assert not ax.axison
+        assert ax.get_title(loc="left") == "t"
