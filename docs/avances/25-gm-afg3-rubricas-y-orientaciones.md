@@ -60,7 +60,7 @@ El modelo de informe (pp. 5–7) incluye portada, resumen conciso de objetivo, m
 | Duración | Máximo 18 minutos por equipo; descuento anunciado de 10 puntos si se excede. No se infiere una fórmula adicional de conversión de nota. | Clase 1 |
 | Participación | Altamente deseable que participen todos; ausencia justificada admisible. | Clase 2 |
 | Publicación | Tarea de presentación final y foro de discusión. | Clase 1 |
-| Evaluación entre equipos | 11 de enero, 10 %. Jean14 revisa a Antonio20; Jose23 revisa a Jean14. Compartir el video en el foro, revisar el del equipo asignado, comentar en el foro y completar la rúbrica en el formulario. El contenido de la rúbrica y del formulario no figura en el material: confirmar en Coursera. | Clase 2; guía semana 5; asignación |
+| Evaluación entre equipos | 11 de enero, 10 %. Cada equipo revisa al equipo asignado según la tabla publicada en Coursera. Compartir el video en el foro, revisar el del equipo asignado, comentar en el foro y completar la rúbrica en el formulario. El contenido de la rúbrica y del formulario no figura en el material: confirmar en Coursera. | Clase 2; guía semana 5; asignación |
 | Informe | 30 páginas de contenido, excluidas portada, bibliografía y anexos; figuras y tablas del cuerpo cuentan. | Clases 1 y 2 |
 | Anexos | Mínimos necesarios; unas diez páginas como referencia oral, no límite formal. | Clase 2 |
 | Código | No se exige entrega ni ejecución; enlaces a GitHub válidos como evidencia. Informe comprensible por sí mismo. | Clase 2 |

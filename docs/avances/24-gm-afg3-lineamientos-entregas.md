@@ -89,8 +89,9 @@ y las rúbricas de evaluación del curso.
 Ponderación: 10%.
 
 Asignación (documento de revisión entre equipos, corregida en
-la plataforma durante la clase 2): el equipo Jean14 revisa
-al equipo Antonio20, y el equipo Jose23 revisa a Jean14.
+la plataforma durante la clase 2): el equipo revisa el video
+del equipo asignado, y otro equipo asignado revisa el nuestro.
+La identificación de los equipos se consulta en Coursera.
 El tutor es el mismo de AFG II.
 
 Según la guía de la semana 5, el procedimiento es:
