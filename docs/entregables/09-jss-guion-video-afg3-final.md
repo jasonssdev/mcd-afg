@@ -23,7 +23,7 @@
 |---|---|---|---|
 | 1.0 | 2026-12-31 | Versión inicial: guion de 16:00 de la presentación final de AFG III, con plan de láminas, reparto de tiempos por presentador, cobertura de la rúbrica y trazabilidad de las láminas al informe. | Presentación final de AFG III, con entrega el 2027-01-04. Las láminas se construyen después, desde este guion. |
 | 1.1 | 2026-12-31 | Se enuncia el objetivo general en la sección 2 y en la lámina 3, con el texto de la sección 2.2 del informe; el segmento pasa de 124 a 154 palabras y los tiempos acumulados se recalculan (total 16:02). | Revisión del equipo: el guion mencionaba el objetivo general sin decirlo, y la conclusión de la lámina 18 responde a él. |
-| 1.2 | 2026-12-31 | Propuesta de precisiones en el guion y sus fichas: alcance de los controles, validación formal del juez, interpretación y antecedentes recientes; se recalculan tiempos editoriales. | Revisión conjunta de la propuesta existente frente a la rúbrica de AFG III. |
+| 1.2 | 2026-12-31 | Propuesta de precisiones en el guion y sus fichas: alcance de los controles, validación formal del juez, interpretación y antecedentes recientes; se recalculan tiempos editoriales. Además: referencias incorporadas en el avance 04 v1.11; «motiva investigar» en la lámina 19, de modo que la captura validada siga siendo una hipótesis, como en el informe final; «fuga declarada» alineada con el informe. | Revisión conjunta de la propuesta existente frente a la rúbrica de AFG III. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -104,7 +104,7 @@ Los antecedentes de detección de decisiones en AMI muestran criterios de anotac
 >
 > Título (conclusión): «14 series, una referencia humana y una partición fijada antes de evaluar». Muestra la figura 1 del informe (`informe-ciclo-de-vida.png`, ciclo de vida del estudio) y, a su lado, la tabla 3 (partición: 3 series de desarrollo y 11 de evaluación). Pie: «AMI · CC BY 4.0 · solo se publican identificadores y cifras agregadas».
 
-Gracias, Jason. Soy **Germán**. Los datos son el corpus público AMI, con licencia CC BY 4.0 verificada en la página oficial y participantes anonimizados. La unidad de análisis es la serie: cuatro personas con roles asignados que diseñan un control remoto en cuatro reuniones consecutivas. Seleccionamos 14 series, 56 reuniones. Partimos de decisiones de los resúmenes, verificamos evidencia en las transcripciones y etiquetamos sus relaciones: resultan 358 decisiones y 46 relaciones. Evolución incluye refinar, revertir o reemplazar una decisión anterior. La partición no es de entrenamiento y prueba, porque no se entrena nada: 3 series de desarrollo, con 80 decisiones, donde se ajusta y se congela la configuración, y 11 de evaluación, con 278 decisiones, donde se reporta. Por el ADR 0005, de la evaluación solo se publican identificadores y cifras agregadas, nunca texto. El informe declara una excepción operativa al aislamiento desarrollo/evaluación.
+Gracias, Jason. Soy **Germán**. Los datos son el corpus público AMI, con licencia CC BY 4.0 verificada en la página oficial y participantes anonimizados. La unidad de análisis es la serie: cuatro personas con roles asignados que diseñan un control remoto en cuatro reuniones consecutivas. Seleccionamos 14 series, 56 reuniones. Partimos de decisiones de los resúmenes, verificamos evidencia en las transcripciones y etiquetamos sus relaciones: resultan 358 decisiones y 46 relaciones. Evolución incluye refinar, revertir o reemplazar una decisión anterior. La partición no es de entrenamiento y prueba, porque no se entrena nada: 3 series de desarrollo, con 80 decisiones, donde se ajusta y se congela la configuración, y 11 de evaluación, con 278 decisiones, donde se reporta. Por el ADR 0005, de la evaluación solo se publican identificadores y cifras agregadas, nunca texto. El informe documenta una fuga declarada del aislamiento desarrollo/evaluación.
 
 > **▶ Lámina 6 — se muestra al empezar este segmento (4:17 – 5:07; 120 palabras).**
 >
@@ -214,7 +214,7 @@ Concluimos objetivo por objetivo. Objetivo general: en el montaje evaluado, la b
 >
 > Título (conclusión): «Próximos pasos y respuesta a la pregunta inicial». Muestra la lista de trabajo futuro en cuatro casillas numeradas, según la sección 9 del informe (sin figura ni tabla), y la pregunta de la lámina 1 con la respuesta. Pie: repositorio https://github.com/jasonssdev/mcd-afg.
 
-El trabajo futuro, en orden de prioridad: una persona en el circuito, con la búsqueda de texto como respaldo, midiendo su esfuerzo; un juez capaz de evaluar H4 y la evidencia; doble anotación de las 7 series con un solo anotador; y un contraste preregistrado de la base con decisiones humanas frente al RAG, con el costo completo medido. Volviendo a la pregunta inicial: en el montaje evaluado, el RAG tiene mayor corrección y menor latencia. El control con decisiones humanas justifica investigar la captura validada; no demuestra aún una alternativa superior en uso real. Gracias por su atención.
+El trabajo futuro, en orden de prioridad: una persona en el circuito, con la búsqueda de texto como respaldo, midiendo su esfuerzo; un juez capaz de evaluar H4 y la evidencia; doble anotación de las 7 series con un solo anotador; y un contraste preregistrado de la base con decisiones humanas frente al RAG, con el costo completo medido. Volviendo a la pregunta inicial: en el montaje evaluado, el RAG tiene mayor corrección y menor latencia. El control con decisiones humanas motiva investigar la captura validada; no demuestra aún una alternativa superior en uso real. Gracias por su atención.
 
 ---
 
@@ -278,7 +278,7 @@ Cada cifra dicha en cámara o escrita en una ficha de lámina aparece en el info
 Se propone conservar las 19 láminas y los recursos de Jason. La matriz del [documento 10](10-gm-propuestas-guion-presentacion-afg3.md) detalla ajustes de rótulos y notas; la gráfica original no se modifica aquí. En particular:
 
 - Lámina 4: mantener los antecedentes ya preparados e incorporar KITE y TMRL como actualización breve, con fechas y fuentes en notas; distinguir la capa original de AMI de la referencia construida. La revisión es de alcance finito.
-- Lámina 5: conservar el esquema y agregar la definición operacional; declarar la excepción operativa documentada sin sugerir que se ajustó el desempeño sobre evaluación.
+- Lámina 5: conservar el esquema y agregar la definición operacional; declarar la fuga declarada y documentada sin sugerir que se ajustó el desempeño sobre evaluación.
 - Lámina 8: mostrar κ = 0,807 en 240 respuestas de evaluación formal, distinguiéndolo de κ = 0,951 en calibración.
 - Láminas 9 y 10: explicitar que el acuerdo corresponde a enlaces y que las 111 oportunidades incluyen tres repeticiones.
 - Lámina 12: destacar D16, mantener H2–H4 y anotar que las diferencias se calculan antes del redondeo.
@@ -291,8 +291,8 @@ Las notas del PowerPoint adjunto coinciden con el texto de la versión 1.1, aunq
 
 ## Referencias nuevas del contexto
 
-Consulta: 31 de diciembre de 2026. Los antecedentes actualizan el estado del arte; no son resultados del estudio ni nuevas condiciones experimentales.
+Consulta: 31 de diciembre de 2026. Las tres entradas ya figuran en el avance 04 (bibliografía) v1.11. Los antecedentes actualizan el estado del arte; no son resultados del estudio ni nuevas condiciones experimentales.
 
 - Li, F., Tan, K., Zhou, Z., Wang, Y., Liu, L., Li, H., Du, F., y An, H. (2026). *KITE: Retrieval as a Decision Procedure for Long-Term Conversational Memory*. arXiv:2610.41521v1, 30 de octubre. Preprint; no se atribuye revisión por pares por la ficha disponible. https://arxiv.org/abs/2610.41521v1
 - Huynh, T.-L., Wang, W., Vu, T.-T., Le, T., Gašević, D., Li, Y.-F., y Do, T.-T. (2026). *Efficient Temporal-aware Matryoshka Adaptation for Temporal Information Retrieval*. EMNLP 2026, pp. 5677–5701. https://aclanthology.org/2026.emnlp-main.249/
-- Ollama (s.f.). *Local FAQ*. Documentación técnica consultada el 31 de diciembre de 2026, como contexto de la distinción local/nube; no certifica la configuración del experimento. https://docs.ollama.com/faq
+- Ollama (s.f.). *FAQ*. Documentación técnica consultada el 31 de diciembre de 2026, como contexto de la distinción local/nube; no certifica la configuración del experimento. https://docs.ollama.com/faq

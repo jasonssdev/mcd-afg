@@ -25,7 +25,7 @@ La referencia principal es el PDF «Rúbrica presentación final AFG 3» de la c
 |---|---|---|---|
 | Contextualización y presentación del problema | Pregunta clara, diagrama de reuniones y ejemplo de resumen contradictorio | Acotar las generalizaciones sobre transcripción; explicar que falta un enlace estructurado y no necesariamente una mención verbal al cambio; definir decisión y evolución | Láminas 1–3 y 5; informe §§1, 2 y 4.1 |
 | Estado del arte y trabajos relacionados | Antecedentes AMI, RAG, GraphRAG, LightRAG, LLM Wiki y OKF, con una brecha identificada | Agregar dos referencias recientes directamente relacionadas, explicando aporte y diferencia; distinguir el corpus original de la referencia propia; acotar la novedad a lo revisado | Lámina 4; informe §3; fuentes de §6 de este documento |
-| Metodología | Datos, partición, C0–C3, modelos, métricas y regla principal | Hacer visible κ = 0,807 en evaluación; distinguir unidades y repeticiones; explicar el alcance y la ventaja informativa de C3; declarar la excepción operativa documentada | Láminas 5–9; informe §§4.1–4.6 y 5.2–5.4 |
+| Metodología | Datos, partición, C0–C3, modelos, métricas y regla principal | Hacer visible κ = 0,807 en evaluación; distinguir unidades y repeticiones; explicar el alcance y la ventaja informativa de C3; declarar la fuga declarada y documentada | Láminas 5–9; informe §§4.1–4.6 y 5.2–5.4 |
 | Resultados | Resultados por objetivo, intervalos, veredictos y extensiones separadas | Priorizar el contraste principal; indicar denominadores; mantener advertencias junto a las métricas que afectan; contextualizar el cambio de infraestructura | Láminas 9–15; informe §5; tablas de `reports/tables/` |
 | Conclusiones | Correspondencia por objetivo, discusión, límites y trabajo futuro priorizado | Acotar causalidad, generalización y costo; distinguir resultado, interpretación e hipótesis de uso; mostrar mitigaciones éticas ligadas a evidencia | Láminas 15–19; informe §§6–9 |
 | Calidad de audio y video | Identidad visual consistente, cámara reservada, colores fijos y tiempos planificados | Aumentar legibilidad, evitar duplicación tabla/gráfico, presentar progresivamente información densa y ensayar el máximo de 18 minutos | PowerPoint y ensayo; la calidad del audio todavía no está evaluada |
@@ -80,7 +80,7 @@ Los kappas 0,783 y 0,554 corresponden a existencia y tipo de enlace en las cuatr
 
 Las 111 oportunidades de relación son 37 enlaces por tres repeticiones, no 111 relaciones distintas. En OE3 se promedian repeticiones por pregunta. La serie es unidad de selección y partición; el remuestreo principal de respuestas es por pregunta y el de extracción, por reunión. Conviene distinguirlos y revisar con el ayudante el alcance de la dependencia dentro de series, sin reemplazar silenciosamente el análisis preregistrado ni cambiar sus intervalos.
 
-El informe declara una excepción operativa: dos umbrales para dividir fuentes largas se fijaron con mediciones sobre una serie de evaluación para evitar fallos de ejecución. Se propone reconocer la excepción documentada, sin afirmar que se optimizó la corrección sobre evaluación ni presentar la separación como absolutamente libre de excepciones.
+El informe declara una fuga: dos umbrales para dividir fuentes largas se fijaron con mediciones sobre una serie de evaluación para evitar fallos de ejecución. Se propone reconocer la fuga declarada, sin afirmar que se optimizó la corrección sobre evaluación ni presentar la separación como absolutamente libre de excepciones.
 
 ### 3.4 Resultado principal e interpretación estadística
 
@@ -112,7 +112,7 @@ Las siguientes alternativas reutilizan los gráficos, el diseño y la secuencia 
 | 2 | Diagrama de cuatro reuniones y ejemplo verificado del resumen | Precisar «vínculo entre decisiones no representado explícitamente»; acotar la generalización de que casi todas las reuniones se transcriben | Problema convincente con alcance defendible |
 | 3 | Objetivo general ya incorporado, cuatro OE y H1–H4 | Resaltar OG e H1 y revelar progresivamente OE/criterios; las hipótesis secundarias permanecen visibles, sin recitarlas completas | Metodología y legibilidad; no se cambian objetivos |
 | 4 | Tabla de antecedentes y distinción académico/practicante | Incorporar KITE/TMRL con una línea de relación/diferencia; indicar que 288/0 es la capa original examinada, mientras 358/46 es la referencia propia | Estado del arte actualizado, brecha explícita y acotada |
-| 5 | Ciclo de vida y partición 3/11 | Definir decisión y evolución en una frase; ampliar el recorrido principal del diagrama; dejar la excepción operativa declarada en nota de alcance | Metodología comprensible y justificada |
+| 5 | Ciclo de vida y partición 3/11 | Definir decisión y evolución en una frase; ampliar el recorrido principal del diagrama; dejar la fuga declarada en nota de alcance | Metodología comprensible y justificada |
 | 6 | EDA por rol y decisión de no imputar evidencia | Distinguir 47,0 % de actos de diálogo de las proporciones por decisión usadas después; retener la limitación del filtro de candidatos | Conectar datos con decisiones metodológicas |
 | 7 | Tabla C0–C3 y colores fijos | Matizar el título de C3; indicar que sustituye decisiones y enlaces conjuntamente y que recibe la referencia de la que salieron preguntas | Validez de los controles |
 | 8 | Roles de modelos, métricas y recuadro D16 | Agregar κ = 0,807 / 240; separar calibración y evaluación; priorizar este dato frente a detalles secundarios del catálogo | Metodología y validez de resultados |
@@ -126,7 +126,7 @@ Las siguientes alternativas reutilizan los gráficos, el diseño y la secuencia 
 | 16 | Limitaciones y condiciones de aplicabilidad | Agrupar condiciones relacionadas; decir que son propuestas no probadas; precisar que una corrida formal incluye tres repeticiones | Conclusiones acotadas y claridad |
 | 17 | Gráfico por rol y tres dilemas del guion | Corregir «incluye 1 = hereda»; indicar n = 259 con rol; añadir mitigaciones breves para omisiones, corrección y confidencialidad | Implicancias prácticas y análisis ético ligado a evidencia |
 | 18 | Conclusión por OG/OE y veredictos | Mantener cifras, matizar aislamiento de estructura, limitar OE4 a E1 y reconocer que no se estableció superioridad neta | Coherencia objetivos–resultados–conclusiones |
-| 19 | Cuatro prioridades y regreso a la pregunta inicial | Cerrar con el hallazgo medido; captura validada queda como investigación justificada, no promesa demostrada | Conclusión concreta y trabajo futuro derivado |
+| 19 | Cuatro prioridades y regreso a la pregunta inicial | Cerrar con el hallazgo medido; captura validada queda como hipótesis que motiva investigar, no promesa demostrada | Conclusión concreta y trabajo futuro derivado |
 
 ## 5. Actualidad del tema, sin desplazar la pregunta del proyecto
 
@@ -173,8 +173,8 @@ La tesis compara configuraciones en corrección y tiempos; no midió filtracione
 ### 6.2 Referencias nuevas
 
 - Li, F., Tan, K., Zhou, Z., Wang, Y., Liu, L., Li, H., Du, F., y An, H. (2026). *KITE: Retrieval as a Decision Procedure for Long-Term Conversational Memory*. arXiv:2610.41521v1. https://arxiv.org/abs/2610.41521v1. Texto: https://arxiv.org/html/2610.41521v1. Preprint; se cita la versión del 30 de octubre, sin atribuir aceptación editorial no verificada.
-- Huynh, T.-L., Wang, W., Vu, T.-T., Le, T., Gašević, D., Li, Y.-F., y Do, T.-T. (2026). *Efficient Temporal-aware Matryoshka Adaptation for Temporal Information Retrieval*. Proceedings of EMNLP 2026, 5677–5701. https://aclanthology.org/2026.emnlp-main.249.pdf. El orden de autoría sigue el PDF, que difiere en Le/Vu del registro HTML; convendría conservar esta referencia al incorporarla a la bibliografía canónica.
-- Ollama (s.f.). *Local FAQ*. https://docs.ollama.com/faq. Documentación técnica consultada el 31 de diciembre de 2026; fuente contextual y no resultado del proyecto.
+- Huynh, T.-L., Wang, W., Vu, T.-T., Le, T., Gašević, D., Li, Y.-F., y Do, T.-T. (2026). *Efficient Temporal-aware Matryoshka Adaptation for Temporal Information Retrieval*. Proceedings of EMNLP 2026, 5677–5701. https://aclanthology.org/2026.emnlp-main.249.pdf. El orden de autoría sigue el PDF, que difiere en Le/Vu del registro HTML; la referencia ya está incorporada en el avance 04 (bibliografía) v1.11 con el orden del PDF.
+- Ollama (s.f.). *FAQ*. https://docs.ollama.com/faq. Documentación técnica consultada el 31 de diciembre de 2026; fuente contextual y no resultado del proyecto.
 
 ## 7. Propuesta de revisión y preparación de la grabación
 
