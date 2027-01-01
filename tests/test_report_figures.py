@@ -301,6 +301,14 @@ class TestPlotRoleBias:
         legend = " ".join(t.get_text() for t in ax.figure.legends[0].get_texts())
         assert "excluye" in legend and "incluye" in legend
 
+    def test_labels_do_not_read_an_interval_with_one_as_equality(self) -> None:
+        ax = self._ax()
+        legend = [t.get_text() for t in ax.figure.legends[0].get_texts()]
+        assert "El intervalo de 95 % incluye el 1 (no se detecta diferencia)" in legend
+        assert "1 = peso del rol en la referencia" in legend
+        assert ax.get_xlabel() == "Índice de amplificación (1 = referencia)"
+        assert not any("hereda" in t for t in [*legend, ax.get_xlabel()])
+
     def test_values_are_written_with_a_decimal_comma_and_no_condition_colour(self) -> None:
         ax = self._ax()
         assert any("1,16 [1,02; 1,30]" in t.get_text() for t in ax.texts)

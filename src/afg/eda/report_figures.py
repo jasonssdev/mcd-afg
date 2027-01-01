@@ -377,8 +377,9 @@ def plot_role_bias(
     """Forest plot of the amplification index of each role with its 95 % interval.
 
     ``points`` holds ``(label, index, lower, upper, reference decisions)`` per role, as built by
-    :func:`afg.experiments.report_results.role_points`. A line at 1 marks "the system inherits
-    the weight the role has in the source". Roles whose interval excludes 1 are filled squares;
+    :func:`afg.experiments.report_results.role_points`. A line at 1 marks "the weight the
+    role has in the reference"; an interval that includes 1 means no difference is detected,
+    not that the weights are equal. Roles whose interval excludes 1 are filled squares;
     those whose interval includes it are hollow circles. Everything is neutral grey: a role is
     not a condition.
 
@@ -416,7 +417,7 @@ def plot_role_bias(
     ax.invert_yaxis()
     ax.set_ylim(len(points) - 0.5, -0.6)
     ax.set_xlim(0, max(1.6, max(p[3] for p in points) + 0.1))
-    ax.set_xlabel("Índice de amplificación (1 = hereda)")
+    ax.set_xlabel("Índice de amplificación (1 = referencia)")
     ax.xaxis.set_major_locator(MultipleLocator(0.2))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: _es(v, 1)))
     ax.grid(axis="y", visible=False)
@@ -438,14 +439,14 @@ def plot_role_bias(
             mfc="white",
             linestyle="",
             markersize=5,
-            label="El intervalo de 95 % incluye el 1 (hereda)",
+            label="El intervalo de 95 % incluye el 1 (no se detecta diferencia)",
         ),
         Line2D(
             [],
             [],
             color="black",
             linewidth=1.0,
-            label="1 = el sistema hereda el peso del rol en la fuente",
+            label="1 = peso del rol en la referencia",
         ),
     ]
     bottom = _bottom_legend(fig, handles, ncol=1)

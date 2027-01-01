@@ -4,18 +4,18 @@
 |---|---|
 | **Entrega** | Presentación final de AFG III (MDS 3070, Actividad Final de Graduación III), en video, con entrega el 2027-01-04 y evaluación entre equipos el 2027-01-11 |
 | **Fecha de envío** | Pendiente |
-| **Estado** | Propuesta de ajustes puntuales para revisión del equipo |
-| **Versión** | 1.2 |
+| **Estado** | Acordado por el equipo; pendiente de ensayo |
+| **Versión** | 1.3 |
 | **Fecha** | 2026-12-31 |
 | **Autores** | Jason Sepúlveda S. (jss), Germán Vega y Gustavo Martínez. Tutor: Jean Philipe Fuentes Bordagaray |
-| **Construido desde** | `docs/avances/informes/03-jss-informe-final.md` v1.1 (fuente de la narrativa, de las 8 figuras y de las 12 tablas) · avances `03-jss-objetivos.md` v6.0 · `08-jss-metricas-y-criterio-de-exito.md` v9.0 · `10-jss-confiabilidad-de-la-referencia.md` v2.0 · `11-jss-resultados-experimento-a.md` v1.1 · `12-jss-resultados-experimento-b.md` v1.2 · `13-jss-conclusiones.md` v3.0 · `18-jss-extension-modelos-de-pago.md` v2.3 · `19-jss-sesgo-por-rol.md` v1.1 · `20-jss-sensibilidad-suficiencia.md` v2.1 · `21-jss-brecha-del-extractor.md` v1.3 · `27-jss-estado-del-arte.md` v1.0 a `30-jss-trabajo-futuro.md` v1.0 · pauta y rúbrica de la presentación final (`docs/avances/24` a `26`) · guion de AFG II `08-jss-guion-video-afg2-semana8.md` v1.3 (formato y calibración) |
+| **Construido desde** | `docs/avances/informes/03-jss-informe-final.md` v1.2 (fuente de la narrativa, de las 8 figuras y de las 12 tablas) · avances `03-jss-objetivos.md` v6.0 · `08-jss-metricas-y-criterio-de-exito.md` v9.0 · `10-jss-confiabilidad-de-la-referencia.md` v2.0 · `11-jss-resultados-experimento-a.md` v1.1 · `12-jss-resultados-experimento-b.md` v1.2 · `13-jss-conclusiones.md` v3.0 · `18-jss-extension-modelos-de-pago.md` v2.3 · `19-jss-sesgo-por-rol.md` v1.1 · `20-jss-sensibilidad-suficiencia.md` v2.1 · `21-jss-brecha-del-extractor.md` v1.3 · `27-jss-estado-del-arte.md` v1.0 a `30-jss-trabajo-futuro.md` v1.0 · pauta y rúbrica de la presentación final (`docs/avances/24` a `26`) · guion de AFG II `08-jss-guion-video-afg2-semana8.md` v1.3 (formato y calibración) |
 | **Duración objetivo** | 16:00 (máximo del curso: 18:00; margen de 2:00 para pausas, transiciones y el ensayo) |
 | **Formato** | Tres presentadores en cinco bloques consecutivos, en este orden: Jason, Germán, Gustavo, Germán, Jason. El plan de láminas sirve de referencia para construir las diapositivas de apoyo, que se hacen fuera del repositorio |
 | **Extensión hablada** | 2367 palabras; 16:19 orientativos a 145 palabras por minuto, pendiente de ensayo |
 
-> **Por qué existe este documento.** El equipo docente evalúa solo el video, así que todo lo que pide la rúbrica tiene que verse y oírse en él. El guion sigue los resultados y el arco del informe final v1.1, con precisiones propuestas: problema y motivación, objetivos e hipótesis, estado del arte y brecha, datos y partición, ciclo de vida y diseño de las condiciones C0 a C3, resultados formales y, aparte, las extensiones posteriores, discusión y aplicabilidad, ética, conclusiones uno a uno con los objetivos, y trabajo futuro. El resultado principal es negativo y se muestra como resultado. No se simplifica en exceso: las técnicas, las métricas y las reglas de decisión se nombran en voz o en pantalla (RAG, kappa de Cohen, IC 95 %, contraste preregistrado D16, precision, recall y F1 con el umbral τ, juez verificado por personas). Las cifras experimentales proceden del informe o de los avances. Solo se recalculan los tiempos editoriales para la grabación. Se dicen solo agregados e identificadores, nunca texto de decisiones, transcripciones, preguntas ni respuestas ([ADR 0005](../decisions/0005-adr-development-evaluation-split.md)).
+> **Por qué existe este documento.** El equipo docente evalúa solo el video, así que todo lo que pide la rúbrica tiene que verse y oírse en él. El guion sigue los resultados y el arco del informe final v1.2, con las precisiones acordadas por el equipo: problema y motivación, objetivos e hipótesis, estado del arte y brecha, datos y partición, ciclo de vida y diseño de las condiciones C0 a C3, resultados formales y, aparte, las extensiones posteriores, discusión y aplicabilidad, ética, conclusiones uno a uno con los objetivos, y trabajo futuro. El resultado principal es negativo y se muestra como resultado. No se simplifica en exceso: las técnicas, las métricas y las reglas de decisión se nombran en voz o en pantalla (RAG, kappa de Cohen, IC 95 %, contraste preregistrado D16, precision, recall y F1 con el umbral τ, juez verificado por personas). Las cifras experimentales proceden del informe o de los avances. Solo se recalculan los tiempos editoriales para la grabación. Se dicen solo agregados e identificadores, nunca texto de decisiones, transcripciones, preguntas ni respuestas ([ADR 0005](../decisions/0005-adr-development-evaluation-split.md)).
 
-> **Propuesta de revisión.** Se conserva la estructura de 19 láminas, el reparto entre integrantes, los objetivos, las cifras experimentales y los veredictos de la propuesta preparada por Jason. Los ajustes buscan precisar su comunicación. Las sugerencias visuales, su relación con la rúbrica y las referencias nuevas están en [10-gm-propuestas-guion-presentacion-afg3.md](10-gm-propuestas-guion-presentacion-afg3.md).
+> **Revisión integrada.** Las propuestas del equipo se integraron en el informe final v1.2, en este guion v1.3 y en la presentación revisada (guardada en la carpeta del equipo, fuera del repositorio). Se conserva la estructura de 19 láminas, el reparto entre integrantes, los objetivos, las cifras experimentales y los veredictos. El origen de los ajustes, su relación con la rúbrica y las referencias nuevas están en [10-gm-propuestas-guion-presentacion-afg3.md](10-gm-propuestas-guion-presentacion-afg3.md).
 
 ## Historial de versiones
 
@@ -24,6 +24,7 @@
 | 1.0 | 2026-12-31 | Versión inicial: guion de 16:00 de la presentación final de AFG III, con plan de láminas, reparto de tiempos por presentador, cobertura de la rúbrica y trazabilidad de las láminas al informe. | Presentación final de AFG III, con entrega el 2027-01-04. Las láminas se construyen después, desde este guion. |
 | 1.1 | 2026-12-31 | Se enuncia el objetivo general en la sección 2 y en la lámina 3, con el texto de la sección 2.2 del informe; el segmento pasa de 124 a 154 palabras y los tiempos acumulados se recalculan (total 16:02). | Revisión del equipo: el guion mencionaba el objetivo general sin decirlo, y la conclusión de la lámina 18 responde a él. |
 | 1.2 | 2026-12-31 | Propuesta de precisiones en el guion y sus fichas: alcance de los controles, validación formal del juez, interpretación y antecedentes recientes; se recalculan tiempos editoriales. Además: referencias incorporadas en el avance 04 v1.11; «motiva investigar» en la lámina 19, de modo que la captura validada siga siendo una hipótesis, como en el informe final; «fuga declarada» alineada con el informe. | Revisión conjunta de la propuesta existente frente a la rúbrica de AFG III. |
+| 1.3 | 2026-12-31 | Estado acordado por el equipo; construido desde el informe final v1.2; la propuesta de revisión pasa a «revisión integrada»; la leyenda de la lámina 17 usa «no se detecta diferencia respecto de la referencia». Sin cambios en el texto hablado ni en los tiempos. | Integración de las propuestas del equipo en el informe, el guion y la presentación revisada. |
 
 > **Cómo versionar.** Un cambio de redacción sube el decimal (1.0 → 1.1). Un cambio que
 > altera una decisión, un objetivo o una cifra sube el entero (1.x → 2.0) y **debe declarar
@@ -52,10 +53,10 @@ Estimación editorial a 145 palabras por minuto; se mantienen las personas y los
 - En el texto hablado cada presentador dice «yo» y «nosotros»: es la excepción a la regla impersonal del repositorio, que sigue valiendo para las partes escritas de este documento.
 - Cada bloque abre nombrando a quien habla y cierra pasando el turno. La lámina 1 muestra los nombres completos y el tutor.
 - Los nombres de técnicas y métricas se dicen en inglés tal como son y no se traducen: RAG, *bootstrap*, *embeddings*, *precision*, *recall* y F1. τ se dice «tau». El kappa de Cohen se identifica en pantalla como acuerdo descontando el azar; se distingue calibración de validación formal.
-- Las fichas que empiezan con ▶ no se dicen: marcan el momento en que cambia la lámina, con su título (la conclusión), la figura o tabla que muestra y el texto mínimo en pantalla. Cada ficha indica qué figura o tabla del informe v1.1 muestra la lámina.
+- Las fichas que empiezan con ▶ no se dicen: marcan el momento en que cambia la lámina, con su título (la conclusión), la figura o tabla que muestra y el texto mínimo en pantalla. Cada ficha indica qué figura o tabla del informe v1.2 muestra la lámina.
 - **Marco de cámara.** Todas las láminas reservan a la derecha un recuadro 16:9 para la cámara de quien habla; el contenido va en la zona izquierda y se mantiene compacto. Las figuras se escalan a esa zona y se comprueba que sus rótulos se lean al tamaño del video. Las tablas largas del informe (7, 9, 10 y 12) se muestran abreviadas, con las columnas que se comentan en voz.
 - **Colores fijos por condición** en todas las láminas: C0 gris, C1 azul, C2 naranja y C3 verde.
-- Las figuras son las 8 del informe v1.1, en `docs/entregables/figuras/`: `informe-ciclo-de-vida.png`, `eda-decisiones-por-rol.png`, `informe-acuerdo-oe1.png`, `informe-correccion-por-estrato.png`, `informe-diferencias-pareadas.png`, `informe-causas-error.png`, `informe-recall-necesario.png` e `informe-sesgo-por-rol.png`.
+- Las figuras son las 8 del informe v1.2, en `docs/entregables/figuras/`: `informe-ciclo-de-vida.png`, `eda-decisiones-por-rol.png`, `informe-acuerdo-oe1.png`, `informe-correccion-por-estrato.png`, `informe-diferencias-pareadas.png`, `informe-causas-error.png`, `informe-recall-necesario.png` e `informe-sesgo-por-rol.png`.
 - Las láminas de cifras muestran cada métrica una sola vez. Los intervalos van en pantalla aunque no siempre se digan.
 - Cronometrar un ensayo completo antes de grabar. Si pasa de 16:00, aplicar la lista de recortes de más abajo, en orden, y volver a cronometrar.
 - Las mediciones formales cubren 11 series de evaluación con un modelo local y tres repeticiones; las extensiones son descriptivas y posteriores al uso de esas series, y así se dice en voz y en pantalla.
@@ -245,7 +246,7 @@ Si un ensayo pasa de 16:00, recortar en este orden y volver a cronometrar despu�
 
 ## Plan de láminas
 
-Esta tabla guía la construcción de la presentación y sus notas. Una idea por lámina, con el título que enuncia la conclusión, el mínimo de texto y el marco de cámara a la derecha. La columna de fuente indica dónde está la cifra o la figura en el informe final v1.1 (`docs/avances/informes/03-jss-informe-final.md`).
+Esta tabla guía la construcción de la presentación y sus notas. Una idea por lámina, con el título que enuncia la conclusión, el mínimo de texto y el marco de cámara a la derecha. La columna de fuente indica dónde está la cifra o la figura en el informe final v1.2 (`docs/avances/informes/03-jss-informe-final.md`).
 
 | N.º | Título (conclusión) | Visual (figura o tabla del informe) | Presenta | Tiempo | Palabras | Fuente en el informe |
 |---|---|---|---|---|---|---|
@@ -271,11 +272,11 @@ Esta tabla guía la construcción de la presentación y sus notas. Una idea por 
 
 ## Trazabilidad
 
-Cada cifra dicha en cámara o escrita en una ficha de lámina aparece en el informe final v1.1 o en los avances que lo respaldan (columna «Fuente en el informe» del plan de láminas). Las cifras de la extensión con modelos de pago salen del avance 18 (tablas 9 y 10 del informe); la proyección lineal, del avance 21; el chequeo de suficiencia, del avance 20; y el sesgo por rol, del avance 19. Ninguna cifra se calcula en este documento. Los números de lámina, los tiempos y los conteos de palabras son propios del guion.
+Cada cifra dicha en cámara o escrita en una ficha de lámina aparece en el informe final v1.2 o en los avances que lo respaldan (columna «Fuente en el informe» del plan de láminas). Las cifras de la extensión con modelos de pago salen del avance 18 (tablas 9 y 10 del informe); la proyección lineal, del avance 21; el chequeo de suficiencia, del avance 20; y el sesgo por rol, del avance 19. Ninguna cifra se calcula en este documento. Los números de lámina, los tiempos y los conteos de palabras son propios del guion.
 
-## Precisiones propuestas para las fichas y el PowerPoint
+## Precisiones integradas en las fichas y la presentación
 
-Se propone conservar las 19 láminas y los recursos de Jason. La matriz del [documento 10](10-gm-propuestas-guion-presentacion-afg3.md) detalla ajustes de rótulos y notas; la gráfica original no se modifica aquí. En particular:
+Se conservan las 19 láminas y los recursos de Jason. La matriz del [documento 10](10-gm-propuestas-guion-presentacion-afg3.md) detalla los ajustes de rótulos y notas acordados. En particular:
 
 - Lámina 4: mantener los antecedentes ya preparados e incorporar KITE y TMRL como actualización breve, con fechas y fuentes en notas; distinguir la capa original de AMI de la referencia construida. La revisión es de alcance finito.
 - Lámina 5: conservar el esquema y agregar la definición operacional; declarar la fuga declarada y documentada sin sugerir que se ajustó el desempeño sobre evaluación.
@@ -284,10 +285,10 @@ Se propone conservar las 19 láminas y los recursos de Jason. La matriz del [doc
 - Lámina 12: destacar D16, mantener H2–H4 y anotar que las diferencias se calculan antes del redondeo.
 - Láminas 13 y 18: alcance E1 para OE4, atribución en vez de causalidad demostrada y amortización solo temporal.
 - Lámina 15: advertencia de juez no confiable junto a las cifras de la extensión; conservar la separación formal/exploratoria.
-- Lámina 17: cambiar «el intervalo incluye 1 (hereda)» por «no se detecta diferencia respecto de 1»; no afirmar equivalencia. Indicar 259 decisiones con rol. El gráfico se regeneraría desde su fuente si se acuerda, sin alterar valores.
+- Lámina 17: la leyenda dice «el intervalo incluye 1: no se detecta diferencia respecto de la referencia», sin afirmar equivalencia; indicar 259 decisiones con rol. El gráfico se regeneró desde su fuente (cuaderno 41) sin alterar valores.
 - Láminas 18 y 19: conservar la conclusión negativa e indicar que no se establecieron condiciones de superioridad neta.
 
-Las notas del PowerPoint adjunto coinciden con el texto de la versión 1.1, aunque su rótulo dice v1.0. Después de acordar estos ajustes, convendría actualizar solo las notas afectadas y los tiempos. El audio, la legibilidad en video y la duración real siguen pendientes de ensayo.
+Las notas de la presentación revisada siguen este guion v1.3. El audio, la legibilidad en video y la duración real siguen pendientes de ensayo.
 
 ## Referencias nuevas del contexto
 
